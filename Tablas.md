@@ -1,6 +1,5 @@
 
-/*
-Tabla calificaciones
+## Tabla calificaciones
 
 ID_cliente: Clave foránea que referencia a la tabla Clientes en la columna Idnombre. También tiene una restricción de clave foránea adicional que referencia a clientes(dni).
 ID_servicio: Clave foránea que referencia a la tabla Servicio en la columna Idnombre. También tiene una restricción de clave foránea adicional que referencia a servicios(id_servicio).
@@ -9,7 +8,7 @@ detalle: Columna de tipo varchar(50) que no permite valores nulos.
 puntaje: Columna de tipo SMALLINT que no permite valores nulos y debe estar entre 1 y 10.
 
 Clave primaria compuesta: Compuesta por ID_cliente y ID_servicio.
-*/
+
 > CREATE TABLE IF NOT EXISTS Calificaciones(
 >     -- Claves foráneas
 >     ID_cliente SMALLINT CONSTRAINT fk_Cliente FOREIGN KEY

@@ -1,16 +1,15 @@
 
-/*
-Vista: vw_top10_servicios
+## Vista: vw_top10_servicios
 
-Propósito: Muestra los 10 mejores servicios basados en el puntaje promedio de las calificaciones.
+**Propósito**: Muestra los 10 mejores servicios basados en el puntaje promedio de las calificaciones.
 
-Columnas:
+**Columnas**:
 servicio: ID del servicio.
 puntaje_promedio: Puntaje promedio truncado a un decimal.
 tiposervicio: Tipo de servicio.
 
-Orden: Descendente por puntaje_promedio.
-*/
+**Orden**: Descendente por puntaje_promedio.
+```sql
  CREATE OR REPLACE VIEW vw_top10_servicios AS
   SELECT  c.id_servicio as servicio,TRUNC(avg(c.puntaje),1) as puntaje_promedio,tiposervicio
 FROM Calificaciones c
@@ -19,7 +18,7 @@ GROUP BY
 ORDER BY
     puntaje_promedio DESC
 LIMIT 10;
-
+```
 /*
 Vista: vw_top10_peores_servicios
 

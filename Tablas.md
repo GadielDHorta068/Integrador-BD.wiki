@@ -1,37 +1,38 @@
+## Tabla Calificaciones
 
-## Tabla calificaciones
+**ID_cliente**: Clave foránea que referencia a la tabla `Clientes` en la columna `Idnombre`. También tiene una restricción de clave foránea adicional que referencia a `clientes(dni)`.
 
-ID_cliente: Clave foránea que referencia a la tabla Clientes en la columna Idnombre. También tiene una restricción de clave foránea adicional que referencia a clientes(dni).
-ID_servicio: Clave foránea que referencia a la tabla Servicio en la columna Idnombre. También tiene una restricción de clave foránea adicional que referencia a servicios(id_servicio).
+**ID_servicio**: Clave foránea que referencia a la tabla `Servicio` en la columna `Idnombre`. También tiene una restricción de clave foránea adicional que referencia a `servicios(id_servicio)`.
 
-detalle: Columna de tipo varchar(50) que no permite valores nulos.
-puntaje: Columna de tipo SMALLINT que no permite valores nulos y debe estar entre 1 y 10.
+- **detalle**: Columna de tipo `varchar(50)` que no permite valores nulos.
+- **puntaje**: Columna de tipo `SMALLINT` que no permite valores nulos y debe estar entre 1 y 10.
 
-Clave primaria compuesta: Compuesta por ID_cliente y ID_servicio.
+**Clave primaria compuesta**: Compuesta por `ID_cliente` y `ID_servicio`.
 
-> CREATE TABLE IF NOT EXISTS Calificaciones(
->     -- Claves foráneas
->     ID_cliente SMALLINT CONSTRAINT fk_Cliente FOREIGN KEY
->         (ID_cliente) REFERENCES Clientes(/Idnombre/),
->     ID_servicio SMALLINT CONSTRAINT fk_Servicio FOREIGN KEY
->         (ID_servicio) REFERENCES Servicio(/Idnombre/),
+```sql
+CREATE TABLE IF NOT EXISTS Calificaciones(
+    -- Claves foráneas
+    ID_cliente SMALLINT CONSTRAINT fk_Cliente FOREIGN KEY
+        (ID_cliente) REFERENCES Clientes(Idnombre),
+    ID_servicio SMALLINT CONSTRAINT fk_Servicio FOREIGN KEY
+        (ID_servicio) REFERENCES Servicio(Idnombre),
 
->     -- Clave primaria compuesta
->     CONSTRAINT pk_calificaciones PRIMARY KEY (ID_cliente, ID_servicio),
+    -- Clave primaria compuesta
+    CONSTRAINT pk_calificaciones PRIMARY KEY (ID_cliente, ID_servicio),
 
->     -- Otras columnas
->     detalle varchar(50) NOT NULL,
->     puntaje SMALLINT NOT NULL CONSTRAINT chk_puntaje
->         CHECK (puntaje BETWEEN 1 AND 10)
-> );
-> alter table calificaciones
-> ADD CONSTRAINT fk_dni_cliente_calificaciones_foreign FOREIGN KEY (id_cliente)
-> REFERENCES clientes(dni);
-> alter table calificaciones
-> ADD CONSTRAINT fk_dni_servicios_calificaciones_foreign FOREIGN KEY (id_servicio)
-> REFERENCES servicios(id_servicio);
+    -- Otras columnas
+    detalle varchar(50) NOT NULL,
+    puntaje SMALLINT NOT NULL CONSTRAINT chk_puntaje
+        CHECK (puntaje BETWEEN 1 AND 10)
+);
 
+ALTER TABLE calificaciones
+ADD CONSTRAINT fk_dni_cliente_calificaciones_foreign FOREIGN KEY (id_cliente)
+REFERENCES clientes(dni);
 
+ALTER TABLE calificaciones
+ADD CONSTRAINT fk_dni_servicios_calificaciones_foreign FOREIGN KEY (id_servicio)
+REFERENCES servicios(id_servicio);
 
 /*
 Tabla Servicios

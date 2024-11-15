@@ -1,6 +1,13 @@
 ## Insertar adicionales seguro
+**Propósito**: Inserta un nuevo adicional de seguro en la tabla adicionales_paquete.
+
+**Parámetros**:
+- id_paqueteS: ID del paquete.
+- id_seguroS: ID del seguro.
+
+**Lógica**: Verifica la existencia del paquete y seguro antes de insertar el adicional.
 ```sql
-CREATE or replace PROCEDURE sp_insertar_adicionales_seguro( id_paqueteS INTEGER,id_seguroS INTEGER,precio numeric(40,2))
+CREATE or replace PROCEDURE sp_insertar_adicionales_seguro( id_paqueteS INTEGER,id_seguroS INTEGER)
 LANGUAGE plpgsql
 AS $$
 BEGIN
@@ -11,12 +18,27 @@ BEGIN
         RAISE EXCEPTION 'El paquete con la ID % no existe', id_seguro;
     END IF;
 
-    INSERT INTO adicionales_paquete( id_seguro,id_reserva,  precio)
-    VALUES (id_paqueteS, id_reserva, precio);
+    INSERT INTO adicionales_paquete( id_seguro,id_reserva)
+    VALUES (id_paqueteS, id_reserva);
 END;$$;
 ```
 
 ## Modificar adicionales paquete
+
+**Propósito**: Modifica un adicional de seguro en la tabla adicionales_paquete.
+
+**Parámetros**:
+- id_paquete: ID del paquete al que pertenece el adicional.
+- id_seguro_old: ID del seguro actual que se desea modificar.
+- id_seguro_new: Nuevo ID del seguro que reemplazará al actual.
+
+**Lógica**:
+- Verifica si el id_paquete existe en la tabla paquetes. Si no existe, lanza una excepción indicando que el servicio no está activo o no existe.
+
+- Verifica si ambos id_seguro_old y id_seguro_new existen en la tabla seguroViaje. Si alguno no existe, lanza una excepción indicando que alguna ID de seguro es inválida.
+
+- Inserta un nuevo registro en la tabla adicionales_paquete con el id_paquete, id_reserva, y precio proporcionados.
+
 
 ```sql
 CREATE or replace PROCEDURE sp_modificar_adicionales_seguro( id_paquete INTEGER,id_seguro_old INTEGER,id_seguro_new INTEGER)
@@ -30,17 +52,25 @@ BEGIN
         RAISE EXCEPTION 'Error alguna id de seguro invalida % % ', id_seguro_old,id_seguro_new;
     END IF;
 
-    INSERT INTO adicionales_paquete( id_seguro,id_reserva,  precio)
-    VALUES (id_paquete, id_reserva, precio);
 
 	UPDATE adicionales_paquete
 	SET id_seguro = id_seguro_new
 	WHERE id_seguro=id_seguro_old and id_paquetes=id_paquete;
 
 END;$$;
+
 ```
 
 ## modificar precio seguro de adicionales_paquete
+
+**Propósito**: Modifica el precio de un adicional de seguro en la tabla adicionales_paquete.
+
+**Parámetros**:
+- id_paquete: ID del paquete.
+- id_seguro: ID del seguro.
+- precio: Nuevo precio del adicional.
+
+**Lógica**: Verifica la existencia del paquete y seguro antes de actualizar el precio.
 
 ```sql
 CREATE or replace PROCEDURE sp_modificar_adicionales_precio( id_paquete INTEGER,id_seguro INTEGER,precio numeric(40,2))
@@ -497,7 +527,16 @@ $$;
 ```
 
 ## Agregar un tipo de transporte
+**Propósito**: Agrega un servicio de tipo transporte.
 
+**Parámetros**:
+- id_Transporte: ID del transporte.
+- precio: Precio del servicio.
+
+**Lógica**:
+- Verifica si el id_Transporte es nulo y lanza una excepción si lo es.
+- Verifica la existencia del id_Transporte en la tabla Transporte.
+- Inserta el servicio si el ID es válido.
 ```sql
 CREATE OR REPLACE PROCEDURE sp_Agregar_servicio_tipo_Transporte(id_Transporte INTEGER, precio double precision)
 LANGUAGE plpgsql

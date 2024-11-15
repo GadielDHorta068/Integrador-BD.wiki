@@ -241,25 +241,28 @@ GROUP BY
 **Propósito**: Muestra las calificaciones dadas por los clientes.
 
 **Columnas**:
-- dni: DNI del cliente.
-- nombre: Nombre del cliente.
+- Cliente: Nombre del cliente.
 - puntaje: Puntaje dado.
-- id_servicio: ID del servicio calificado.
+- Detalles_Servicio: Detalles del servicio calificado.
 
 ```sql
-CREATE VIEW vw_clientes_calificaciones AS
 
+CREATE OR REPLACE VIEW "ISFPP2024".vw_clientes_calificaciones AS
 SELECT
-    c.dni,
-	c.nombre,
-    cal.puntaje,
-    cal.id_servicio
+    c.nombre AS Cliente,
+    cal.puntaje AS Puntaje,
+    vs.detalles AS Detalles_Servicio
 FROM
-    calificaciones cal
+    "ISFPP2024".calificaciones cal
 JOIN
-    clientes c
+    "ISFPP2024".clientes c
 ON
-    cal.id_cliente = c.dni;
+    cal.id_cliente = c.dni
+JOIN
+    "ISFPP2024".vw_servicios vs
+ON
+    cal.id_servicio = vs.id_del_servicio;
+
 ```
 ## Alojamientos en Servicios
 

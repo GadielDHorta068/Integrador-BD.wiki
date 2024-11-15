@@ -20,7 +20,7 @@ ORDER BY
 LIMIT 10;
 ```
 /*
-Vista: vw_top10_peores_servicios
+## Vista: vw_top10_peores_servicios
 
 Propósito: Muestra los 10 peores servicios basados en el puntaje promedio de las calificaciones.
 
@@ -30,7 +30,7 @@ puntaje_promedio: Puntaje promedio truncado a un decimal.
 tiposervicio: Tipo de servicio.
 
 Orden: Ascendente por puntaje_promedio.
-*/
+```sql
 SELECT * FROM vw_top10_servicios;
     CREATE OR REPLACE VIEW vw_top10_peores_servicios AS
     SELECT  c.id_servicio as servicio,TRUNC(avg(c.puntaje),1) as puntaje_promedio,tiposervicio
@@ -41,7 +41,7 @@ SELECT * FROM vw_top10_servicios;
 ORDER BY
     puntaje_promedio ASC
 LIMIT 10;
-
+```sql
 
 /*
 Vista: promedio_servicios
@@ -55,6 +55,7 @@ tiposervicio: Tipo de servicio.
 
 Orden: Ascendente por puntaje_promedio.
 */
+```sql
  CREATE OR REPLACE VIEW promedio_servicios AS
   SELECT  c.id_servicio as servicio,TRUNC(avg(c.puntaje),1) as puntaje_promedio,c.tiposervicio
 FROM Calificaciones c
@@ -63,7 +64,7 @@ GROUP BY
 ORDER BY
     puntaje_promedio ASC;
 SELECT * FROM promedio_servicios;
-
+```
 /*
 Vista: vw_historial_personal_reservas
 
@@ -79,6 +80,7 @@ Inicio_de_la_reserva: Fecha de inicio de la reserva.
 Fin_de_la_reserva: Fecha de fin de la reserva.
 
 */
+```sql
 CREATE VIEW vw_historial_personal_reservas AS
 SELECT p.dni_personal AS Dni_del_personal,
 		CONCAT(p.nombre, ' ', p.apellido) AS Nombre_Completo,
@@ -90,7 +92,7 @@ SELECT p.dni_personal AS Dni_del_personal,
 FROM personal p JOIN reservas r ON (p.dni_personal = r.dni_personal)
 GROUP BY
     p.dni_personal, p.nombre, p.apellido, p.rol, r.id_reserva;
-
+```sql
 
 /*
 Vista: vw_historial_personal_servicios
@@ -108,6 +110,7 @@ id_del_tipo_de_servicio: ID del tipo de servicio.
 Estado_del_servicio: Estado del servicio.
 precio_del_servicio: Precio del servicio.
 */
+```sql
 CREATE VIEW vw_historial_personal_servicios AS
 SELECT p.dni_personal AS Dni_del_personal,
 		CONCAT(p.nombre, ' ', p.apellido) AS Nombre_Completo,
@@ -128,6 +131,7 @@ SELECT p.dni_personal AS Dni_del_personal,
 FROM personal p JOIN servicios s ON (p.dni_personal = s.dni_personal)
 GROUP BY
     p.dni_personal, p.nombre, p.apellido, p.rol, s.id_servicio;
+```sql
 
 /*
 Vista: vw_servicios
@@ -142,6 +146,7 @@ Estado_del_servicio: Estado del servicio.
 precio_del_servicio: Precio del servicio.
 personal_del_servicio: Personal asignado al servicio.
 */
+```sql
 CREATE VIEW vw_servicios AS
 SELECT s.id_servicio AS Id_del_servicio,
 		s.nombre AS tipo_de_servicio,
@@ -157,6 +162,7 @@ SELECT s.id_servicio AS Id_del_servicio,
 		s.dni_personal AS personal_del_servicio
 FROM servicios s
 ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
+```sql
 
 /*
 Vista: vw_servicios_activos
@@ -172,6 +178,7 @@ personal_del_servicio: Personal asignado al servicio.
 
 Condición: status es verdadero.
 */
+```sql
 CREATE VIEW vw_servicios_activos AS
 SELECT s.id_servicio AS Id_del_servicio,
 		s.nombre AS tipo_de_servicio,
@@ -187,7 +194,7 @@ SELECT s.id_servicio AS Id_del_servicio,
 FROM servicios s
 WHERE s.status = true
 ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
-
+```
 /*
 Vista: vw_servicios_inactivos
 
@@ -202,6 +209,7 @@ personal_del_servicio: Personal asignado al servicio.
 
 Condición: status es falso.
 */
+```sql
 CREATE VIEW vw_servicios_inactivos AS
 SELECT s.id_servicio AS Id_del_servicio,
 		s.nombre AS tipo_de_servicio,
@@ -217,7 +225,7 @@ SELECT s.id_servicio AS Id_del_servicio,
 FROM servicios s
 WHERE s.status = false
 ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
-
+```
 /*
 Vista: vw_cant_servicios_empleados
 
@@ -231,6 +239,7 @@ salario_del_personal: Salario del personal.
 Cantidad_de_Servicios: Número de servicios gestionados.
 
 */
+```sql
 CREATE VIEW vw_cant_servicios_empleados AS
 SELECT
     p.dni_personal AS Dni_del_personal,
@@ -242,7 +251,7 @@ FROM
     personal p JOIN servicios s ON p.dni_personal = s.dni_personal
 GROUP BY
     p.dni_personal, p.nombre, p.apellido, p.rol;
-
+```
 /*
 Vista: vw_clientes_calificaciones
 
@@ -255,6 +264,7 @@ puntaje: Puntaje dado.
 id_servicio: ID del servicio calificado.
 
 */
+```sql
 CREATE VIEW vw_clientes_calificaciones AS
 
 SELECT
@@ -268,7 +278,7 @@ JOIN
     clientes c
 ON
     cal.id_cliente = c.dni;
-
+```
 /*
 Vista: vw_servicios_alojamientos
 
@@ -278,6 +288,7 @@ Columnas:
 nombre: Nombre del alojamiento.
 id_alojamiento: ID del alojamiento.
 */
+```sql
 CREATE VIEW vw_servicios_alojamientos AS
 
 SELECT
@@ -289,3 +300,4 @@ JOIN
     alojamientos a
 ON
     s.id_alojamiento = a.id_alojamiento;
+```sql

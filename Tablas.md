@@ -10,6 +10,7 @@
 
 **Clave primaria compuesta**: Compuesta por `ID_cliente` y `ID_servicio`.
 
+(Contenido de la tabla)[https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-calificaciones]
 ```sql
 CREATE TABLE IF NOT EXISTS Calificaciones(
     -- Claves foráneas

@@ -4,8 +4,11 @@
 **Propósito**: Muestra los 10 mejores servicios basados en el puntaje promedio de las calificaciones.
 
 **Columnas**:
+
 servicio: ID del servicio.
+
 puntaje_promedio: Puntaje promedio truncado a un decimal.
+
 tiposervicio: Tipo de servicio.
 
 **Orden**: Descendente por puntaje_promedio.

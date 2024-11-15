@@ -41,10 +41,10 @@ SELECT * FROM vw_top10_servicios;
 ORDER BY
     puntaje_promedio ASC
 LIMIT 10;
-```sql
+```
 
 /*
-Vista: promedio_servicios
+## Vista: promedio_servicios
 
 Propósito: Muestra el puntaje promedio de todos los servicios.
 
@@ -66,7 +66,7 @@ ORDER BY
 SELECT * FROM promedio_servicios;
 ```
 /*
-Vista: vw_historial_personal_reservas
+## Vista: vw_historial_personal_reservas
 
 Propósito: Muestra el historial de reservas gestionadas por el personal.
 
@@ -92,10 +92,10 @@ SELECT p.dni_personal AS Dni_del_personal,
 FROM personal p JOIN reservas r ON (p.dni_personal = r.dni_personal)
 GROUP BY
     p.dni_personal, p.nombre, p.apellido, p.rol, r.id_reserva;
-```sql
+```
 
 /*
-Vista: vw_historial_personal_servicios
+## Vista: vw_historial_personal_servicios
 
 Propósito: Muestra el historial de servicios gestionados por el personal.
 
@@ -131,10 +131,10 @@ SELECT p.dni_personal AS Dni_del_personal,
 FROM personal p JOIN servicios s ON (p.dni_personal = s.dni_personal)
 GROUP BY
     p.dni_personal, p.nombre, p.apellido, p.rol, s.id_servicio;
-```sql
+```
 
 /*
-Vista: vw_servicios
+## Vista: vw_servicios
 
 Propósito: Muestra todos los servicios disponibles.
 
@@ -162,10 +162,10 @@ SELECT s.id_servicio AS Id_del_servicio,
 		s.dni_personal AS personal_del_servicio
 FROM servicios s
 ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
-```sql
+```
 
 /*
-Vista: vw_servicios_activos
+## Vista: vw_servicios_activos
 
 Propósito: Muestra los servicios activos.
 
@@ -196,7 +196,7 @@ WHERE s.status = true
 ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
 ```
 /*
-Vista: vw_servicios_inactivos
+## Vista: vw_servicios_inactivos
 
 Propósito: Muestra los servicios inactivos.
 

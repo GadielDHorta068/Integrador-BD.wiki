@@ -1,7 +1,9 @@
 ## Numero de transportes activos
 
-**Propósito**: Calcula la cantidad de transportes activos en la tabla servicios.
+**Propósito**: Calcula la cantidad de transportes activos en la tabla servicios. 
+
 **Retorno**: Un entero que representa el número de transportes activos.
+
 **Lógica**: Cuenta las filas en la tabla servicios donde id_transporte no es nulo y el status es verdadero.
 ```sql
 CREATE OR REPLACE FUNCTION fc_nro_transportes_activos()

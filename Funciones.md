@@ -1,4 +1,4 @@
-## Función: fc_nro_transportes_activos
+## Numero de transportes activos
 
 **Propósito**: Calcula la cantidad de transportes activos en la tabla servicios.
 **Retorno**: Un entero que representa el número de transportes activos.
@@ -19,7 +19,7 @@ BEGIN
 END;
 $$;
 ```
-## Función: fc_nro_excursiones_activos
+## Numero excursiones activas
 
 **Propósito**: Calcula el número de excursiones activas en la tabla servicios.
 **Retorno**: Un entero que representa el número de excursiones activas.
@@ -40,7 +40,7 @@ BEGIN
 END;
 $$;
 ```
-## Función: fc_nro_alojamientos_activos
+## Numero alojamientos activos
 
 **Propósito**: Calcula el número de alojamientos activos en la tabla servicios.
 **Retorno**: Un entero que representa el número de alojamientos activos.
@@ -62,7 +62,7 @@ END;
 $$;
 ```
 
-## Función: fc_nro_vehiculo_alquiler_activos
+## Cantidad de vehiculos alquiler activos
 
 **Propósito**: Calcula la cantidad de vehículos de alquiler activos en la tabla servicios.
 **Retorno**: Un entero que representa el número de vehículos de alquiler activos.

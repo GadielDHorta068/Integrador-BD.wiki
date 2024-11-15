@@ -1,4 +1,4 @@
-## Trigger: nombre_servicio_trigger
+## nombre_servicio_trigger
 
 **Función Asociada**: agregar_servicio_nombre
 
@@ -31,7 +31,7 @@ FOR EACH ROW
 EXECUTE FUNCTION agregar_servicio_nombre();
 ```
 
-## Trigger: tr_actualizar_item_reserva_no_pagos
+## tr_actualizar_item_reserva_no_pagos
 
 **Función Asociada**: actualizar_item_reserva_no_pagos
 
@@ -119,7 +119,7 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-## Trigger: agregar_nueva_fila_servicio_trigger
+## agregar_nueva_fila_servicio_trigger
 
 **Función Asociada**: agregar_nueva_fila_servicio
 
@@ -135,7 +135,7 @@ FOR EACH ROW
 EXECUTE FUNCTION agregar_nueva_fila_servicio();
 ```
 
-## Trigger: tr_actualizar_item_paquete_servicio
+## tr_actualizar_item_paquete_servicio
 
 **Función Asociada**: actualizar_item_paquete_servicio
 

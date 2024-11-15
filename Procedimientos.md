@@ -92,6 +92,15 @@ END;$$;
 
 
 ## Eliminar adicionales
+
+**Propósito**: Modifica el precio de un adicional de seguro en la tabla adicionales_paquete.
+
+**Parámetros**:
+- id_paquete: ID del paquete.
+- id_seguro: ID del seguro.
+- precio: Nuevo precio del adicional.
+
+**Lógica**: Verifica la existencia del paquete y seguro antes de actualizar el precio.
 ```sql
 CREATE or replace PROCEDURE sp_modificar_adicionales_precio( id_paquete INTEGER,id_seguro INTEGER)
 LANGUAGE plpgsql
@@ -109,6 +118,18 @@ END;$$;
 ```
 
 ## Insertar calificaciones
+
+**Propósito**: Inserta una nueva calificación en la tabla Calificaciones.
+
+**Parámetros**:
+- id_cliente: ID del cliente.
+- id_servicios: ID del servicio.
+- detalle: Detalle de la calificación.
+- puntaje: Puntaje de la calificación.
+- tipo: Tipo de servicio.
+
+**Lógica**: Verifica si el servicio está activo antes de insertar la calificación.
+
 ```sql
 CREATE OR REPLACE PROCEDURE sp_insertar_calificacion(
     id_cliente INTEGER,
@@ -137,6 +158,15 @@ CALL  sp_insertar_calificacion(12345678, 3, 'Deficiente', 2, 'E');
 
 ## Eliminar calificaciones
 
+**Procedimiento**: sp_eliminar_calificacion
+
+**Propósito**: Elimina una calificación de la tabla Calificaciones.
+
+**Parámetros**:
+- id_s: ID del servicio.
+- id_cliente: ID del cliente.
+
+**Lógica**: Elimina la calificación correspondiente al cliente y servicio especificados.
 ```sql
 CREATE or replace PROCEDURE sp_eliminar_calificacion(id_s INTEGER,id_cliente INTEGER)
 LANGUAGE plpgsql
@@ -149,6 +179,17 @@ $$;
 ```
 
 ## Añadir empleados
+
+**Propósito**: Añade un nuevo empleado a la tabla personal.
+
+**Parámetros**:
+- dni: DNI del empleado.
+- rol: Rol del empleado.
+- salario: Salario del empleado.
+- nombre: Nombre del empleado.
+- apellido: Apellido del empleado.
+
+**Lógica**: Inserta un nuevo registro en la tabla personal con los datos proporcionados.
 ```sql
 create or replace procedure sp_añadir_empleado(dni INTEGER,rol varchar(10),salario  double precision,nombre varchar(20),apellido varchar(20))
 LANGUAGE plpgsql
@@ -163,6 +204,14 @@ $$;
 ```
 
 ## Eliminar empleado y reemplazar sus tareas por otro
+
+**Propósito**: Elimina un empleado y reasigna sus tareas a otro empleado.
+
+**Parámetros**:
+- dni: DNI del empleado a eliminar.
+- nuevoEmpleado: DNI del empleado que asumirá las tareas.
+
+**Lógica**: Actualiza las referencias al empleado en otras tablas y elimina el registro del empleado.
 ```sql
 CREATE or replace PROCEDURE sp_eliminar_empleado(dni INTEGER,nuevoEmpleado INTEGER)
 LANGUAGE plpgsql
@@ -192,8 +241,15 @@ EXCEPTION
         RAISE NOTICE 'Ocurrió un error inesperado: %', SQLERRM;
 end;$$;
 ```
+## Modificar rol al personal
+**Propósito**: Modifica el rol de un empleado en la tabla personal.
 
-## Añadir rol al personal
+**Parámetros**:
+- dni: DNI del empleado.
+- nuevo_rol: Nuevo rol del empleado.
+
+**Lógica**: Actualiza el rol del empleado especificado.
+
 ```sql
 CREATE or replace PROCEDURE sp_personal_modificar_rol(dni INTEGER,nuevo_rol varchar(10))
 LANGUAGE plpgsql
@@ -205,9 +261,15 @@ SET e.rol =nuevo_rol
 WHERE e.dni_personal = dni;
 end;$$;
 ```
-
 ## Modificar salario a personal
 
+**Propósito**: Modifica el salario de un empleado en la tabla personal.
+
+**Parámetros**:
+- dni: DNI del empleado.
+- nuevo_salario: Nuevo salario del empleado.
+
+Lógica: Actualiza el salario del empleado especificado.
 ```sql
 CREATE or replace PROCEDURE sp_personal_modificar_salario(dni INTEGER,nuevo_salario double precision)
 LANGUAGE plpgsql
@@ -223,6 +285,15 @@ $$;
 
 ## Modificar el nombre de personal
 
+**Procedimiento**: sp_personal_modificar_nombre
+
+**Propósito**: Modifica el nombre de un empleado en la tabla personal.
+
+**Parámetros**:
+- dni: DNI del empleado.
+- nuevo_nombre: Nuevo nombre del empleado.
+
+**Lógica**: Actualiza el nombre del empleado especificado.
 ```sql
 CREATE or replace PROCEDURE sp_personal_modificar_nombre(dni INTEGER,nuevo_nombre varchar(20))
 LANGUAGE plpgsql
@@ -237,6 +308,16 @@ $$;
 ```
 
 ## Modificar apellido de persona
+
+**Procedimiento**: sp_personal_modificar_apellido
+
+**Propósito**: Modifica el apellido de un empleado en la tabla personal.
+
+**Parámetros**:
+- dni: DNI del empleado.
+- nuevo_apellido: Nuevo apellido del empleado.
+
+**Lógica**: Actualiza el apellido del empleado especificado.
 ```sql
 CREATE or replace PROCEDURE sp_personal_modificar_apellido(dni INTEGER,nuevo_apellido varchar(20))
 LANGUAGE plpgsql
@@ -251,6 +332,15 @@ $$;
 ```
 
 ## Crear un nuevo adicional
+
+**Propósito**: Inserta un nuevo adicional en la tabla adicionales_seguro.
+
+**Parámetros**:
+- id_seguro: ID del seguro.
+- id_reserva: ID de la reserva.
+- precio: Precio del adicional.
+
+**Lógica**: Verifica la existencia del seguro y reserva antes
 ```sql
 CREATE OR REPLACE PROCEDURE sp_insertar_adicional(id_seguro INTEGER, id_reserva INTEGER, precio numeric)
 AS $$
@@ -269,6 +359,15 @@ $$ LANGUAGE plpgsql;
 ```
 
 ## Borrar un tipo de adicional
+
+**Procedimiento**: sp_borrar_adicional
+
+**Propósito**: Elimina un adicional de la tabla adicionales_seguro.
+**Parámetros**:
+- id_seguro: ID del seguro.
+- id_reserva: ID de la reserva.
+
+**Lógica**: Verifica la existencia del seguro y reserva antes de eliminar el adicional.
 ```sql
 CREATE OR REPLACE PROCEDURE sp_borrar_adicional(id_seguro INTEGER, id_reserva INTEGER)
 AS $$
@@ -306,7 +405,8 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-## Sobrecarga del método para actualizar id_reserva, precio o ambos */
+## Sobrecarga del método para actualizar id_reserva, precio o ambos 
+ESCRIBIR DOCCCCCSSSS
 ```sql
 CREATE OR REPLACE PROCEDURE sp_actualizar_adicional(id_seguro INTEGER, id_reserva INTEGER, nuevo_id_reserva INTEGER DEFAULT NULL, nuevo_precio numeric DEFAULT NULL)
 AS $$
@@ -328,8 +428,17 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
-
 ## Agregar un nuevo servicio
+
+**Propósito**: Agrega un nuevo servicio a la tabla Servicios.
+
+**Parámetros**:
+- id_tipo_Servicio: ID del tipo de servicio.
+- tipo_servicio: Tipo de servicio.
+- precio: Precio del servicio.
+
+**Lógica**: Llama a procedimientos específicos para agregar el servicio según su tipo.
+
 ```sql
 CREATE OR REPLACE PROCEDURE sp_Agregar_Servicio(id_tipo_Servicio INTEGER,tipo_servicio TEXT, precio double precision)
 LANGUAGE plpgsql
@@ -354,7 +463,22 @@ END;
 $$;
 ```
 
-## agregar un serivio
+## Agregar un serivicio SOBRECARGA
+
+**Propósito**: Agrega un nuevo servicio a la tabla Servicios.
+
+**Parámetros**:
+- id_alojamiento: ID del alojamiento.
+- id_VA: ID del vehículo de alquiler.
+- id_Transporte: ID del transporte.
+- id_Excurcion: ID de la excursión.
+- precio: Precio del servicio.
+
+**Lógica**:
+- Calcula check_solo para asegurar que solo uno de los IDs de servicio es no nulo.
+- Lanza una excepción si más de un ID es no nulo o si todos son nulos.
+- Llama al procedimiento correspondiente para agregar el servicio según el tipo de ID no nulo.
+
 ```sql
 CREATE OR REPLACE PROCEDURE sp_Agregar_Servicio(id_alojamiento INTEGER, id_VA TEXT, id_Transporte INTEGER,
 	id_Excurcion INTEGER, precio double precision)
@@ -389,6 +513,15 @@ $$;
 ```
 
 ## Eliminar un servicio
+
+**Propósito**: Elimina un servicio de la tabla Servicios.
+
+**Parámetros**:
+- id_servicio: ID del servicio a eliminar.
+**Lógica**:
+- Verifica si el id_servicio es nulo y lanza una excepción si lo es.
+- Elimina el servicio con el id_servicio especificado.
+
 ```sql
 CREATE OR REPLACE PROCEDURE sp_Eliminar_Servicio(id_servicio INTEGER)
 LANGUAGE plpgsql
@@ -403,7 +536,17 @@ END;
 $$;
 ```
 
-Quitar un servicio de su disponibilidad
+## Quitar disponibilidad de Servicio
+
+**Propósito**: Deshabilita un servicio, cambiando su estado a no disponible.
+
+**Parámetros**:
+id_servicio: ID del servicio a deshabilitar.
+
+**Lógica**:
+- Verifica si el id_servicio es nulo y lanza una excepción si lo es.
+- Actualiza el estado del servicio a FALSE para deshabilitarlo.
+
 ```sql
 CREATE OR REPLACE PROCEDURE sp_Desabilitar_Servicio(id_servicio INTEGER)
 LANGUAGE plpgsql
@@ -422,6 +565,17 @@ $$;
 ```
 
 ## Modificar precio de un servicio
+
+**Propósito**: Modifica el precio de un servicio en la tabla Servicios.
+
+**Parámetros**:
+- id_servicio: ID del servicio cuyo precio se desea modificar.
+- precio: Nuevo precio que se asignará al servicio.
+
+**Lógica**:
+- Verifica si el id_servicio es nulo. Si es así, lanza una excepción indicando que el ID no puede ser nulo.
+- Intenta actualizar el precio del servicio en la tabla Servicios usando el id_servicio proporcionado.
+- Si no se encuentra ningún servicio con el id_servicio especificado, lanza una excepción indicando que el servicio no existe.
 ```sql
 CREATE OR REPLACE PROCEDURE sp_Modificar_Servicio_precio(id_servicio INTEGER, precio double precision)
 LANGUAGE plpgsql
@@ -446,6 +600,19 @@ $$;
 ```
 
 ##  Procedimiento para agregar servicio tipo Alojamiento
+
+**Propósito**: Agrega un servicio de tipo alojamiento.
+
+**Parámetros**:
+- id_alojamiento: ID del alojamiento.
+- precio: Precio del servicio.
+
+**Lógica**:
+- Verifica si el id_alojamiento es nulo y lanza una excepción si lo es.
+- Verifica la existencia del id_alojamiento en la tabla alojamientos.
+
+Inserta el servicio si el ID es válido
+
 ```sql
 CREATE OR REPLACE PROCEDURE sp_Agregar_servicio_tipo_alojamiento(id_alojamiento INTEGER, precio double precision)
 LANGUAGE plpgsql

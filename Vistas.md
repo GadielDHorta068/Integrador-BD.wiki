@@ -266,7 +266,6 @@ ON
 **Propósito**: Muestra la relación entre servicios y alojamientos.
 
 **Columnas**:
-- nombre: Nombre del alojamiento.
 - nombre_Servicio: Nombre del servicio
 - nombre_Alojamiento: Nombre del alojamiento
 - ubicacion_Alojamiento: Lugar donde se encuentra el alojamiento

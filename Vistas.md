@@ -25,10 +25,9 @@ LIMIT 10;
 **Propósito**: Muestra los 10 peores servicios basados en el puntaje promedio de las calificaciones.
 
 **Columnas**:
-
-servicio: ID del servicio.
-puntaje_promedio: Puntaje promedio truncado a un decimal.
-tiposervicio: Tipo de servicio.
+- servicio: ID del servicio.
+- puntaje_promedio: Puntaje promedio truncado a un decimal.
+- tiposervicio: Tipo de servicio.
 
 **Orden**: Ascendente por puntaje_promedio.
 ```sql
@@ -49,9 +48,9 @@ LIMIT 10;
 **Propósito**: Muestra el puntaje promedio de todos los servicios.
 
 **Columnas**:
-servicio: ID del servicio.
-puntaje_promedio: Puntaje promedio truncado a un decimal.
-tiposervicio: Tipo de servicio.
+- servicio: ID del servicio.
+- puntaje_promedio: Puntaje promedio truncado a un decimal.
+- tiposervicio: Tipo de servicio.
 
 **Orden**: Ascendente por puntaje_promedio.
 ```sql
@@ -96,16 +95,15 @@ GROUP BY
 **Propósito**: Muestra el historial de servicios gestionados por el personal.
 
 **Columnas**:
-
-Dni_del_personal: DNI del personal.
-Nombre_Completo: Nombre completo del personal.
-Rol_del_personal: Rol del personal.
-Salario_del_personal: Salario del personal.
-Id_del_servicio: ID del servicio.
-tipo_de_servicio: Tipo de servicio.
-id_del_tipo_de_servicio: ID del tipo de servicio.
-Estado_del_servicio: Estado del servicio.
-precio_del_servicio: Precio del servicio.
+- Dni_del_personal: DNI del personal.
+- Nombre_Completo: Nombre completo del personal.
+- Rol_del_personal: Rol del personal.
+- Salario_del_personal: Salario del personal.
+- Id_del_servicio: ID del servicio.
+- tipo_de_servicio: Tipo de servicio.
+- id_del_tipo_de_servicio: ID del tipo de servicio.
+- Estado_del_servicio: Estado del servicio.
+- precio_del_servicio: Precio del servicio.
 
 ```sql
 CREATE VIEW vw_historial_personal_servicios AS
@@ -134,13 +132,12 @@ GROUP BY
 **Propósito**: Muestra todos los servicios disponibles.
 
 **Columnas**:
-Id_del_servicio: ID del servicio.
-tipo_de_servicio: Tipo de servicio.
-id_del_tipo_de_servicio: ID del tipo de servicio.
-Estado_del_servicio: Estado del servicio.
-precio_del_servicio: Precio del servicio.
-personal_del_servicio: Personal asignado al servicio.
-
+- Id_del_servicio: ID del servicio.
+- tipo_de_servicio: Tipo de servicio.
+- id_del_tipo_de_servicio: ID del tipo de servicio.
+- Estado_del_servicio: Estado del servicio.
+- precio_del_servicio: Precio del servicio.
+- personal_del_servicio: Personal asignado al servicio.
 
 ```sql
 CREATE VIEW vw_servicios AS
@@ -164,11 +161,11 @@ ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
 **Propósito**: Muestra los servicios activos.
 
 **Columnas**:
-Id_del_servicio: ID del servicio.
-tipo_de_servicio: Tipo de servicio.
-id_del_tipo_de_servicio: ID del tipo de servicio.
-precio_del_servicio: Precio del servicio.
-personal_del_servicio: Personal asignado al servicio.
+- Id_del_servicio: ID del servicio.
+- tipo_de_servicio: Tipo de servicio.
+- id_del_tipo_de_servicio: ID del tipo de servicio.
+- precio_del_servicio: Precio del servicio.
+- personal_del_servicio: Personal asignado al servicio.
 
 **Condición**: status es verdadero.
 ```sql
@@ -188,16 +185,15 @@ FROM servicios s
 WHERE s.status = true
 ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
 ```
-
 ## Servicios Inactivos
 **Propósito**: Muestra los servicios inactivos.
 
 **Columnas**:
-Id_del_servicio: ID del servicio.
-tipo_de_servicio: Tipo de servicio.
-id_del_tipo_de_servicio: ID del tipo de servicio.
-precio_del_servicio: Precio del servicio.
-personal_del_servicio: Personal asignado al servicio.
+- Id_del_servicio: ID del servicio.
+- tipo_de_servicio: Tipo de servicio.
+- id_del_tipo_de_servicio: ID del tipo de servicio.
+- precio_del_servicio: Precio del servicio.
+- personal_del_servicio: Personal asignado al servicio.
 
 **Condición**: status es falso.
 ```sql
@@ -217,17 +213,16 @@ FROM servicios s
 WHERE s.status = false
 ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
 ```
-
 ## Cantidad servicios por empleado
 
 **Propósito**: Muestra la cantidad de servicios gestionados por cada empleado.
 
 **Columnas**:
-Dni_del_personal: DNI del personal.
-Nombre_Completo: Nombre completo del personal.
-Rol_del_personal: Rol del personal.
-salario_del_personal: Salario del personal.
-Cantidad_de_Servicios: Número de servicios gestionados.
+- Dni_del_personal: DNI del personal.
+- Nombre_Completo: Nombre completo del personal.
+- Rol_del_personal: Rol del personal.
+- salario_del_personal: Salario del personal.
+- Cantidad_de_Servicios: Número de servicios gestionados.
 ```sql
 CREATE VIEW vw_cant_servicios_empleados AS
 SELECT
@@ -246,10 +241,10 @@ GROUP BY
 **Propósito**: Muestra las calificaciones dadas por los clientes.
 
 **Columnas**:
-dni: DNI del cliente.
-nombre: Nombre del cliente.
-puntaje: Puntaje dado.
-id_servicio: ID del servicio calificado.
+- dni: DNI del cliente.
+- nombre: Nombre del cliente.
+- puntaje: Puntaje dado.
+- id_servicio: ID del servicio calificado.
 
 ```sql
 CREATE VIEW vw_clientes_calificaciones AS
@@ -271,8 +266,8 @@ ON
 **Propósito**: Muestra la relación entre servicios y alojamientos.
 
 **Columnas**:
-nombre: Nombre del alojamiento.
-id_alojamiento: ID del alojamiento.
+- nombre: Nombre del alojamiento.
+- id_alojamiento: ID del alojamiento.
 ```sql
 CREATE VIEW vw_servicios_alojamientos AS
 

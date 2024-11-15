@@ -1,5 +1,5 @@
 
-## Vista: vw_top10_servicios
+## Top 10 mejores servicios
 
 **Propósito**: Muestra los 10 mejores servicios basados en el puntaje promedio de las calificaciones.
 
@@ -20,7 +20,7 @@ ORDER BY
 LIMIT 10;
 ```
 /*
-## Vista: vw_top10_peores_servicios
+## Top 10 Peores servicios
 
 Propósito: Muestra los 10 peores servicios basados en el puntaje promedio de las calificaciones.
 
@@ -44,7 +44,7 @@ LIMIT 10;
 ```
 
 /*
-## Vista: promedio_servicios
+## Promedio servicios
 
 Propósito: Muestra el puntaje promedio de todos los servicios.
 
@@ -66,7 +66,7 @@ ORDER BY
 SELECT * FROM promedio_servicios;
 ```
 /*
-## Vista: vw_historial_personal_reservas
+## Historial personas reservas
 
 Propósito: Muestra el historial de reservas gestionadas por el personal.
 
@@ -95,7 +95,7 @@ GROUP BY
 ```
 
 /*
-## Vista: vw_historial_personal_servicios
+## Historial personal servicios
 
 Propósito: Muestra el historial de servicios gestionados por el personal.
 
@@ -134,7 +134,7 @@ GROUP BY
 ```
 
 /*
-## Vista: vw_servicios
+## Servicios
 
 Propósito: Muestra todos los servicios disponibles.
 
@@ -165,7 +165,7 @@ ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
 ```
 
 /*
-## Vista: vw_servicios_activos
+## Servicios Activos
 
 Propósito: Muestra los servicios activos.
 
@@ -195,9 +195,8 @@ FROM servicios s
 WHERE s.status = true
 ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
 ```
-/*
-## Vista: vw_servicios_inactivos
 
+## Servicios Inactivos
 Propósito: Muestra los servicios inactivos.
 
 Columnas:
@@ -226,8 +225,8 @@ FROM servicios s
 WHERE s.status = false
 ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
 ```
-/*
-Vista: vw_cant_servicios_empleados
+
+## Cantidad servicios por empleado
 
 Propósito: Muestra la cantidad de servicios gestionados por cada empleado.
 
@@ -237,8 +236,6 @@ Nombre_Completo: Nombre completo del personal.
 Rol_del_personal: Rol del personal.
 salario_del_personal: Salario del personal.
 Cantidad_de_Servicios: Número de servicios gestionados.
-
-*/
 ```sql
 CREATE VIEW vw_cant_servicios_empleados AS
 SELECT
@@ -252,8 +249,7 @@ FROM
 GROUP BY
     p.dni_personal, p.nombre, p.apellido, p.rol;
 ```
-/*
-Vista: vw_clientes_calificaciones
+## Calificaciones por clientes
 
 Propósito: Muestra las calificaciones dadas por los clientes.
 
@@ -263,7 +259,6 @@ nombre: Nombre del cliente.
 puntaje: Puntaje dado.
 id_servicio: ID del servicio calificado.
 
-*/
 ```sql
 CREATE VIEW vw_clientes_calificaciones AS
 
@@ -279,15 +274,13 @@ JOIN
 ON
     cal.id_cliente = c.dni;
 ```
-/*
-Vista: vw_servicios_alojamientos
+## Alojamientos en Servicios
 
 Propósito: Muestra la relación entre servicios y alojamientos.
 
 Columnas:
 nombre: Nombre del alojamiento.
 id_alojamiento: ID del alojamiento.
-*/
 ```sql
 CREATE VIEW vw_servicios_alojamientos AS
 
@@ -300,4 +293,4 @@ JOIN
     alojamientos a
 ON
     s.id_alojamiento = a.id_alojamiento;
-```sql
+```

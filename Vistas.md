@@ -267,17 +267,20 @@ ON
 
 **Columnas**:
 - nombre: Nombre del alojamiento.
-- id_alojamiento: ID del alojamiento.
+- nombre_Servicio: Nombre del servicio
+- nombre_Alojamiento: Nombre del alojamiento
+- ubicacion_Alojamiento: Lugar donde se encuentra el alojamiento
+- comodidades_Alojamiento: Comodidades que tiene el alojamiento
 ```sql
-CREATE VIEW vw_servicios_alojamientos AS
+CREATE OR REPLACE VIEW "ISFPP2024".vw_servicios_alojamientos
+ AS
+ SELECT s.nombre as nombre_Servicio,
+    a.nombre as nombre_Alojamiento,
+	a.ubicacion as ubicacion_Alojamiento,
+	a.comodidades as comodidades_Alojamiento
+   FROM "ISFPP2024".servicios s
+     JOIN "ISFPP2024".alojamientos a ON s.id_alojamiento = a.id_alojamiento;
 
-SELECT
-    a.nombre,
-    s.id_alojamiento
-FROM
-    servicios s
-JOIN
-    alojamientos a
-ON
-    s.id_alojamiento = a.id_alojamiento;
+ALTER TABLE "ISFPP2024".vw_servicios_alojamientos
+    OWNER TO estudiante;
 ```

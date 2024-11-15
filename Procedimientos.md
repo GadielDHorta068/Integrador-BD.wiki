@@ -1,8 +1,5 @@
-/*
-
-Insertar adicionales seguro
-
-*/
+## Insertar adicionales seguro
+```sql
 CREATE or replace PROCEDURE sp_insertar_adicionales_seguro( id_paqueteS INTEGER,id_seguroS INTEGER,precio numeric(40,2))
 LANGUAGE plpgsql
 AS $$
@@ -17,13 +14,11 @@ BEGIN
     INSERT INTO adicionales_paquete( id_seguro,id_reserva,  precio)
     VALUES (id_paqueteS, id_reserva, precio);
 END;$$;
+```
 
+## Modificar adicionales paquete
 
-/*
-
-Modificar adicionales paquete
-
-*/
+```sql
 CREATE or replace PROCEDURE sp_modificar_adicionales_seguro( id_paquete INTEGER,id_seguro_old INTEGER,id_seguro_new INTEGER)
 LANGUAGE plpgsql
 AS $$
@@ -43,12 +38,11 @@ BEGIN
 	WHERE id_seguro=id_seguro_old and id_paquetes=id_paquete;
 
 END;$$;
+```
 
-/*
+## modificar precio seguro de adicionales_paquete
 
-modificar precio seguro de adicionales_paquete
-
-*/
+```sql
 CREATE or replace PROCEDURE sp_modificar_adicionales_precio( id_paquete INTEGER,id_seguro INTEGER,precio numeric(40,2))
 LANGUAGE plpgsql
 AS $$
@@ -64,11 +58,11 @@ BEGIN
 	WHERE id_seguro=id_seguro and id_paquetes=id_paquete;
 
 END;$$;
+```
 
 
-/*
-Eliminar adicionales
-*/
+## Eliminar adicionales
+```sql
 CREATE or replace PROCEDURE sp_modificar_adicionales_precio( id_paquete INTEGER,id_seguro INTEGER)
 LANGUAGE plpgsql
 AS $$
@@ -82,10 +76,10 @@ BEGIN
 	   delete from adicionales_paquete 	WHERE id_seguro=id_seguro and id_paquetes=id_paquete;
 
 END;$$;
+```
 
-/*
-Insertar calificaciones
-*/
+## Insertar calificaciones
+```sql
 CREATE OR REPLACE PROCEDURE sp_insertar_calificacion(
     id_cliente INTEGER,
     id_servicios INTEGER,
@@ -109,11 +103,11 @@ $$;
 SELECT proname, proargtypes FROM pg_proc WHERE proname = 'sp_insertar_calificacion';
 
 CALL  sp_insertar_calificacion(12345678, 3, 'Deficiente', 2, 'E');
+```
 
-/*
-Eliminar calificaciones
-*/
+## Eliminar calificaciones
 
+```sql
 CREATE or replace PROCEDURE sp_eliminar_calificacion(id_s INTEGER,id_cliente INTEGER)
 LANGUAGE plpgsql
 AS $$
@@ -122,10 +116,10 @@ BEGIN
    delete from Calificaciones c where c.id_servicio=id_s and c.id_cliente=id_cliente;
 END;
 $$;
+```
 
-/*
-Añadir empleados
-*/
+## Añadir empleados
+```sql
 create or replace procedure sp_añadir_empleado(dni INTEGER,rol varchar(10),salario  double precision,nombre varchar(20),apellido varchar(20))
 LANGUAGE plpgsql
 AS $$
@@ -136,11 +130,10 @@ INSERT INTO Calificaciones (dni_personal,rol,salario,nombre,apellido)
 
 end;
 $$;
+```
 
-
-/*
-Eliminar empleado y reemplazar sus tareas por otro
-*/
+## Eliminar empleado y reemplazar sus tareas por otro
+```sql
 CREATE or replace PROCEDURE sp_eliminar_empleado(dni INTEGER,nuevoEmpleado INTEGER)
 LANGUAGE plpgsql
 AS $$
@@ -168,11 +161,10 @@ EXCEPTION
     WHEN others THEN
         RAISE NOTICE 'Ocurrió un error inesperado: %', SQLERRM;
 end;$$;
+```
 
-
-/*
-Añadir rol al personal
-*/
+## Añadir rol al personal
+```sql
 CREATE or replace PROCEDURE sp_personal_modificar_rol(dni INTEGER,nuevo_rol varchar(10))
 LANGUAGE plpgsql
 AS $$
@@ -182,10 +174,11 @@ update  personal e
 SET e.rol =nuevo_rol
 WHERE e.dni_personal = dni;
 end;$$;
+```
 
-/*
-Modificar salario a personal
-*/
+## Modificar salario a personal
+
+```sql
 CREATE or replace PROCEDURE sp_personal_modificar_salario(dni INTEGER,nuevo_salario double precision)
 LANGUAGE plpgsql
 AS $$
@@ -196,10 +189,11 @@ SET e.salario =nuevo_salario
 WHERE e.dni_personal = dni;
 end;
 $$;
+```
 
-/*
-Modificar el nombre de personal
-*/
+## Modificar el nombre de personal
+
+```sql
 CREATE or replace PROCEDURE sp_personal_modificar_nombre(dni INTEGER,nuevo_nombre varchar(20))
 LANGUAGE plpgsql
 AS $$
@@ -210,10 +204,10 @@ SET e.nombre =nuevo_nombre
 WHERE e.dni_personal = dni;
 end;
 $$;
+```
 
-/*
-Modificar apellido de persona
-*/
+## Modificar apellido de persona
+```sql
 CREATE or replace PROCEDURE sp_personal_modificar_apellido(dni INTEGER,nuevo_apellido varchar(20))
 LANGUAGE plpgsql
 AS $$
@@ -224,10 +218,10 @@ SET e.apellido =nuevo_apellido
 WHERE e.dni_personal = dni;
 end;
 $$;
+```
 
-/*
-Crear un nuevo adicional
-*/
+## Crear un nuevo adicional
+```sql
 CREATE OR REPLACE PROCEDURE sp_insertar_adicional(id_seguro INTEGER, id_reserva INTEGER, precio numeric)
 AS $$
 BEGIN
@@ -242,10 +236,10 @@ BEGIN
     VALUES (id_seguro, id_reserva, precio);
 END;
 $$ LANGUAGE plpgsql;
+```
 
-/*
-Borrar un tipo de adicional
-*/
+## Borrar un tipo de adicional
+```sql
 CREATE OR REPLACE PROCEDURE sp_borrar_adicional(id_seguro INTEGER, id_reserva INTEGER)
 AS $$
 BEGIN
@@ -260,11 +254,11 @@ BEGIN
     WHERE id_seguro = id_seguro AND id_reserva = id_reserva;
 END;
 $$ LANGUAGE plpgsql;
+```
 
 
-/*
-Actualizar precio del seguro
-*/
+## Actualizar precio del seguro
+```sql
 CREATE OR REPLACE PROCEDURE sp_actualizar_adicional(id_seguro INTEGER, id_reserva INTEGER, nuevo_precio numeric)
 AS $$
 BEGIN
@@ -280,9 +274,10 @@ BEGIN
     WHERE id_seguro = id_seguro AND id_reserva = id_reserva;
 END;
 $$ LANGUAGE plpgsql;
+```
 
-/*
-Sobrecarga del método para actualizar id_reserva, precio o ambos */
+## Sobrecarga del método para actualizar id_reserva, precio o ambos */
+```sql
 CREATE OR REPLACE PROCEDURE sp_actualizar_adicional(id_seguro INTEGER, id_reserva INTEGER, nuevo_id_reserva INTEGER DEFAULT NULL, nuevo_precio numeric DEFAULT NULL)
 AS $$
 BEGIN
@@ -300,11 +295,12 @@ BEGIN
     SET id_reserva = COALESCE(nuevo_id_reserva, id_reserva),
         precio = COALESCE(nuevo_precio, precio)
     WHERE id_seguro = id_seguro AND id_reserva = id_reserva;
-END;$$ LANGUAGE plpgsql;
+END;
+$$ LANGUAGE plpgsql;
+```
 
-/*
-Agregar un nuevo servicio
-*/
+## Agregar un nuevo servicio
+```sql
 CREATE OR REPLACE PROCEDURE sp_Agregar_Servicio(id_tipo_Servicio INTEGER,tipo_servicio TEXT, precio double precision)
 LANGUAGE plpgsql
 AS $$
@@ -326,10 +322,10 @@ BEGIN
 	END IF;
 END;
 $$;
+```
 
-/*
-agregar un serivio
-*/
+## agregar un serivio
+```sql
 CREATE OR REPLACE PROCEDURE sp_Agregar_Servicio(id_alojamiento INTEGER, id_VA TEXT, id_Transporte INTEGER,
 	id_Excurcion INTEGER, precio double precision)
 	LANGUAGE plpgsql
@@ -360,11 +356,10 @@ BEGIN
 	END IF;
 END;
 $$;
+```
 
-
-/*
-Eliminar un servicio
-*/
+## Eliminar un servicio
+```sql
 CREATE OR REPLACE PROCEDURE sp_Eliminar_Servicio(id_servicio INTEGER)
 LANGUAGE plpgsql
 AS $$
@@ -376,10 +371,10 @@ BEGIN
 	END IF;
 END;
 $$;
+```
 
-/*
 Quitar un servicio de su disponibilidad
-*/
+```sql
 CREATE OR REPLACE PROCEDURE sp_Desabilitar_Servicio(id_servicio INTEGER)
 LANGUAGE plpgsql
 AS $$
@@ -394,10 +389,10 @@ BEGIN
     END IF;
 END;
 $$;
+```
 
-/*
-Modificar precio de un servicio
-*/
+## Modificar precio de un servicio
+```sql
 CREATE OR REPLACE PROCEDURE sp_Modificar_Servicio_precio(id_servicio INTEGER, precio double precision)
 LANGUAGE plpgsql
 AS $$
@@ -418,10 +413,10 @@ BEGIN
     END IF;
 END;
 $$;
+```
 
-/*
--- Procedimiento para agregar servicio tipo Alojamiento
-*/
+##  Procedimiento para agregar servicio tipo Alojamiento
+```sql
 CREATE OR REPLACE PROCEDURE sp_Agregar_servicio_tipo_alojamiento(id_alojamiento INTEGER, precio double precision)
 LANGUAGE plpgsql
 AS $$
@@ -445,8 +440,10 @@ BEGIN
     END IF;
 END;
 $$;
+```
 
--- Procedimiento para agregar servicio tipo Vehículo de Alquiler
+##  Procedimiento para agregar servicio tipo Vehículo de Alquiler
+```sql
 CREATE OR REPLACE PROCEDURE sp_Agregar_servicio_tipo_Vehiculo_alquiler(id_VA TEXT, precio double precision)
 LANGUAGE plpgsql
 AS $$
@@ -470,8 +467,10 @@ BEGIN
     END IF;
 END;
 $$;
+```
 
--- Procedimiento para agregar servicio tipo Excurción
+##  Procedimiento para agregar servicio tipo Excurción
+```sql
 CREATE OR REPLACE PROCEDURE sp_Agregar_servicio_tipo_Excurcion(id_Excurcion INTEGER, precio double precision)
 LANGUAGE plpgsql
 AS $$
@@ -495,10 +494,11 @@ BEGIN
     END IF;
 END;
 $$;
+```
 
-/*
-Agregar un tipo de transporte
-*/
+## Agregar un tipo de transporte
+
+```sql
 CREATE OR REPLACE PROCEDURE sp_Agregar_servicio_tipo_Transporte(id_Transporte INTEGER, precio double precision)
 LANGUAGE plpgsql
 AS $$
@@ -522,3 +522,4 @@ BEGIN
     END IF;
 END;
 $$;
+```

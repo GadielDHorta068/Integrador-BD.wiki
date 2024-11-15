@@ -1,9 +1,12 @@
-Trigger: nombre_servicio_trigger
+## Trigger: nombre_servicio_trigger
 
-Función Asociada: agregar_servicio_nombre
-Propósito: Asigna un nombre al servicio basado en el tipo de servicio (alojamiento, vehículo de alquiler, transporte, excursión).
-Evento: Se ejecuta antes de insertar o actualizar una fila en la tabla servicios.
-Lógica: Determina el nombre del servicio según el ID no nulo y asigna un valor predeterminado de 'Otro' si no se encuentra un tipo específico.
+**Función Asociada**: agregar_servicio_nombre
+
+**Propósito**: Asigna un nombre al servicio basado en el tipo de servicio (alojamiento, vehículo de alquiler, transporte, excursión).
+
+**Evento**: Se ejecuta antes de insertar o actualizar una fila en la tabla servicios.
+
+**Lógica**: Determina el nombre del servicio según el ID no nulo y asigna un valor predeterminado de 'Otro' si no se encuentra un tipo específico.
 ```sql
 CREATE OR REPLACE FUNCTION agregar_servicio_nombre()
 RETURN TRIGGER AS $$
@@ -20,6 +23,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
+
 ```sql
 CREATE TRIGGER nombre_servicio_trigger
 BEFORE INSERT OR UPDATE ON servicios
@@ -27,12 +31,15 @@ FOR EACH ROW
 EXECUTE FUNCTION agregar_servicio_nombre();
 ```
 
-Trigger: tr_actualizar_item_reserva_no_pagos
+## Trigger: tr_actualizar_item_reserva_no_pagos
 
-Función Asociada: actualizar_item_reserva_no_pagos
-Propósito: Actualiza los registros en item_reserva con el nuevo id_servicio y precio si el servicio no ha sido pagado.
-Evento: Se ejecuta después de insertar una fila en la tabla servicios.
-Lógica: Busca el id_servicio anterior basado en el tipo de servicio y actualiza los registros correspondientes en item_reserva.
+**Función Asociada**: actualizar_item_reserva_no_pagos
+
+**Propósito**: Actualiza los registros en item_reserva con el nuevo id_servicio y precio si el servicio no ha sido pagado.
+
+**Evento**: Se ejecuta después de insertar una fila en la tabla servicios.
+
+**Lógica**: Busca el id_servicio anterior basado en el tipo de servicio y actualiza los registros correspondientes en item_reserva.
 ```sql
 CREATE OR REPLACE FUNCTION actualizar_item_reserva_no_pagos()
 RETURNS TRIGGER AS $$
@@ -82,7 +89,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
--- Trigger para ejecutar la función después de insertar en la tabla 'servicios'
+##  Trigger para ejecutar la función después de insertar en la tabla 'servicios'
 ```sql
 CREATE TRIGGER tr_actualizar_item_reserva_no_pagos
 AFTER INSERT ON servicios
@@ -90,7 +97,7 @@ FOR EACH ROW
 EXECUTE FUNCTION actualizar_item_reserva_no_pagos();
 ```
 
-/*Trigger cuando se modifica una fila, se crea una nueva de servicio*/
+## Trigger cuando se modifica una fila, se crea una nueva de servicio*/
 ```sql
 CREATE OR REPLACE FUNCTION agregar_nueva_fila_servicio()
 RETURNS TRIGGER AS $$
@@ -112,25 +119,31 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-Trigger: agregar_nueva_fila_servicio_trigger
+## Trigger: agregar_nueva_fila_servicio_trigger
 
-Función Asociada: agregar_nueva_fila_servicio
-Propósito: Deshabilita el servicio antiguo y agrega un nuevo servicio basado en el tipo de servicio modificado.
-Evento: Se ejecuta antes de actualizar una fila en la tabla servicios.
-Lógica: Llama a procedimientos almacenados específicos para deshabilitar el servicio antiguo y agregar uno nuevo según el tipo de servicio.
+**Función Asociada**: agregar_nueva_fila_servicio
 
+**Propósito**: Deshabilita el servicio antiguo y agrega un nuevo servicio basado en el tipo de servicio modificado.
+
+**Evento**: Se ejecuta antes de actualizar una fila en la tabla servicios.
+
+**Lógica**: Llama a procedimientos almacenados específicos para deshabilitar el servicio antiguo y agregar uno nuevo según el tipo de servicio.
+```sql
 CREATE TRIGGER agregar_nueva_fila_servicio_trigger
 BEFORE UPDATE ON servicios
 FOR EACH ROW
 EXECUTE FUNCTION agregar_nueva_fila_servicio();
 ```
 
-Trigger: tr_actualizar_item_paquete_servicio
+## Trigger: tr_actualizar_item_paquete_servicio
 
-Función Asociada: actualizar_item_paquete_servicio
-Propósito: Actualiza los registros en item_paquete con el nuevo id_servicio.
-Evento: Se ejecuta después de insertar una fila en la tabla servicios.
-Lógica: Determina el id_servicio anterior basado en el tipo de servicio y actualiza los registros correspondientes en item_paquete mediante la función actualizar_servicio_en_paquetes.
+**Función Asociada**: actualizar_item_paquete_servicio
+
+**Propósito**: Actualiza los registros en item_paquete con el nuevo id_servicio.
+
+**Evento**: Se ejecuta después de insertar una fila en la tabla servicios.
+
+**Lógica**: Determina el id_servicio anterior basado en el tipo de servicio y actualiza los registros correspondientes en item_paquete mediante la función actualizar_servicio_en_paquetes.
 
 ```sql
 CREATE OR REPLACE FUNCTION actualizar_item_paquete_servicio()
@@ -166,7 +179,7 @@ FOR EACH ROW
 EXECUTE FUNCTION actualizar_item_paquete_servicio();
 ```
 
-/* Trigger que elimina una fila de servicio si no tiene ningún tipo de servicio asociado */
+##  Trigger que elimina una fila de servicio si no tiene ningún tipo de servicio asociado */
 ```sql
 CREATE OR REPLACE FUNCTION eliminar_servicios_sin_tipo_servicio()
 RETURNS TRIGGER AS $$

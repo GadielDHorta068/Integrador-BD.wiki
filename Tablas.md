@@ -9,6 +9,7 @@
 - **puntaje**: Columna de tipo `SMALLINT` que no permite valores nulos y debe estar entre 1 y 10.
 
 **Clave primaria compuesta**: Compuesta por `ID_cliente` y `ID_servicio`.
+
 [Contenido de la tabla](https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-calificaciones)
 
 ```sql
@@ -51,6 +52,7 @@ REFERENCES servicios(id_servicio);
 **precio**: Columna de tipo `double precision` que no permite valores nulos y debe ser mayor a 0.
 
 **Restricción de un solo ID**: Asegura que solo uno de los IDs (`ID_Vehiculo_alquiler`, `ID_Transporte`, `ID_excursion`, `ID_alojamiento`) sea no nulo.
+
 [Contenido de la tabla](https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-servicios)
 ```sql
 CREATE TABLE IF NOT EXISTS Servicios(
@@ -91,6 +93,7 @@ CREATE TABLE IF NOT EXISTS Servicios(
 - **salario**: Columna de tipo `double precision` que no permite valores nulos y debe ser mayor a 0.
 - **nombre**: Columna de tipo `varchar(20)` que no permite valores nulos y debe comenzar con una letra mayúscula.
 - **apellido**: Columna de tipo `varchar(20)` que no permite valores nulos y debe comenzar con una letra mayúscula.
+
 [Contenido de la tabla Personal](https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-personal)
 ```sql
 CREATE TABLE IF NOT EXISTS Personal(

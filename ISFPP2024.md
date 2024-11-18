@@ -16,7 +16,7 @@
 2. [Dificultades](#dificultades)
 3. [Experiencia grupal](#experiencia-grupal)
 4. [Mejoras propuestas](#mejoras-propuestas)
-5. [Creacion de Tablas](#creacion-de-las-tablas)
+5. [Desarrollo del proyecto](#desarrollo-del-proyecto)
 ---
 
 ## División de tareas
@@ -81,18 +81,32 @@ mejores resultados.
    Actualmente es solo descriptivo; debería determinar permisos y privilegios para establecer un control más detallado sobre las acciones que cada miembro puede realizar.
 
 ---
-5. ## Creacion de las tablas
+5. ## Desarrollo del proyecto
 
-Fue el primer paso en el desarrollo del trabajo, las mismas pueden ser encontradas en los siguientes enlaces
+**Creacion de tablas**
+
+Una tabla es una estructura que organiza los datos en filas y columnas. Cada tabla tiene un nombre único en la base de datos, y está compuesta por:
+
+- Columnas (Campos): Cada columna tiene un nombre y un tipo de datos (por ejemplo, INTEGER, VARCHAR, DATE), definiendo el tipo de información que puede almacenar.
+
+- Filas (Registros): Cada fila representa un conjunto de datos relacionado, donde cada valor corresponde a una columna específica.
+
+Las tablas son fundamentales en las bases de datos relacionales, ya que permiten organizar, almacenar y consultar grandes cantidades de datos de manera estructurada y eficiente.
 
 [Documentacion de **Tablas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Tablas)
+---
+**Creacion de vistas**
+
 
 [Documentacion de **Vistas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Vistas)
-
+---
+**Creacion de las funciones**
 [Documentacion de **Funciones**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Funciones)
-
+---
+**Creacion de los triggers**
 [Documentacion de **Triggers**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Triggers)
-
+---
+**Creacion de procedimientos**
 [Documentacion de **Procedimientos**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Procedimientos)
-
+---
 ---

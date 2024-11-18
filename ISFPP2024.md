@@ -135,14 +135,14 @@ mejores resultados.
 
 ## 6. División de tareas
 
-| Tarea                 | Creación          | Procedimientos     | Triggers           | Correcciones       | Inserción de datos |
-|-----------------------|-------------------|--------------------|--------------------|--------------------|--------------------|
-| **Servicio**          | Martínez          | Martínez          | Martínez           | Aguilar, Martínez, D'Horta  | D'Horta            |
-| **Calificaciones**    | Aguilar           | Aguilar           |             | Aguilar, Martínez, D'Horta  | D'Horta            |
-| **Ítem Reserva**      | Martínez          | Martínez           | Aguilar            | Aguilar, Martínez, D'Horta  | D'Horta            |
-| **Adicionales Paquete**|Aguilar           | Aguilar           | D'Horta            | Aguilar, Martínez, D'Horta  | D'Horta            |
-| **Adicionales Reserva**| D'Horta          | D'Horta           | D’Horta   | Aguilar, Martínez, D'Horta  | D'Horta            |
-| **Personal**          |Aguilar            | Aguilar           |           | Aguilar, Martínez, D'Horta  | D'Horta            |
+| Tarea                 | Creación          | Procedimientos     | Triggers           | Correcciones       | Inserción de datos | Vistas   |
+|-----------------------|-------------------|--------------------|--------------------|--------------------|--------------------|----------|
+| **Servicio**          | Martínez          | Martínez          | Martínez           | Aguilar, Martínez, D'Horta  | D'Horta    |Aguilar, Martínez|
+| **Calificaciones**    | Aguilar           | Aguilar           |             | Aguilar, Martínez, D'Horta  | D'Horta           |Aguilar,D'Horta |
+| **Ítem Reserva**      | Martínez          | Martínez           | Aguilar            | Aguilar, Martínez, D'Horta  | D'Horta   |Aguilar|
+| **Adicionales Paquete**|Aguilar           | Aguilar           | D'Horta            | Aguilar, Martínez, D'Horta  | D'Horta    |Aguilar|
+| **Adicionales Reserva**| D'Horta          | D'Horta           | D’Horta   | Aguilar, Martínez, D'Horta  | D'Horta            |Aguilar|
+| **Personal**          |Aguilar            | Aguilar           |           | Aguilar, Martínez, D'Horta  | D'Horta            |D'Horta,Martínez|
 
 ---
 

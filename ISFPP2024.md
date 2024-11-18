@@ -17,13 +17,14 @@
 3. [Experiencia grupal](#experiencia-grupal)
 4. [Mejoras propuestas](#mejoras-propuestas)
 5. [Desarrollo del proyecto](#desarrollo-del-proyecto)
+6. [Diagramas UML](#diagramas-uml)
 ---
 
 ## División de tareas
 
 | Tarea                 | Creación          | Procedimientos     | Triggers           | Correcciones       | Inserción de datos |
 |-----------------------|-------------------|--------------------|--------------------|--------------------|--------------------|
-| **Servicio**          | Martínez          | Martínez           | Martínez           | Aguilar, Martínez, D'Horta  | D'Horta            |
+| **Servicio**          | Martínez          | Martínez          | Martínez           | Aguilar, Martínez, D'Horta  | D'Horta            |
 | **Calificaciones**    | Aguilar           | Aguilar           |             | Aguilar, Martínez, D'Horta  | D'Horta            |
 | **Ítem Reserva**      | Martínez          | Martínez           | Aguilar            | Aguilar, Martínez, D'Horta  | D'Horta            |
 | **Adicionales Paquete**|Aguilar           | Aguilar           | D'Horta            | Aguilar, Martínez, D'Horta  | D'Horta            |
@@ -59,7 +60,6 @@ El proyecto ofreció una experiencia similar a un entorno laboral real, siendo e
 - **Martínez:**  
   El planteamiento de los procedimiento y funciones relacionadas con la tabla de servicios resultó complicado, ya que implicaba considerar las diferentes dependencias, claves foráneas que daban las tablas relacionadas. De igual manera, el planteamiento de sus triggers y views tuvo sus complicaciones.
 
-
 - **D’Horta:**  
   Tuve dificultades a la hora de poblar las tablas, ya que fue la segunda tarea luego de que las tablas estuvieran creadas. Ocurría que las FK y algunas restricciones estaban deshabilitadas por falta de tablas intermedias o filas de otros grupos. Eso hizo que tuviera que cargarlas con mucha conciencia, pero, aun así, después tuve que revisar todos los datos ingresados. Hace poco desaparecieron muchos datos que había cargado, lo cual fue descubierto por mi compañera al querer probar procedimientos y funciones. 
 Otra dificultad fueron algunas inconsistencias entre el diagrama, las tablas y los nombres de los atributos, y la realidad de cómo estaba implementada la base de datos, lo que me generaba errores en métodos que tendrían que haber funcionado a la primera. 
@@ -84,8 +84,7 @@ mejores resultados.
 5. ## Desarrollo del proyecto
 
 **Creacion de tablas**
-
-Una tabla es una estructura que organiza los datos en filas y columnas. Cada tabla tiene un nombre único en la base de datos, y está compuesta por:
+  Una tabla es una estructura que organiza los datos en filas y columnas. Cada tabla tiene un nombre único en la base de datos, y está compuesta por:
 
 - Columnas (Campos): Cada columna tiene un nombre y un tipo de datos (por ejemplo, INTEGER, VARCHAR, DATE), definiendo el tipo de información que puede almacenar.
 
@@ -94,19 +93,30 @@ Una tabla es una estructura que organiza los datos en filas y columnas. Cada tab
 Las tablas son fundamentales en las bases de datos relacionales, ya que permiten organizar, almacenar y consultar grandes cantidades de datos de manera estructurada y eficiente.
 
 [Documentacion de **Tablas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Tablas)
+
 ---
 **Creacion de vistas**
-
-
+  Una vista es una tabla virtual basada en el resultado de una consulta SQL. Las vistas no almacenan datos por sí mismas, sino que representan un conjunto de datos almacenados en una o más tablas.
 [Documentacion de **Vistas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Vistas)
+
 ---
+
 **Creacion de las funciones**
+  Una función es un bloque de código que realiza una tarea específica y devuelve un valor. Las funciones en SQL se utilizan para encapsular lógica compleja, reutilizar código y realizar operaciones sobre datos de manera consistente.
 [Documentacion de **Funciones**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Funciones)
+
 ---
+
 **Creacion de los triggers**
+  Un trigger (o disparador) es un tipo especial de procedimiento almacenado que se ejecuta automáticamente en respuesta a ciertos eventos en una tabla o vista. Los triggers se utilizan para asegurar la integridad de los datos, realizar validaciones automáticas, o llevar a cabo tareas específicas cuando ocurren cambios en los datos.
 [Documentacion de **Triggers**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Triggers)
+
 ---
+
 **Creacion de procedimientos**
+  Un procedimiento almacenado en SQL es un conjunto de instrucciones SQL predefinidas y guardadas en la base de datos. Los procedimientos almacenados permiten encapsular lógica compleja en una única unidad reutilizable, lo que mejora la modularidad y facilita el mantenimiento del código.
 [Documentacion de **Procedimientos**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Procedimientos)
 ---
+6. ## Diagramas UML
+
 ---

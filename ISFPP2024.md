@@ -51,9 +51,12 @@ Cada servicio asociado a una reserva es registrado en la tabla item_reserva. Est
 
 ## 2. Diagramas UML
 
-[Diagrama grupo rosa](https://drive.google.com/file/d/18KB_bKpanMqm5qf03HjQkoYbr68eKxME/view?usp=sharing)
+[**Diagrama grupo rosa**](https://drive.google.com/file/d/18KB_bKpanMqm5qf03HjQkoYbr68eKxME/view?usp=sharing)
+
 ![ClaseProyect (4)-Página-1 drawio](https://github.com/user-attachments/assets/aba17dd5-c11c-4c92-a871-dea6634c95f8)
-[Diagrama General](https://drive.google.com/file/d/1Ykn8lkEBHSvq9y2VLVi17AjAItZ2oybQ/view?usp=sharing)
+
+[**Diagrama General**](https://drive.google.com/file/d/1Ykn8lkEBHSvq9y2VLVi17AjAItZ2oybQ/view?usp=sharing)
+
 ![Bosco viajes F drawio](https://github.com/user-attachments/assets/d903b052-4d7c-4442-b2d8-8870b733a3c9)
 
 ---

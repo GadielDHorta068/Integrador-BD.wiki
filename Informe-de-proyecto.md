@@ -26,9 +26,9 @@
 | **Servicio**          | Martínez          | Martínez           | Martínez           | Aguilar, Martínez, D'Horta  | D'Horta            |
 | **Calificaciones**    | Aguilar           | Aguilar           |             | Aguilar, Martínez, D'Horta  | D'Horta            |
 | **Ítem Reserva**      | Martínez          | Martínez           | Aguilar            | Aguilar, Martínez, D'Horta  | D'Horta            |
-| **Adicionales Paquete**| Martínez, Aguilar| Martínez, Aguilar  | Aguilar            | Aguilar, Martínez  | D'Horta            |
-| **Adicionales Reserva**| Martínez, Aguilar| Martínez, Aguilar  | Aguilar, D’Horta   | Aguilar, Martínez  | D'Horta            |
-| **Personal**          | Martínez, Aguilar| Martínez, Aguilar  | D’Horta            | Aguilar, Martínez  | D'Horta            |
+| **Adicionales Paquete**|Aguilar           | Aguilar           | D'Horta            | Aguilar, Martínez, D'Horta  | D'Horta            |
+| **Adicionales Reserva**| D'Horta          | D'Horta           | D’Horta   | Aguilar, Martínez, D'Horta  | D'Horta            |
+| **Personal**          |Aguilar            | Aguilar           |           | Aguilar, Martínez, D'Horta  | D'Horta            |
 
 ---
 

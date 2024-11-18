@@ -125,8 +125,9 @@ Un procedimiento almacenado en SQL es un conjunto de instrucciones SQL predefini
 
 ## 6. Diagramas UML
 
-![Bosco viajes F drawio](https://github.com/user-attachments/assets/d903b052-4d7c-4442-b2d8-8870b733a3c9)
 ![ClaseProyect (4)-Página-1 drawio](https://github.com/user-attachments/assets/aba17dd5-c11c-4c92-a871-dea6634c95f8)
+![Bosco viajes F drawio](https://github.com/user-attachments/assets/d903b052-4d7c-4442-b2d8-8870b733a3c9)
+
 
 
 ---

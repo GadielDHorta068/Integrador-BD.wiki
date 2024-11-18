@@ -12,14 +12,14 @@
 
 ## Contenido
 
-1. [Introduccion](#introduccion)
-2. [Diagramas UML](#diagramas-uml)
-3. [Diseño](#diseño)
-4. [Desarrollo del proyecto](#desarrollo-del-proyecto)
-5. [Experiencia grupal](#experiencia-grupal)
-6. [División de tareas](#división-de-tareas)
-7. [Dificultades](#dificultades)
-8. [Mejoras propuestas](#mejoras-propuestas)
+1. [Introduccion](#1-introduccion)
+2. [Diagramas UML](#2-diagramas-uml)
+3. [Diseño](#3-diseño)
+4. [Desarrollo del proyecto](#4-desarrollo-del-proyecto)
+5. [Experiencia grupal](#5-experiencia-grupal)
+6. [División de tareas](#6-división-de-tareas)
+7. [Dificultades](#7-dificultades)
+8. [Mejoras propuestas](#8-mejoras-propuestas)
 
 
 ---

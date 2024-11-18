@@ -36,6 +36,17 @@
 ---
 ## 3. Diseño
 ### consideraciones, decisiones y/o limitaciones del sistema.
+
+- Algunas de las consideraciones iniciales del proyecto fueron descartadas, como la necesidad de verificar que los `clientes` hayan utilizado un servicio antes de calificarlo. Para simplificar, tomamos como referencia el modelo de reseñas de Google, donde cualquier usuario puede opinar sobre un servicio, independientemente de si lo ha utilizado o no.
+
+- La tabla de `personal` solo permite que los empleados que están asociados directamente con la empresa figuren en la tabla de servicios como encargados. No se permite la tercerización de servicios.
+
+- Las tablas adicionales de servicio/paquete podrían implementar herencia, ya que comparten atributos comunes, como la ID de seguro y su precio. La única diferencia radica en el tipo de entidad (`paquete` o `reserva`). Sin embargo, se optó por la tercera forma de herencia, en la cual cada tabla hija es completamente independiente y contiene todos los datos relevantes para simplificar la inserción.
+
+- En el diagrama general, también se observan similitudes entre las tablas `ítem_reserva` e `ítem_paquete`, Inicialmente se tenía la intención de unificar ambas tablas en una sola. Sin embargo, la tabla `ítem_paquete` fue retirada de nuestro grupo, por lo que ahora son dos tablas distintas.
+
+- La tabla de `servicios` presenta herencia en la segunda forma, en la cual nuestro grupo posee la tabla base y el grupo amarillo tiene las tablas de subclase.
+
 ---
 ## 4. Desarrollo del proyecto
 

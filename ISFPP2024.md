@@ -13,50 +13,66 @@
 ## Contenido
 
 1. [Introduccion](#introduccion)
-1. [División de tareas](#división-de-tareas)
-2. [Dificultades](#dificultades)
-3. [Experiencia grupal](#experiencia-grupal)
-4. [Mejoras propuestas](#mejoras-propuestas)
-5. [Desarrollo del proyecto](#desarrollo-del-proyecto)
-6. [Diagramas UML](#diagramas-uml)
+2. [Diagramas UML](#diagramas-uml)
+4. [Desarrollo del proyecto](#desarrollo-del-proyecto)
+5. [Experiencia grupal](#experiencia-grupal)
+6. [División de tareas](#división-de-tareas)
+7. [Dificultades](#dificultades)
+8. [Mejoras propuestas](#mejoras-propuestas)
+
+
 ---
 
-## Introduccion
+## 1. Introduccion
 123 fosiles blabla bla
 
 ---
 
-## División de tareas
+## 2. Diagramas UML
 
-| Tarea                 | Creación          | Procedimientos     | Triggers           | Correcciones       | Inserción de datos |
-|-----------------------|-------------------|--------------------|--------------------|--------------------|--------------------|
-| **Servicio**          | Martínez          | Martínez          | Martínez           | Aguilar, Martínez, D'Horta  | D'Horta            |
-| **Calificaciones**    | Aguilar           | Aguilar           |             | Aguilar, Martínez, D'Horta  | D'Horta            |
-| **Ítem Reserva**      | Martínez          | Martínez           | Aguilar            | Aguilar, Martínez, D'Horta  | D'Horta            |
-| **Adicionales Paquete**|Aguilar           | Aguilar           | D'Horta            | Aguilar, Martínez, D'Horta  | D'Horta            |
-| **Adicionales Reserva**| D'Horta          | D'Horta           | D’Horta   | Aguilar, Martínez, D'Horta  | D'Horta            |
-| **Personal**          |Aguilar            | Aguilar           |           | Aguilar, Martínez, D'Horta  | D'Horta            |
+![ClaseProyect (4)-Página-1 drawio](https://github.com/user-attachments/assets/aba17dd5-c11c-4c92-a871-dea6634c95f8)
+![Bosco viajes F drawio](https://github.com/user-attachments/assets/d903b052-4d7c-4442-b2d8-8870b733a3c9)
 
 
+## 4. Desarrollo del proyecto
+
+### **Creación de tablas**
+Una tabla es una estructura que organiza los datos en filas y columnas. Cada tabla tiene un nombre único en la base de datos, y está compuesta por:
+
+- **Columnas (Campos):** Cada columna tiene un nombre y un tipo de datos (por ejemplo, `INTEGER`, `VARCHAR`, `DATE`), definiendo el tipo de información que puede almacenar.
+- **Filas (Registros):** Cada fila representa un conjunto de datos relacionado, donde cada valor corresponde a una columna específica.
+
+Las tablas son fundamentales en las bases de datos relacionales, ya que permiten organizar, almacenar y consultar grandes cantidades de datos de manera estructurada y eficiente.
+
+[Documentación de **Tablas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Tablas)
+
+
+### **Creación de vistas**
+Una vista es una tabla virtual basada en el resultado de una consulta SQL. Las vistas no almacenan datos por sí mismas, sino que representan un conjunto de datos almacenados en una o más tablas.
+
+[Documentación de **Vistas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Vistas)
+
+
+### **Creación de las funciones**
+Una función es un bloque de código que realiza una tarea específica y devuelve un valor. Las funciones en SQL se utilizan para encapsular lógica compleja, reutilizar código y realizar operaciones sobre datos de manera consistente.
+
+[Documentación de **Funciones**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Funciones)
+
+
+### **Creación de los triggers**
+Un trigger (o disparador) es un tipo especial de procedimiento almacenado que se ejecuta automáticamente en respuesta a ciertos eventos en una tabla o vista. Los triggers se utilizan para asegurar la integridad de los datos, realizar validaciones automáticas o llevar a cabo tareas específicas cuando ocurren cambios en los datos.
+
+[Documentación de **Triggers**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Triggers)
+
+
+### **Creación de procedimientos**
+Un procedimiento almacenado en SQL es un conjunto de instrucciones SQL predefinidas y guardadas en la base de datos. Los procedimientos almacenados permiten encapsular lógica compleja en una única unidad reutilizable, lo que mejora la modularidad y facilita el mantenimiento del código.
+
+[Documentación de **Procedimientos**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Procedimientos)
 
 ---
 
-## Dificultades
-
-1. **Triggers:**  
-   - En el contexto de un trabajo grupal, el reto principal de los triggers fue asegurarse de que no interfieran con otras partes del proyecto y confirmar su correcto funcionamiento
-
-2. **Tabla Servicio:**  
-   - El planteamiento de la tabla servicio, en particular requirió un análisis en profundidad en la inserción ,modificación ya que posee  cuatro claves foráneas pertenecientes a diferentes tablas, para lo cual es imperativo que fueran diseñados métodos de inserción para cada uno de los tipos y un método general el cual posee una lógica que permite una inserción de un solo tipo de equipo a la vez.
-
-3. **Discrepancias de diseño:**  
-   - Se identificaron discrepancias entre las estructuras y procedimientos diseñados por los distintos grupos. Esto evidencia que no hubo una alineación adecuada en cuanto a los criterios de diseño y las dependencias entre los módulos. En particular, la falta de sincronización afectó la integración de las tablas y procedimientos, ya que algunas dependencias clave, como las claves foráneas o la normalización de las tablas, no estaban completamente definidas o implementadas al momento de realizar pruebas conjuntas.
-
-4. **Retroalimentación insuficiente:**  
-   - Creemos que la retroalimentación es una parte clave para mejorar continuamente. En este proyecto, quizá podríamos haber dedicado más tiempo a compartir opiniones sobre nuestras contribuciones con los profesores, lo que nos habría permitido pulir aún más nuestro trabajo en conjunto
----
-
-## Experiencia grupal
+## 5. Experiencia grupal
 
 El proyecto ofreció una experiencia similar a un entorno laboral real, siendo el mayor desafío la **coordinación y comunicación entre los grupos**. La asignación inicial de tareas fue complicada debido a la falta de acuerdo entre los integrantes.
 
@@ -74,10 +90,39 @@ Otra dificultad fueron algunas inconsistencias entre el diagrama, las tablas y l
 Por otro lado, me gustó el tema de hacer un trabajo práctico grupal dividido entre todo el curso con un tema bien completo, pero si lográbamos empezarlo antes seguro se lograban 
 mejores resultados.
 
+---
+
+## 6. División de tareas
+
+| Tarea                 | Creación          | Procedimientos     | Triggers           | Correcciones       | Inserción de datos |
+|-----------------------|-------------------|--------------------|--------------------|--------------------|--------------------|
+| **Servicio**          | Martínez          | Martínez          | Martínez           | Aguilar, Martínez, D'Horta  | D'Horta            |
+| **Calificaciones**    | Aguilar           | Aguilar           |             | Aguilar, Martínez, D'Horta  | D'Horta            |
+| **Ítem Reserva**      | Martínez          | Martínez           | Aguilar            | Aguilar, Martínez, D'Horta  | D'Horta            |
+| **Adicionales Paquete**|Aguilar           | Aguilar           | D'Horta            | Aguilar, Martínez, D'Horta  | D'Horta            |
+| **Adicionales Reserva**| D'Horta          | D'Horta           | D’Horta   | Aguilar, Martínez, D'Horta  | D'Horta            |
+| **Personal**          |Aguilar            | Aguilar           |           | Aguilar, Martínez, D'Horta  | D'Horta            |
 
 ---
 
-## Mejoras propuestas
+
+## 7. Dificultades
+
+1. **Triggers:**  
+   - En el contexto de un trabajo grupal, el reto principal de los triggers fue asegurarse de que no interfieran con otras partes del proyecto y confirmar su correcto funcionamiento
+
+2. **Tabla Servicio:**  
+   - El planteamiento de la tabla servicio, en particular requirió un análisis en profundidad en la inserción ,modificación ya que posee  cuatro claves foráneas pertenecientes a diferentes tablas, para lo cual es imperativo que fueran diseñados métodos de inserción para cada uno de los tipos y un método general el cual posee una lógica que permite una inserción de un solo tipo de equipo a la vez.
+
+3. **Discrepancias de diseño:**  
+   - Se identificaron discrepancias entre las estructuras y procedimientos diseñados por los distintos grupos. Esto evidencia que no hubo una alineación adecuada en cuanto a los criterios de diseño y las dependencias entre los módulos. En particular, la falta de sincronización afectó la integración de las tablas y procedimientos, ya que algunas dependencias clave, como las claves foráneas o la normalización de las tablas, no estaban completamente definidas o implementadas al momento de realizar pruebas conjuntas.
+
+4. **Retroalimentación insuficiente:**  
+   - Creemos que la retroalimentación es una parte clave para mejorar continuamente. En este proyecto, quizá podríamos haber dedicado más tiempo a compartir opiniones sobre nuestras contribuciones con los profesores, lo que nos habría permitido pulir aún más nuestro trabajo en conjunto
+
+---
+
+## 8. Mejoras propuestas
 
 1. **Tabla temporal:**  
    Implementar una tabla para guardar el precio histórico de los servicios.
@@ -89,53 +134,4 @@ mejores resultados.
    Actualmente es solo descriptivo; debería determinar permisos y privilegios para establecer un control más detallado sobre las acciones que cada miembro puede realizar.
 ---
 
-## 5. Desarrollo del proyecto
 
-### **Creación de tablas**
-Una tabla es una estructura que organiza los datos en filas y columnas. Cada tabla tiene un nombre único en la base de datos, y está compuesta por:
-
-- **Columnas (Campos):** Cada columna tiene un nombre y un tipo de datos (por ejemplo, `INTEGER`, `VARCHAR`, `DATE`), definiendo el tipo de información que puede almacenar.
-- **Filas (Registros):** Cada fila representa un conjunto de datos relacionado, donde cada valor corresponde a una columna específica.
-
-Las tablas son fundamentales en las bases de datos relacionales, ya que permiten organizar, almacenar y consultar grandes cantidades de datos de manera estructurada y eficiente.
-
-[Documentación de **Tablas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Tablas)
-
----
-
-### **Creación de vistas**
-Una vista es una tabla virtual basada en el resultado de una consulta SQL. Las vistas no almacenan datos por sí mismas, sino que representan un conjunto de datos almacenados en una o más tablas.
-
-[Documentación de **Vistas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Vistas)
-
----
-
-### **Creación de las funciones**
-Una función es un bloque de código que realiza una tarea específica y devuelve un valor. Las funciones en SQL se utilizan para encapsular lógica compleja, reutilizar código y realizar operaciones sobre datos de manera consistente.
-
-[Documentación de **Funciones**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Funciones)
-
----
-
-### **Creación de los triggers**
-Un trigger (o disparador) es un tipo especial de procedimiento almacenado que se ejecuta automáticamente en respuesta a ciertos eventos en una tabla o vista. Los triggers se utilizan para asegurar la integridad de los datos, realizar validaciones automáticas o llevar a cabo tareas específicas cuando ocurren cambios en los datos.
-
-[Documentación de **Triggers**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Triggers)
-
----
-
-### **Creación de procedimientos**
-Un procedimiento almacenado en SQL es un conjunto de instrucciones SQL predefinidas y guardadas en la base de datos. Los procedimientos almacenados permiten encapsular lógica compleja en una única unidad reutilizable, lo que mejora la modularidad y facilita el mantenimiento del código.
-
-[Documentación de **Procedimientos**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Procedimientos)
-
----
-
-## 6. Diagramas UML
-
-![ClaseProyect (4)-Página-1 drawio](https://github.com/user-attachments/assets/aba17dd5-c11c-4c92-a871-dea6634c95f8)
-![Bosco viajes F drawio](https://github.com/user-attachments/assets/d903b052-4d7c-4442-b2d8-8870b733a3c9)
-
-
-
----

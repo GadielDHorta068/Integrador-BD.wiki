@@ -79,50 +79,50 @@ mejores resultados.
 
 3. **Campo Rol en la tabla Personal:**  
    Actualmente es solo descriptivo; debería determinar permisos y privilegios para establecer un control más detallado sobre las acciones que cada miembro puede realizar.
-
 ---
 
-5. ## Desarrollo del proyecto
+## 5. Desarrollo del proyecto
 
-**Creacion de tablas**
-  Una tabla es una estructura que organiza los datos en filas y columnas. Cada tabla tiene un nombre único en la base de datos, y está compuesta por:
+### **Creación de tablas**
+Una tabla es una estructura que organiza los datos en filas y columnas. Cada tabla tiene un nombre único en la base de datos, y está compuesta por:
 
-- Columnas (Campos): Cada columna tiene un nombre y un tipo de datos (por ejemplo, INTEGER, VARCHAR, DATE), definiendo el tipo de información que puede almacenar.
-
-- Filas (Registros): Cada fila representa un conjunto de datos relacionado, donde cada valor corresponde a una columna específica.
+- **Columnas (Campos):** Cada columna tiene un nombre y un tipo de datos (por ejemplo, `INTEGER`, `VARCHAR`, `DATE`), definiendo el tipo de información que puede almacenar.
+- **Filas (Registros):** Cada fila representa un conjunto de datos relacionado, donde cada valor corresponde a una columna específica.
 
 Las tablas son fundamentales en las bases de datos relacionales, ya que permiten organizar, almacenar y consultar grandes cantidades de datos de manera estructurada y eficiente.
 
-[Documentacion de **Tablas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Tablas)
+[Documentación de **Tablas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Tablas)
 
-
-**Creacion de vistas**
-
-  Una vista es una tabla virtual basada en el resultado de una consulta SQL. Las vistas no almacenan datos por sí mismas, sino que representan un conjunto de datos almacenados en una o más tablas.
-
-[Documentacion de **Vistas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Vistas)
-
-
-**Creacion de las funciones**
-
-  Una función es un bloque de código que realiza una tarea específica y devuelve un valor. Las funciones en SQL se utilizan para encapsular lógica compleja, reutilizar código y realizar operaciones sobre datos de manera consistente.
-
-[Documentacion de **Funciones**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Funciones)
-
-
-**Creacion de los triggers**
-
-  Un trigger (o disparador) es un tipo especial de procedimiento almacenado que se ejecuta automáticamente en respuesta a ciertos eventos en una tabla o vista. Los triggers se utilizan para asegurar la integridad de los datos, realizar validaciones automáticas, o llevar a cabo tareas específicas cuando ocurren cambios en los datos.
-
-[Documentacion de **Triggers**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Triggers)
-
-
-**Creacion de procedimientos**
-
-  Un procedimiento almacenado en SQL es un conjunto de instrucciones SQL predefinidas y guardadas en la base de datos. Los procedimientos almacenados permiten encapsular lógica compleja en una única unidad reutilizable, lo que mejora la modularidad y facilita el mantenimiento del código.
-
-[Documentacion de **Procedimientos**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Procedimientos)
 ---
-6. ## Diagramas UML
+
+### **Creación de vistas**
+Una vista es una tabla virtual basada en el resultado de una consulta SQL. Las vistas no almacenan datos por sí mismas, sino que representan un conjunto de datos almacenados en una o más tablas.
+
+[Documentación de **Vistas**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Vistas)
+
+---
+
+### **Creación de las funciones**
+Una función es un bloque de código que realiza una tarea específica y devuelve un valor. Las funciones en SQL se utilizan para encapsular lógica compleja, reutilizar código y realizar operaciones sobre datos de manera consistente.
+
+[Documentación de **Funciones**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Funciones)
+
+---
+
+### **Creación de los triggers**
+Un trigger (o disparador) es un tipo especial de procedimiento almacenado que se ejecuta automáticamente en respuesta a ciertos eventos en una tabla o vista. Los triggers se utilizan para asegurar la integridad de los datos, realizar validaciones automáticas o llevar a cabo tareas específicas cuando ocurren cambios en los datos.
+
+[Documentación de **Triggers**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Triggers)
+
+---
+
+### **Creación de procedimientos**
+Un procedimiento almacenado en SQL es un conjunto de instrucciones SQL predefinidas y guardadas en la base de datos. Los procedimientos almacenados permiten encapsular lógica compleja en una única unidad reutilizable, lo que mejora la modularidad y facilita el mantenimiento del código.
+
+[Documentación de **Procedimientos**](https://github.com/GadielDHorta068/Integrador-BD/wiki/Procedimientos)
+
+---
+
+## 6. Diagramas UML
 
 ---

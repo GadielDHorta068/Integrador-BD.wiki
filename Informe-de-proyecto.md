@@ -35,19 +35,16 @@
 ## Dificultades
 
 1. **Triggers:**  
-   Asegurar que no interfieran con otras partes del proyecto y confirmar su correcto funcionamiento.
+   - En el contexto de un trabajo grupal, el reto principal de los triggers fue asegurarse de que no interfieran con otras partes del proyecto y confirmar su correcto funcionamiento
 
 2. **Tabla Servicio:**  
-   - Requirió un análisis en profundidad para insertar y modificar datos, ya que incluye cuatro claves foráneas.  
-   - Diseñar métodos de inserción específicos y un método general que permitiera la inserción de un solo tipo de equipo.
+   - El planteamiento de la tabla servicio, en particular requirió un análisis en profundidad en la inserción ,modificación ya que posee  cuatro claves foráneas pertenecientes a diferentes tablas, para lo cual es imperativo que fueran diseñados métodos de inserción para cada uno de los tipos y un método general el cual posee una lógica que permite una inserción de un solo tipo de equipo a la vez.
 
 3. **Discrepancias de diseño:**  
-   - Falta de alineación entre grupos en criterios de diseño y dependencias entre módulos.  
-   - La falta de sincronización dificultó la integración de tablas y procedimientos clave.
+   - Se identificaron discrepancias entre las estructuras y procedimientos diseñados por los distintos grupos. Esto evidencia que no hubo una alineación adecuada en cuanto a los criterios de diseño y las dependencias entre los módulos. En particular, la falta de sincronización afectó la integración de las tablas y procedimientos, ya que algunas dependencias clave, como las claves foráneas o la normalización de las tablas, no estaban completamente definidas o implementadas al momento de realizar pruebas conjuntas.
 
 4. **Retroalimentación insuficiente:**  
-   - Habría sido beneficioso compartir opiniones con los profesores para mejorar el trabajo en conjunto.
-
+   - Creemos que la retroalimentación es una parte clave para mejorar continuamente. En este proyecto, quizá podríamos haber dedicado más tiempo a compartir opiniones sobre nuestras contribuciones con los profesores, lo que nos habría permitido pulir aún más nuestro trabajo en conjunto
 ---
 
 ## Experiencia grupal
@@ -57,15 +54,18 @@ El proyecto ofreció una experiencia similar a un entorno laboral real, siendo e
 ### Experiencia individual
 
 - **Aguilar:**  
-  La falta de comunicación (por mi culpa) causó duplicación de procedimientos. Además, las múltiples claves foráneas y modificaciones externas a las tablas afectaron datos ya cargados.
+   La falta de comunicación con mis compañeros de grupo (por mi culpa) provocó que termine realizando procedimientos que ya se realizaron, las vistas de calificaciones plantearon un desafío a la hora de realizar joins con tablas, hay que decir que también como servicio posee muchas claves foráneas, cuando otros grupos eliminaban o modificaban tabla nos tiraban muchos de los datos cargados, como calificaciones, item reserva,etc.
 
 - **Martínez:**  
-  Diseñar procedimientos y funciones para la tabla de servicios fue complejo por sus múltiples dependencias. Los triggers y vistas añadieron desafíos adicionales.
+  El planteamiento de los procedimiento y funciones relacionadas con la tabla de servicios resultó complicado, ya que implicaba considerar las diferentes dependencias, claves foráneas que daban las tablas relacionadas. De igual manera, el planteamiento de sus triggers y views tuvo sus complicaciones.
+
 
 - **D’Horta:**  
-  - Poblar tablas fue complicado debido a restricciones deshabilitadas y falta de datos de otros grupos.  
-  - Inconsistencias entre el diagrama y la implementación real causaron errores.  
-  - A pesar de las dificultades, disfruté el enfoque práctico del proyecto.
+  Tuve dificultades a la hora de poblar las tablas, ya que fue la segunda tarea luego de que las tablas estuvieran creadas. Ocurría que las FK y algunas restricciones estaban deshabilitadas por falta de tablas intermedias o filas de otros grupos. Eso hizo que tuviera que cargarlas con mucha conciencia, pero, aun así, después tuve que revisar todos los datos ingresados. Hace poco desaparecieron muchos datos que había cargado, lo cual fue descubierto por mi compañera al querer probar procedimientos y funciones. 
+Otra dificultad fueron algunas inconsistencias entre el diagrama, las tablas y los nombres de los atributos, y la realidad de cómo estaba implementada la base de datos, lo que me generaba errores en métodos que tendrían que haber funcionado a la primera. 
+Por otro lado, me gustó el tema de hacer un trabajo práctico grupal dividido entre todo el curso con un tema bien completo, pero si lográbamos empezarlo antes seguro se lograban 
+mejores resultados.
+
 
 ---
 

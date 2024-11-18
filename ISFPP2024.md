@@ -12,12 +12,18 @@
 
 ## Contenido
 
+1. [Introduccion](#introduccion)
 1. [División de tareas](#división-de-tareas)
 2. [Dificultades](#dificultades)
 3. [Experiencia grupal](#experiencia-grupal)
 4. [Mejoras propuestas](#mejoras-propuestas)
 5. [Desarrollo del proyecto](#desarrollo-del-proyecto)
 6. [Diagramas UML](#diagramas-uml)
+---
+
+## Introduccion
+123 fosiles blabla bla
+
 ---
 
 ## División de tareas
@@ -30,6 +36,8 @@
 | **Adicionales Paquete**|Aguilar           | Aguilar           | D'Horta            | Aguilar, Martínez, D'Horta  | D'Horta            |
 | **Adicionales Reserva**| D'Horta          | D'Horta           | D’Horta   | Aguilar, Martínez, D'Horta  | D'Horta            |
 | **Personal**          |Aguilar            | Aguilar           |           | Aguilar, Martínez, D'Horta  | D'Horta            |
+
+
 
 ---
 

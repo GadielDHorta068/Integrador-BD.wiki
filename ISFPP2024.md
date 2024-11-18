@@ -14,6 +14,7 @@
 
 1. [Introduccion](#introduccion)
 2. [Diagramas UML](#diagramas-uml)
+3. [Diseño](#diseño)
 4. [Desarrollo del proyecto](#desarrollo-del-proyecto)
 5. [Experiencia grupal](#experiencia-grupal)
 6. [División de tareas](#división-de-tareas)
@@ -32,8 +33,10 @@
 
 ![ClaseProyect (4)-Página-1 drawio](https://github.com/user-attachments/assets/aba17dd5-c11c-4c92-a871-dea6634c95f8)
 ![Bosco viajes F drawio](https://github.com/user-attachments/assets/d903b052-4d7c-4442-b2d8-8870b733a3c9)
-
-
+---
+## 3. Diseño
+### consideraciones, decisiones y/o limitaciones del sistema.
+---
 ## 4. Desarrollo del proyecto
 
 ### **Creación de tablas**

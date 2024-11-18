@@ -1,11 +1,11 @@
 # Informe de Proyecto: ISFPP Base de Datos
 
 ## Integrantes
-- **D'Horta**
-- **Martínez**
-- **Aguilar**
+- **D'Horta Gadiel**
+- **Martínez Gonzalo**
+- **Aguilar Rocio**
 
-**Facultad de Ingeniería**  
+**Facultad de Ingeniería 2024**  
 **Universidad Nacional de la Patagonia San Juan Bosco (UNPSJB)**  
 
 ---
@@ -23,9 +23,9 @@
 
 | Tarea                 | Creación          | Procedimientos     | Triggers           | Correcciones       | Inserción de datos |
 |-----------------------|-------------------|--------------------|--------------------|--------------------|--------------------|
-| **Servicio**          | Martínez, Aguilar | Martínez, Aguilar  | Martínez           | Aguilar, Martínez  | D'Horta            |
-| **Calificaciones**    | Martínez, Aguilar | Martínez, Aguilar  | Aguilar            | Aguilar, Martínez  | D'Horta            |
-| **Ítem Reserva**      | D’Horta, Aguilar  | D’Horta, Aguilar   | D’Horta            | Aguilar, Martínez  | D'Horta            |
+| **Servicio**          | Martínez          | Martínez           | Martínez           | Aguilar, Martínez, D'Horta  | D'Horta            |
+| **Calificaciones**    | Aguilar           | Aguilar           |             | Aguilar, Martínez, D'Horta  | D'Horta            |
+| **Ítem Reserva**      | Martínez          | Martínez           | Aguilar            | Aguilar, Martínez, D'Horta  | D'Horta            |
 | **Adicionales Paquete**| Martínez, Aguilar| Martínez, Aguilar  | Aguilar            | Aguilar, Martínez  | D'Horta            |
 | **Adicionales Reserva**| Martínez, Aguilar| Martínez, Aguilar  | Aguilar, D’Horta   | Aguilar, Martínez  | D'Horta            |
 | **Personal**          | Martínez, Aguilar| Martínez, Aguilar  | D’Horta            | Aguilar, Martínez  | D'Horta            |

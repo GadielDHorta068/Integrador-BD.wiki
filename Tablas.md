@@ -1,4 +1,90 @@
+
+## Tabla Adicionales Paquete
+
+La tabla adicionales_paquete es la tabla intermedia entre la  seguros_viaje.  Cada registro contiene un identificador de paquete, un identificador de seguro y el precio del adicional. Se asegura que tanto el paquete como el seguro existan en sus respectivas tablas (paquetes y seguroViaje) mediante claves foráneas. Y por medio de un trigger.
+
+- **id_paquetes**: Clave foránea que referencia a `paquetes(id_paquete)`.
+- **id_seguro**: Clave foránea que referencia a `seguroViaje(id_seguro)`.
+- **precio**: Columna de tipo `numeric(40,2)` que no permite valores nulos y debe ser mayor a 0.
+
+```sql
+CREATE TABLE IF NOT EXISTS "ISFPP2024".adicionales_paquete
+(
+    id_seguro integer NOT NULL,
+    precio numeric(40,2) NOT NULL,
+    id_paquete integer NOT NULL,
+    CONSTRAINT adicionales_paquete_pkey PRIMARY KEY (id_seguro, id_paquete),
+    CONSTRAINT fk_adicionales_paquete_id_paquete FOREIGN KEY (id_paquete)
+        REFERENCES "ISFPP2024".paquetes (id_paquete) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE CASCADE,
+    CONSTRAINT fk_adicionales_paquete_id_seguro FOREIGN KEY (id_seguro)
+        REFERENCES "ISFPP2024".seguroviaje (id_seguro) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT adicionales_paquete_precio_check CHECK (precio > 0::numeric)
+);
+```
+
+---
+
+## Tabla Adicionales Reserva
+
+La tabla adicionales_reserva gestiona los adicionales de seguros asociados a las reservas. Cada registro incluye un identificador de seguro, un identificador de reserva y el precio del seguro adicional. Las claves foráneas aseguran que tanto el seguro como la reserva existan en sus respectivas tablas (SeguroViaje y Reservas).
+
+- **id_seguro**: Clave foránea que referencia a `SeguroViaje(id_seguro)`.
+- **id_reserva**: Clave foránea que referencia a `Reservas(id_reserva)`.
+- **precio**: Columna de tipo `numeric(40,2)` que no permite valores nulos y debe ser mayor a 0.
+
+```sql
+CREATE TABLE"ISFPP2024".adicionales_reserva
+(
+    id_seguro smallint NOT NULL,
+    id_reserva smallint NOT NULL,
+    precio numeric(40,2) NOT NULL,
+    CONSTRAINT adicionales_reserva_pkey PRIMARY KEY (id_seguro, id_reserva),
+    CONSTRAINT fk_adicionales_reserva_id_reserva FOREIGN KEY (id_reserva)
+        REFERENCES "ISFPP2024".reservas (id_reserva) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE CASCADE,
+    CONSTRAINT fk_adicionales_reserva_id_seguro FOREIGN KEY (id_seguro)
+        REFERENCES "ISFPP2024".seguroviaje (id_seguro) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT adicionales_reserva_precio_check CHECK (precio > 0::numeric)
+)
+```
+
 ## Tabla Calificaciones
+
+## Tabla Personal
+
+Se debe mantener registro de la información sobre los empleados de la empresa, incluyendo nombres, roles y datos de contacto. Algunos estarán asignados a reservas y registra su tipo de participación (agente de reserva, guía turístico, chofer, etc.).
+
+- **DNI_Personal**: Clave primaria de tipo `integer`.
+- **rol**: Columna de tipo `varchar(10)` que no permite valores nulos y debe comenzar con una letra mayúscula.
+- **salario**: Columna de tipo `double precision` que no permite valores nulos y debe ser mayor a 0.
+- **nombre**: Columna de tipo `varchar(20)` que no permite valores nulos y debe comenzar con una letra mayúscula.
+- **apellido**: Columna de tipo `varchar(20)` que no permite valores nulos y debe comenzar con una letra mayúscula.
+
+[Contenido de la tabla Personal](https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-personal)
+
+```sql
+CREATE TABLE IF NOT EXISTS Personal(
+    DNI_Personal integer NOT NULL
+        CONSTRAINT pk_dni_Personal primary key (DNI_Personal),
+    rol varchar(10) NOT NULL
+        CONSTRAINT chk_rol_format CHECK (rol ~* '^[A-Z].*'),
+    salario double precision NOT NULL
+        CONSTRAINT chk_salario_Personal CHECK (salario > 0),
+    nombre varchar(20) NOT NULL
+        CONSTRAINT chk_nombre_format CHECK (nombre ~* '^[A-Z].*'),
+    apellido varchar(20) NOT NULL
+        CONSTRAINT chk_apellido_format CHECK (apellido ~* '^[A-Z].*')
+);
+```
+
+---
 
 La tabla Calificaciones permite a los clientes calificar los servicios ofrecidos por la empresa, registrando un puntaje (del 1 al 10) y una breve reseña (máximo 50 caracteres) sobre el servicio recibido.
 
@@ -89,91 +175,6 @@ CREATE TABLE IF NOT EXISTS Servicios(
 ```
 
 ---
-
-## Tabla Personal
-
-Se debe mantener registro de la información sobre los empleados de la empresa, incluyendo nombres, roles y datos de contacto. Algunos estarán asignados a reservas y registra su tipo de participación (agente de reserva, guía turístico, chofer, etc.).
-
-- **DNI_Personal**: Clave primaria de tipo `integer`.
-- **rol**: Columna de tipo `varchar(10)` que no permite valores nulos y debe comenzar con una letra mayúscula.
-- **salario**: Columna de tipo `double precision` que no permite valores nulos y debe ser mayor a 0.
-- **nombre**: Columna de tipo `varchar(20)` que no permite valores nulos y debe comenzar con una letra mayúscula.
-- **apellido**: Columna de tipo `varchar(20)` que no permite valores nulos y debe comenzar con una letra mayúscula.
-
-[Contenido de la tabla Personal](https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-personal)
-
-```sql
-CREATE TABLE IF NOT EXISTS Personal(
-    DNI_Personal integer NOT NULL
-        CONSTRAINT pk_dni_Personal primary key (DNI_Personal),
-    rol varchar(10) NOT NULL
-        CONSTRAINT chk_rol_format CHECK (rol ~* '^[A-Z].*'),
-    salario double precision NOT NULL
-        CONSTRAINT chk_salario_Personal CHECK (salario > 0),
-    nombre varchar(20) NOT NULL
-        CONSTRAINT chk_nombre_format CHECK (nombre ~* '^[A-Z].*'),
-    apellido varchar(20) NOT NULL
-        CONSTRAINT chk_apellido_format CHECK (apellido ~* '^[A-Z].*')
-);
-```
-
----
-
-## Tabla Adicionales Paquete
-
-La tabla adicionales_paquete es la tabla intermedia entre la  seguros_viaje.  Cada registro contiene un identificador de paquete, un identificador de seguro y el precio del adicional. Se asegura que tanto el paquete como el seguro existan en sus respectivas tablas (paquetes y seguroViaje) mediante claves foráneas. Y por medio de un trigger.
-
-- **id_paquetes**: Clave foránea que referencia a `paquetes(id_paquete)`.
-- **id_seguro**: Clave foránea que referencia a `seguroViaje(id_seguro)`.
-- **precio**: Columna de tipo `numeric(40,2)` que no permite valores nulos y debe ser mayor a 0.
-
-```sql
-CREATE TABLE IF NOT EXISTS "ISFPP2024".adicionales_paquete
-(
-    id_seguro integer NOT NULL,
-    precio numeric(40,2) NOT NULL,
-    id_paquete integer NOT NULL,
-    CONSTRAINT adicionales_paquete_pkey PRIMARY KEY (id_seguro, id_paquete),
-    CONSTRAINT fk_adicionales_paquete_id_paquete FOREIGN KEY (id_paquete)
-        REFERENCES "ISFPP2024".paquetes (id_paquete) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE CASCADE,
-    CONSTRAINT fk_adicionales_paquete_id_seguro FOREIGN KEY (id_seguro)
-        REFERENCES "ISFPP2024".seguroviaje (id_seguro) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION,
-    CONSTRAINT adicionales_paquete_precio_check CHECK (precio > 0::numeric)
-);
-```
-
----
-
-## Tabla Adicionales Reserva
-
-La tabla adicionales_reserva gestiona los adicionales de seguros asociados a las reservas. Cada registro incluye un identificador de seguro, un identificador de reserva y el precio del seguro adicional. Las claves foráneas aseguran que tanto el seguro como la reserva existan en sus respectivas tablas (SeguroViaje y Reservas).
-
-- **id_seguro**: Clave foránea que referencia a `SeguroViaje(id_seguro)`.
-- **id_reserva**: Clave foránea que referencia a `Reservas(id_reserva)`.
-- **precio**: Columna de tipo `numeric(40,2)` que no permite valores nulos y debe ser mayor a 0.
-
-```sql
-CREATE TABLE"ISFPP2024".adicionales_reserva
-(
-    id_seguro smallint NOT NULL,
-    id_reserva smallint NOT NULL,
-    precio numeric(40,2) NOT NULL,
-    CONSTRAINT adicionales_reserva_pkey PRIMARY KEY (id_seguro, id_reserva),
-    CONSTRAINT fk_adicionales_reserva_id_reserva FOREIGN KEY (id_reserva)
-        REFERENCES "ISFPP2024".reservas (id_reserva) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE CASCADE,
-    CONSTRAINT fk_adicionales_reserva_id_seguro FOREIGN KEY (id_seguro)
-        REFERENCES "ISFPP2024".seguroviaje (id_seguro) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION,
-    CONSTRAINT adicionales_reserva_precio_check CHECK (precio > 0::numeric)
-)
-```
 
 ## Tabla de item_reserva
 

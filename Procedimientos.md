@@ -61,7 +61,7 @@ END;$$;
 
 ```
 
-## modificar precio seguro de adicionales_paquete
+## Modificar precio seguro de adicionales_paquete
 
 **Propósito**: Modifica el precio de un adicional de seguro en la tabla adicionales_paquete.
 
@@ -102,7 +102,7 @@ END;$$;
 
 **Lógica**: Verifica la existencia del paquete y seguro antes de actualizar el precio.
 ```sql
-CREATE or replace PROCEDURE sp_modificar_adicionales_precio( id_paquete INTEGER,id_seguro INTEGER)
+CREATE or replace PROCEDURE sp_eliminar_adicionales_precio( id_paquete INTEGER,id_seguro INTEGER)
 LANGUAGE plpgsql
 AS $$
 BEGIN
@@ -178,7 +178,7 @@ END;
 $$;
 ```
 
-## Añadir empleados
+## Insertar empleados
 
 **Propósito**: Añade un nuevo empleado a la tabla personal.
 
@@ -191,7 +191,7 @@ $$;
 
 **Lógica**: Inserta un nuevo registro en la tabla personal con los datos proporcionados.
 ```sql
-create or replace procedure sp_añadir_empleado(dni INTEGER,rol varchar(10),salario  double precision,nombre varchar(20),apellido varchar(20))
+create or replace procedure sp_insertar_empleado(dni INTEGER,rol varchar(10),salario  double precision,nombre varchar(20),apellido varchar(20))
 LANGUAGE plpgsql
 AS $$
 declare
@@ -331,7 +331,7 @@ end;
 $$;
 ```
 
-## Crear un nuevo adicional
+## Insertar un nuevo adicional
 
 **Propósito**: Inserta un nuevo adicional en la tabla adicionales_seguro.
 
@@ -358,7 +358,7 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-## Borrar un tipo de adicional
+## Eliminar un tipo de adicional
 
 **Procedimiento**: sp_borrar_adicional
 
@@ -369,7 +369,7 @@ $$ LANGUAGE plpgsql;
 
 **Lógica**: Verifica la existencia del seguro y reserva antes de eliminar el adicional.
 ```sql
-CREATE OR REPLACE PROCEDURE sp_borrar_adicional(id_seguro INTEGER, id_reserva INTEGER)
+CREATE OR REPLACE PROCEDURE sp_eliminar_adicional(id_seguro INTEGER, id_reserva INTEGER)
 AS $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".seguroviaje WHERE id_seguro = id_seguro) THEN
@@ -386,9 +386,9 @@ $$ LANGUAGE plpgsql;
 ```
 
 
-## Actualizar precio del seguro
+## Modificar precio del seguro
 ```sql
-CREATE OR REPLACE PROCEDURE sp_actualizar_adicional(id_seguro INTEGER, id_reserva INTEGER, nuevo_precio numeric)
+CREATE OR REPLACE PROCEDURE sp_modificar_adicional(id_seguro INTEGER, id_reserva INTEGER, nuevo_precio numeric)
 AS $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".seguroviaje WHERE id_seguro = id_seguro) THEN
@@ -408,7 +408,7 @@ $$ LANGUAGE plpgsql;
 ## Sobrecarga del método para actualizar id_reserva, precio o ambos 
 ESCRIBIR DOCCCCCSSSS
 ```sql
-CREATE OR REPLACE PROCEDURE sp_actualizar_adicional(id_seguro INTEGER, id_reserva INTEGER, nuevo_id_reserva INTEGER DEFAULT NULL, nuevo_precio numeric DEFAULT NULL)
+CREATE OR REPLACE PROCEDURE sp_modificar_adicional(id_seguro INTEGER, id_reserva INTEGER, nuevo_id_reserva INTEGER DEFAULT NULL, nuevo_precio numeric DEFAULT NULL)
 AS $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".seguroviaje WHERE id_seguro = id_seguro) THEN
@@ -428,7 +428,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
-## Agregar un nuevo servicio
+## Insertar un nuevo servicio
 
 **Propósito**: Agrega un nuevo servicio a la tabla Servicios.
 
@@ -440,7 +440,7 @@ $$ LANGUAGE plpgsql;
 **Lógica**: Llama a procedimientos específicos para agregar el servicio según su tipo.
 
 ```sql
-CREATE OR REPLACE PROCEDURE sp_Agregar_Servicio(id_tipo_Servicio INTEGER,tipo_servicio TEXT, precio double precision)
+CREATE OR REPLACE PROCEDURE sp_Insertar_Servicio(id_tipo_Servicio INTEGER,tipo_servicio TEXT, precio double precision)
 LANGUAGE plpgsql
 AS $$
 BEGIN
@@ -463,7 +463,7 @@ END;
 $$;
 ```
 
-## Agregar un serivicio SOBRECARGA
+## Insertar un serivicio SOBRECARGA
 
 **Propósito**: Agrega un nuevo servicio a la tabla Servicios.
 
@@ -480,7 +480,7 @@ $$;
 - Llama al procedimiento correspondiente para agregar el servicio según el tipo de ID no nulo.
 
 ```sql
-CREATE OR REPLACE PROCEDURE sp_Agregar_Servicio(id_alojamiento INTEGER, id_VA TEXT, id_Transporte INTEGER,
+CREATE OR REPLACE PROCEDURE sp_Insertar_Servicio(id_alojamiento INTEGER, id_VA TEXT, id_Transporte INTEGER,
 	id_Excurcion INTEGER, precio double precision)
 	LANGUAGE plpgsql
 AS $$
@@ -599,7 +599,7 @@ END;
 $$;
 ```
 
-##  Procedimiento para agregar servicio tipo Alojamiento
+##  Insertar servicio tipo Alojamiento
 
 **Propósito**: Agrega un servicio de tipo alojamiento.
 
@@ -614,7 +614,7 @@ $$;
 Inserta el servicio si el ID es válido
 
 ```sql
-CREATE OR REPLACE PROCEDURE sp_Agregar_servicio_tipo_alojamiento(id_alojamiento INTEGER, precio double precision)
+CREATE OR REPLACE PROCEDURE sp_Insertar_servicio_tipo_alojamiento(id_alojamiento INTEGER, precio double precision)
 LANGUAGE plpgsql
 AS $$
 DECLARE
@@ -639,7 +639,7 @@ END;
 $$;
 ```
 
-##  Procedimiento para agregar servicio tipo Vehículo de Alquiler
+##  Insertar servicio tipo Vehículo de Alquiler
 ```sql
 CREATE OR REPLACE PROCEDURE sp_Agregar_servicio_tipo_Vehiculo_alquiler(id_VA TEXT, precio double precision)
 LANGUAGE plpgsql
@@ -668,7 +668,7 @@ $$;
 
 ##  Procedimiento para agregar servicio tipo Excurción
 ```sql
-CREATE OR REPLACE PROCEDURE sp_Agregar_servicio_tipo_Excurcion(id_Excurcion INTEGER, precio double precision)
+CREATE OR REPLACE PROCEDURE sp_Insertar_servicio_tipo_Excurcion(id_Excurcion INTEGER, precio double precision)
 LANGUAGE plpgsql
 AS $$
 DECLARE
@@ -693,7 +693,7 @@ END;
 $$;
 ```
 
-## Agregar un tipo de transporte
+## Insertar tipo de transporte
 **Propósito**: Agrega un servicio de tipo transporte.
 
 **Parámetros**:
@@ -705,7 +705,7 @@ $$;
 - Verifica la existencia del id_Transporte en la tabla Transporte.
 - Inserta el servicio si el ID es válido.
 ```sql
-CREATE OR REPLACE PROCEDURE sp_Agregar_servicio_tipo_Transporte(id_Transporte INTEGER, precio double precision)
+CREATE OR REPLACE PROCEDURE sp_Insertar_servicio_tipo_Transporte(id_Transporte INTEGER, precio double precision)
 LANGUAGE plpgsql
 AS $$
 DECLARE

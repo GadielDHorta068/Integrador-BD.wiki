@@ -200,3 +200,110 @@ BEFORE UPDATE ON servicios
 FOR EACH ROW
 EXECUTE FUNCTION eliminar_servicios_sin_tipo_servicio();
 ```
+## agregar_precio_reserva_servicio
+
+**Propósito**: 
+Actualiza el precio de un servicio en la tabla `item_reserva` cada vez que se inserta un nuevo servicio en la reserva. El precio se obtiene de la tabla `servicios` según el `id_servicio`.
+
+**Parámetros**:
+No requiere parámetros directos, ya que está asociada a un **trigger** que se ejecuta automáticamente cuando se inserta un registro en la tabla de reservas con el servicio correspondiente.
+
+**Acciones**:
+- Obtiene el precio del servicio a través de su `id_servicio` de la tabla `servicios`.
+- Actualiza el precio del servicio en la tabla `item_reserva` para la reserva correspondiente.
+  
+**Excepciones**:
+- **NO_DATA_FOUND**: Si no se encuentra el servicio en la tabla `servicios`, se emite un mensaje de aviso pero la operación continúa.
+- **OTHERS**: Si ocurre cualquier otro error, se genera una excepción con el mensaje de error.
+
+```sql
+CREATE OR REPLACE FUNCTION "ISFPP2024".agregar_precio_reserva_servicio()
+    RETURNS trigger
+    LANGUAGE 'plpgsql'
+    COST 100
+    VOLATILE NOT LEAKPROOF
+AS $BODY$
+DECLARE
+    nuevo_precio NUMERIC(40,2);
+BEGIN
+    -- Obtener el precio del servicio
+    SELECT precio INTO nuevo_precio
+    FROM "ISFPP2024".servicios
+    WHERE id_servicio = NEW.id_servicio
+    LIMIT 1;
+
+    -- Actualizar el precio en reservas_servicios
+    UPDATE "ISFPP2024".item_reserva
+    SET precio = nuevo_precio
+    WHERE id_reserva = NEW.id_reserva AND id_servicio = NEW.id_servicio;
+
+    RETURN NEW;
+EXCEPTION WHEN NO_DATA_FOUND THEN
+    RAISE NOTICE 'No se encontró el id_servicio % en la tabla servicios', NEW.id_servicio;
+    RETURN NEW;
+WHEN OTHERS THEN
+    RAISE EXCEPTION 'Ocurrió un error: %', SQLERRM;
+END;
+$BODY$;
+-- Crear el trigger asociado
+CREATE TRIGGER trigger_agregar_precio_reserva_servicio
+AFTER INSERT ON item_reserva
+FOR EACH ROW
+EXECUTE FUNCTION "ISFPP2024".agregar_precio_reserva_servicio();
+```
+## `agregar_precio_paquete_servicio`
+
+**Propósito**:  
+Actualiza el precio de un servicio en la tabla `item_paquete` cada vez que se inserta un nuevo servicio en el paquete. El precio se obtiene de la tabla `servicios` según el `id_servicio`.
+
+**Parámetros**:  
+No requiere parámetros directos, ya que está asociada a un **trigger** que se ejecuta automáticamente cuando se inserta un registro en la tabla `item_paquete`.
+
+**Acciones**:
+- Obtiene el precio del servicio a través de su `id_servicio` de la tabla `servicios`.
+- Actualiza el precio del servicio en la tabla `item_paquete` para el paquete correspondiente.
+
+**Excepciones**:
+- **NO_DATA_FOUND**: Si no se encuentra el servicio en la tabla `servicios`, se emite un mensaje de aviso pero la operación continúa.
+- **OTHERS**: Si ocurre cualquier otro error, se genera una excepción con el mensaje de error.
+
+```sql
+CREATE OR REPLACE FUNCTION "ISFPP2024".agregar_precio_paquete_servicio()
+    RETURNS trigger
+    LANGUAGE 'plpgsql'
+    COST 100
+    VOLATILE NOT LEAKPROOF
+AS $BODY$
+DECLARE
+    nuevo_precio NUMERIC(40,2);
+BEGIN
+    -- Obtener el precio del servicio desde la tabla servicios
+    SELECT precio
+    INTO nuevo_precio
+    FROM servicios
+    WHERE id_servicio = NEW.id_servicio
+    LIMIT 1;
+
+    -- Actualizar el precio en la tabla item_paquete
+    UPDATE item_paquete
+    SET precio = nuevo_precio
+    WHERE id_servicio = NEW.id_servicio
+      AND id_paquete = NEW.id_paquete;
+
+    RETURN NEW;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE NOTICE 'No se encontró el id_servicio % en la tabla servicios', NEW.id_servicio;
+        RETURN NEW;
+    WHEN OTHERS THEN
+        RAISE EXCEPTION 'Ocurrió un error inesperado: %', SQLERRM;
+END;
+$BODY$;
+
+-- Crear el trigger asociado
+CREATE TRIGGER trigger_agregar_precio_paquete_servicio
+AFTER INSERT ON item_paquete
+FOR EACH ROW
+EXECUTE FUNCTION "ISFPP2024".agregar_precio_paquete_servicio();
+```

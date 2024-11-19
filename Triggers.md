@@ -23,55 +23,11 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
-
 ```sql
 CREATE TRIGGER nombre_servicio_trigger
 BEFORE INSERT OR UPDATE ON servicios
 FOR EACH ROW
 EXECUTE FUNCTION agregar_servicio_nombre();
-```
-## agregar_nueva_fila_servicio_trigger
-
-**Propósito**: Gestiona la actualización de servicios en la base de datos, deshabilitando el servicio antiguo y agregando un nuevo servicio basado en el tipo de servicio asociado.
-
-**Función Asociada**: agregar_nueva_fila_servicio
-
-**Lógica**:
-
-- **Deshabilitación del Servicio Antiguo**: 
-  - Llama al procedimiento `sp_desabilitar_servicio` para deshabilitar el servicio existente identificado por `OLD.id_servicio`.
-- **Creación de un Nuevo Servicio**:
-  - Verifica el tipo de servicio asociado al registro antiguo (OLD).
-  - Llama al procedimiento `sp_agregar_servicio_tipo_alojamiento` con el id_servicio y el ID específico del tipo de servicio (alojamiento, excursión, transporte, o vehículo de alquiler) para crear un nuevo `servicio`.
-
-**Retorno**: Devuelve el registro nuevo (NEW), aunque la acción principal es la deshabilitación del servicio antiguo y la creación de un nuevo servicio.
-
-```sql
-CREATE OR REPLACE FUNCTION agregar_nueva_fila_servicio()
-RETURNS TRIGGER AS $$
-BEGIN
-	CALL sp_desabilitar_servicio(OLD.id_servicio);
-
-	IF (OLD.id_alojamiento IS NOT NULL) THEN
-		CALL sp_agregar_servicio_tipo_alojamiento(OLD.id_servicio, OLD.id_alojamiento);
-	ELSIF (OLD.id_excursion IS NOT NULL) THEN
-		CALL sp_agregar_servicio_tipo_alojamiento(OLD.id_servicio, OLD.id_excursion);
-	ELSIF (OLD.id_transporte IS NOT NULL) THEN
-		CALL sp_agregar_servicio_tipo_alojamiento(OLD.id_servicio, OLD.id_transporte);
-	ELSIF (OLD.id_vehiculo_alquiler IS NOT NULL) THEN
-		CALL sp_agregar_servicio_tipo_alojamiento(OLD.id_servicio, OLD.id_vehiculo_alquiler);
-	END IF;
-
-	RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-```
-
-```sql
-CREATE TRIGGER agregar_nueva_fila_servicio_trigger
-BEFORE UPDATE ON servicios
-FOR EACH ROW
-EXECUTE FUNCTION agregar_nueva_fila_servicio();
 ```
 
 ## tr_actualizar_item_paquete_servicio

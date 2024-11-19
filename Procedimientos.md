@@ -68,7 +68,6 @@ END;$$;
 ```
 
 ---
----
 
 ## Modificar precio seguro de adicionales_paquete
 

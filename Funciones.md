@@ -141,3 +141,32 @@ BEGIN
 END;
 $$;
 ```
+## Adicionales de Reservas
+
+**Propósito**: 
+Muestra los adicionales que tienen las reservas (por ejemplo, el seguro de viajes).
+
+**Columnas**:
+- id_reserva: Identificador único de la reserva.
+- estado: Estado en el que se encuentra la reserva (activa o inactiva).
+- inicio_reserva: Fecha en la que inicia la reserva.
+- fin_reserva: Fecha en la que termina la reserva.
+- tipo_seguro: Tipo de seguro asociado a la reserva.
+- descripcion_del_seguro: Descripción del seguro asociado a la reserva.
+- responsabilidad_legal: Responsabilidad legal sobre el seguro.
+- costo_seguro: Precio del seguro asociado a la reserva.
+
+```sql
+CREATE OR REPLACE VIEW "ISFPP2024".vw_adicionales_de_reservas AS
+SELECT r.id_reserva,
+       r.estado,
+       r.inicio_viaje AS inicio_reserva,
+       r.fin_viaje AS fin_reserva,
+       s.tipo_seguro,
+       s.descripcion AS descripcion_del_seguro,
+       s.responsabilidad_legal,
+       s.costo AS costo_seguro
+FROM "ISFPP2024".seguroviaje s
+JOIN "ISFPP2024".adicionales_reserva i ON s.id_seguro = i.id_seguro
+JOIN "ISFPP2024".reservas r ON i.id_reserva = r.id_reserva;
+```

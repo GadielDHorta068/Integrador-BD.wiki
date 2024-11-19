@@ -104,10 +104,10 @@ EXECUTE FUNCTION actualizar_item_reserva_no_pagos();
 **Lógica**:
 
 - **Deshabilitación del Servicio Antiguo**: 
-- Llama al procedimiento sp_desabilitar_servicio para deshabilitar el servicio existente identificado por OLD.id_servicio.
+  - Llama al procedimiento `sp_desabilitar_servicio` para deshabilitar el servicio existente identificado por `OLD.id_servicio`.
 - **Creación de un Nuevo Servicio**:
-- Verifica el tipo de servicio asociado al registro antiguo (OLD).
-- Llama al procedimiento sp_agregar_servicio_tipo_alojamiento con el id_servicio y el ID específico del tipo de servicio (alojamiento, excursión, transporte, o vehículo de alquiler) para crear un nuevo servicio.
+  - Verifica el tipo de servicio asociado al registro antiguo (OLD).
+  - Llama al procedimiento `sp_agregar_servicio_tipo_alojamiento` con el id_servicio y el ID específico del tipo de servicio (alojamiento, excursión, transporte, o vehículo de alquiler) para crear un nuevo `servicio`.
 
 **Retorno**: Devuelve el registro nuevo (NEW), aunque la acción principal es la deshabilitación del servicio antiguo y la creación de un nuevo servicio.
 

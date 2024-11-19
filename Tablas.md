@@ -1,4 +1,3 @@
-
 ## Tabla Calificaciones
 
 La tabla Calificaciones permite a los clientes calificar los servicios ofrecidos por la empresa, registrando un puntaje (del 1 al 10) y una breve reseña (máximo 50 caracteres) sobre el servicio recibido.
@@ -58,6 +57,7 @@ La tabla Servicios gestiona la información de los servicios ofrecidos, relacion
 **Restricción de un solo ID**: Asegura que solo uno de los IDs (`ID_Vehiculo_alquiler`, `ID_Transporte`, `ID_excursion`, `ID_alojamiento`) sea no nulo.
 
 [Contenido de la tabla](https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-servicios)
+
 ```sql
 CREATE TABLE IF NOT EXISTS Servicios(
     ID_Servicio INTEGER CONSTRAINT ID_pk PRIMARY KEY,
@@ -101,6 +101,7 @@ Se debe mantener registro de la información sobre los empleados de la empresa, 
 - **apellido**: Columna de tipo `varchar(20)` que no permite valores nulos y debe comenzar con una letra mayúscula.
 
 [Contenido de la tabla Personal](https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-personal)
+
 ```sql
 CREATE TABLE IF NOT EXISTS Personal(
     DNI_Personal integer NOT NULL
@@ -149,7 +150,7 @@ CREATE TABLE IF NOT EXISTS "ISFPP2024".adicionales_paquete
 
 ## Tabla Adicionales Reserva
 
-La tabla adicionales_reserva gestiona los adicionales de seguros asociados a las reservas. Cada registro incluye un identificador de seguro, un identificador de reserva y el precio del seguro adicional. Las claves foráneas aseguran que tanto el seguro como la reserva existan en sus respectivas tablas (SeguroViaje y Reservas). 
+La tabla adicionales_reserva gestiona los adicionales de seguros asociados a las reservas. Cada registro incluye un identificador de seguro, un identificador de reserva y el precio del seguro adicional. Las claves foráneas aseguran que tanto el seguro como la reserva existan en sus respectivas tablas (SeguroViaje y Reservas).
 
 - **id_seguro**: Clave foránea que referencia a `SeguroViaje(id_seguro)`.
 - **id_reserva**: Clave foránea que referencia a `Reservas(id_reserva)`.

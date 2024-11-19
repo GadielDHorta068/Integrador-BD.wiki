@@ -17,7 +17,7 @@ La tabla Calificaciones permite a los clientes calificar los servicios ofrecidos
 ```sql
 CREATE TABLE IF NOT EXISTS Calificaciones(
     -- Claves foráneas
-    ID_cliente SMALLINT CONSTRAINT fk_Cliente FOREIGN KEY
+    ID_cliente INTEGER CONSTRAINT fk_Cliente FOREIGN KEY
         (ID_cliente) REFERENCES Clientes(Idnombre),
     ID_servicio SMALLINT CONSTRAINT fk_Servicio FOREIGN KEY
         (ID_servicio) REFERENCES Servicio(Idnombre),
@@ -60,16 +60,16 @@ La tabla Servicios gestiona la información de los servicios ofrecidos, relacion
 [Contenido de la tabla](https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-servicios)
 ```sql
 CREATE TABLE IF NOT EXISTS Servicios(
-    ID_Servicio SMALLINT CONSTRAINT ID_pk PRIMARY KEY,
+    ID_Servicio INTEGER CONSTRAINT ID_pk PRIMARY KEY,
 
     -- Claves foráneas
-    ID_Vehiculo_alquiler SMALLINT CONSTRAINT fk_Vehiculos_de_alquiler FOREIGN KEY
+    ID_Vehiculo_alquiler INTEGER CONSTRAINT fk_Vehiculos_de_alquiler FOREIGN KEY
         (ID_Vehiculo_alquiler) REFERENCES Vehiculos_de_alquiler(ID_Vehiculo),
-    ID_Transporte SMALLINT CONSTRAINT fk_Transporte FOREIGN KEY
+    ID_Transporte INTEGER CONSTRAINT fk_Transporte FOREIGN KEY
         (ID_Transporte) REFERENCES Vehiculos_de_alquiler(ID_Transporte),
-    ID_excursion SMALLINT CONSTRAINT fk_excursion FOREIGN KEY
+    ID_excursion INTEGER CONSTRAINT fk_excursion FOREIGN KEY
         (ID_excursion) REFERENCES Excursiones(ID_Excursion),
-    ID_alojamiento SMALLINT CONSTRAINT fk_Alojamiento FOREIGN KEY
+    ID_alojamiento INTEGER CONSTRAINT fk_Alojamiento FOREIGN KEY
         (ID_alojamiento) REFERENCES Alojamiento(ID_alojamiento),
 
     -- Columna nombre

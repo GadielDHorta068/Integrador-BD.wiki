@@ -251,7 +251,7 @@ AFTER INSERT ON item_reserva
 FOR EACH ROW
 EXECUTE FUNCTION "ISFPP2024".agregar_precio_reserva_servicio();
 ```
-## `agregar_precio_paquete_servicio`
+## agregar_precio_paquete_servicio
 
 **Propósito**:  
 Actualiza el precio de un servicio en la tabla `item_paquete` cada vez que se inserta un nuevo servicio en el paquete. El precio se obtiene de la tabla `servicios` según el `id_servicio`.
@@ -259,7 +259,7 @@ Actualiza el precio de un servicio en la tabla `item_paquete` cada vez que se in
 **Parámetros**:  
 No requiere parámetros directos, ya que está asociada a un **trigger** que se ejecuta automáticamente cuando se inserta un registro en la tabla `item_paquete`.
 
-**Acciones**:
+**Logica**:
 - Obtiene el precio del servicio a través de su `id_servicio` de la tabla `servicios`.
 - Actualiza el precio del servicio en la tabla `item_paquete` para el paquete correspondiente.
 
@@ -300,8 +300,8 @@ EXCEPTION
         RAISE EXCEPTION 'Ocurrió un error inesperado: %', SQLERRM;
 END;
 $BODY$;
-
--- Crear el trigger asociado
+```
+```sql
 CREATE TRIGGER trigger_agregar_precio_paquete_servicio
 AFTER INSERT ON item_paquete
 FOR EACH ROW

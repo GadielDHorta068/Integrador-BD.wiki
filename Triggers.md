@@ -95,7 +95,7 @@ FOR EACH ROW
 EXECUTE FUNCTION actualizar_item_reserva_no_pagos();
 ```
 
-## Trigger cuando se modifica una fila, se crea una nueva de servicio*/
+## Trigger cuando se modifica una fila, se crea una nueva de servicio
 ```sql
 CREATE OR REPLACE FUNCTION agregar_nueva_fila_servicio()
 RETURNS TRIGGER AS $$
@@ -245,7 +245,8 @@ WHEN OTHERS THEN
     RAISE EXCEPTION 'Ocurrió un error: %', SQLERRM;
 END;
 $BODY$;
--- Crear el trigger asociado
+```
+```sql
 CREATE TRIGGER trigger_agregar_precio_reserva_servicio
 AFTER INSERT ON item_reserva
 FOR EACH ROW

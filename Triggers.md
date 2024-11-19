@@ -118,15 +118,6 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-## agregar_nueva_fila_servicio_trigger
-
-**Función Asociada**: agregar_nueva_fila_servicio
-
-**Propósito**: Deshabilita el servicio antiguo y agrega un nuevo servicio basado en el tipo de servicio modificado.
-
-**Evento**: Se ejecuta antes de actualizar una fila en la tabla servicios.
-
-**Lógica**: Llama a procedimientos almacenados específicos para deshabilitar el servicio antiguo y agregar uno nuevo según el tipo de servicio.
 ```sql
 CREATE TRIGGER agregar_nueva_fila_servicio_trigger
 BEFORE UPDATE ON servicios
@@ -178,7 +169,18 @@ FOR EACH ROW
 EXECUTE FUNCTION actualizar_item_paquete_servicio();
 ```
 
-##  Trigger que elimina una fila de servicio si no tiene ningún tipo de servicio asociado */
+##  eliminar_servicios_sin_tipo_servicio
+
+**Propósito**: Elimina un servicio de la base de datos si no tiene ningún tipo de servicio asociado.
+
+**Función Asociada**: eliminar_servicios_sin_tipo_servicio
+
+**Lógica**:
+
+- Condición: Verifica si un servicio no tiene ningún tipo de servicio asociado, es decir, si todos los campos id_alojamiento, id_excursion, id_transporte, y id_vehiculo_alquiler son nulos.
+- Acción: Si la condición se cumple, llama al procedimiento almacenado sp_eliminar_servicios pasando el id_servicio del registro antiguo (OLD.id_servicio) para eliminar el servicio.
+- Retorno: Devuelve el registro nuevo (NEW), aunque en este caso, la acción principal es la eliminación del servicio.
+
 ```sql
 CREATE OR REPLACE FUNCTION eliminar_servicios_sin_tipo_servicio()
 RETURNS TRIGGER AS $$

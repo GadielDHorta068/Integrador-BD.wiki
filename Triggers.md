@@ -88,7 +88,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
-##  Trigger para ejecutar la función después de insertar en la tabla 'servicios'
 ```sql
 CREATE TRIGGER tr_actualizar_item_reserva_no_pagos
 AFTER INSERT ON servicios

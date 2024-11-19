@@ -1,10 +1,11 @@
 ## Numero de transportes activos
 
-**Propósito**: Calcula la cantidad de transportes activos en la tabla servicios. 
+**Propósito**: Calcula la cantidad de transportes activos en la tabla servicios.
 
 **Retorno**: Un entero que representa el número de transportes activos.
 
 **Lógica**: Cuenta las filas en la tabla servicios donde id_transporte no es nulo y el status es verdadero.
+
 ```sql
 CREATE OR REPLACE FUNCTION fc_nro_transportes_activos()
 RETURNS INTEGER
@@ -21,6 +22,7 @@ BEGIN
 END;
 $$;
 ```
+
 ## Numero excursiones activas
 
 **Propósito**: Calcula el número de excursiones activas en la tabla servicios.
@@ -28,6 +30,7 @@ $$;
 **Retorno**: Un entero que representa el número de excursiones activas.
 
 **Lógica**: Cuenta las filas en la tabla servicios donde id_excursion no es nulo y el status es verdadero.
+
 ```sql
 CREATE OR REPLACE FUNCTION fc_nro_excursiones_activos()
 RETURNS INTEGER
@@ -44,6 +47,7 @@ BEGIN
 END;
 $$;
 ```
+
 ## Numero alojamientos activos
 
 **Propósito**: Calcula el número de alojamientos activos en la tabla servicios.
@@ -51,6 +55,7 @@ $$;
 **Retorno**: Un entero que representa el número de alojamientos activos.
 
 **Lógica**: Cuenta las filas en la tabla servicios donde id_alojamiento no es nulo y el status es verdadero.
+
 ```sql
 CREATE OR REPLACE FUNCTION fc_nro_alojamientos_activos()
 RETURNS INTEGER
@@ -75,6 +80,7 @@ $$;
 **Retorno**: Un entero que representa el número de vehículos de alquiler activos.
 
 **Lógica**: Cuenta las filas en la tabla servicios donde id_vehiculo_alquiler no es nulo y el status es verdadero.
+
 ```sql
 CREATE OR REPLACE FUNCTION fc_nro_vehiculo_alquiler_activos()
 RETURNS INTEGER
@@ -100,15 +106,18 @@ $$;
 `servicio_buscar`: ID del servicio que se desea buscar.
 
 **Retorno**: Una tabla con las siguientes columnas:
+
 - `Servicio`: Nombre del servicio.
 - `Nombre`: Nombre del cliente que realizó la calificación.
 - `Detalle`: Detalle de la calificación.
 - `Puntaje`: Puntaje otorgado al servicio.
 
 **Lógica**:
+
 - Verifica si el parámetro servicio_buscar es nulo. Si es así, lanza una excepción indicando que no se encuentra el servicio con la ID proporcionada.
 - Realiza una consulta que une las tablas calificaciones, servicios, y clientes para obtener las calificaciones y detalles del servicio especificado por servicio_buscar.
 - Devuelve los resultados de la consulta como una tabla.
+
 ```sql
 CREATE OR REPLACE FUNCTION "ISFPP2024".fc_opiniones_servicio(
     servicio_buscar INTEGER
@@ -141,15 +150,18 @@ BEGIN
 END;
 $$;
 ```
+
 ## Servicios por Reserva
 
-**Propósito**: 
+**Propósito**:
 Recupera los servicios asociados a una reserva específica.
 
 **Parámetros**:
+
 - reserva_a_buscar: El ID de la reserva para la cual se desea obtener los servicios.
 
 **Columnas devueltas**:
+
 - tipo_de_servicio: Tipo de servicio asociado a la reserva.
 - detalles: Detalles del servicio asociado a la reserva.
 - precio: Precio del servicio asociado a la reserva.

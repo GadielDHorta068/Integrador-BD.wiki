@@ -141,32 +141,39 @@ BEGIN
 END;
 $$;
 ```
-## Adicionales de Reservas
+## Servicios por Reserva
 
 **Propósito**: 
-Muestra los adicionales que tienen las reservas (por ejemplo, el seguro de viajes).
+Recupera los servicios asociados a una reserva específica.
 
-**Columnas**:
-- id_reserva: Identificador único de la reserva.
-- estado: Estado en el que se encuentra la reserva (activa o inactiva).
-- inicio_reserva: Fecha en la que inicia la reserva.
-- fin_reserva: Fecha en la que termina la reserva.
-- tipo_seguro: Tipo de seguro asociado a la reserva.
-- descripcion_del_seguro: Descripción del seguro asociado a la reserva.
-- responsabilidad_legal: Responsabilidad legal sobre el seguro.
-- costo_seguro: Precio del seguro asociado a la reserva.
+**Parámetros**:
+- reserva_a_buscar: El ID de la reserva para la cual se desea obtener los servicios.
+
+**Columnas devueltas**:
+- tipo_de_servicio: Tipo de servicio asociado a la reserva.
+- detalles: Detalles del servicio asociado a la reserva.
+- precio: Precio del servicio asociado a la reserva.
 
 ```sql
-CREATE OR REPLACE VIEW "ISFPP2024".vw_adicionales_de_reservas AS
-SELECT r.id_reserva,
-       r.estado,
-       r.inicio_viaje AS inicio_reserva,
-       r.fin_viaje AS fin_reserva,
-       s.tipo_seguro,
-       s.descripcion AS descripcion_del_seguro,
-       s.responsabilidad_legal,
-       s.costo AS costo_seguro
-FROM "ISFPP2024".seguroviaje s
-JOIN "ISFPP2024".adicionales_reserva i ON s.id_seguro = i.id_seguro
-JOIN "ISFPP2024".reservas r ON i.id_reserva = r.id_reserva;
+CREATE OR REPLACE FUNCTION "ISFPP2024".sf_servicios_por_reserva(IN reserva_a_buscar INTEGER)
+RETURNS TABLE(tipo_de_servicio TEXT, detalles TEXT, precio double precision) 
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF NOT EXISTS (
+        SELECT 1
+        FROM "ISFPP2024".vw_servicios_por_reserva r
+        WHERE r.id_reserva = reserva_a_buscar
+    ) THEN
+        RAISE EXCEPTION 'No se encontraron servicios para la reserva con id_reserva: %', reserva_a_buscar;
+    END IF;
+    RETURN QUERY
+    SELECT r.tipo_de_servicio, r.detalles, r.precio
+    FROM "ISFPP2024".vw_servicios_por_reserva r
+    WHERE r.id_reserva = reserva_a_buscar;
+
+END $$;
+
+-- Ejemplo de llamada a la función
+SELECT * FROM "ISFPP2024".sf_servicios_por_reserva(10);
 ```

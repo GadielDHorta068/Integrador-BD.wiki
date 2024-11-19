@@ -170,3 +170,80 @@ AFTER INSERT ON item_paquete
 FOR EACH ROW
 EXECUTE FUNCTION "ISFPP2024".agregar_precio_paquete_servicio();
 ```
+
+
+
+##agregar_adicionales_paquete_precio##
+**propósito**: 
+Agregar el precio del seguro asociado de la tabla `seguroviaje`, cada vez que se inserta una nueva fila en `adicionales_paquete`
+
+**acciones**:
+- obtiene el precio del seguro a través del  `id_seguro` de la tabla `seguroviaje`
+- agrega el precio obtenido a la tabla `adicionales_paquete` para el seguro correspondiente
+
+**función asociada**: `agregar_precio_adicionales_paquete()`
+
+```sql
+CREATE OR REPLACE FUNCTION agregar_precio_adicionales_paquete()
+RETURNS TRIGGER AS $$
+DECLARE
+ nuevo_precio NUMERIC(40,2);
+BEGIN
+    SELECT precio INTO nuevo_precio
+    FROM segurosviaje
+    WHERE id_seguro = NEW.id_seguro
+    LIMIT 1;
+
+    UPDATE adicionales_paquete
+    SET precio = nuevo_precio
+    WHERE id_seguro = NEW.id_seguro AND id_paquete = NEW.id_paquete;
+
+    RETURN NEW;
+
+END;
+$$ LANGUAGE plpgsql;
+```
+```sql
+CREATE TRIGGER trg_agregar_adicionales_paquete
+AFTER INSERT OR UPDATE On adicionales_paquete
+FOR EACH ROW
+EXECUTE FUNCTION agregar_precio_adicionales_paquete();
+```
+
+
+
+##agregar_adicionales_reserva_precio##
+**propósito**: 
+Agregar el precio del seguro asociado de la tabla `seguroviaje`, cada vez que se inserta una nueva fila en `adicionales_reserva`
+
+**acciones**:
+- obtiene el precio del seguro a través del  `id_seguro` de la tabla `seguroviaje`
+- agrega el precio obtenido a la tabla `adicionales_reserva` para el seguro correspondiente
+
+**función asociada**: agregar_precio_adicionales_reserva() 
+```sql
+CREATE OR REPLACE FUNCTION agregar_precio_adicionales_reserva()
+RETURNS TRIGGER AS $$
+DECLARE
+ nuevo_precio NUMERIC(40,2);
+BEGIN
+
+    SELECT costo INTO nuevo_precio
+    FROM "ISFPP2024".seguroviaje
+    WHERE id_seguro = NEW.id_seguro
+    LIMIT 1;
+
+    UPDATE "ISFPP2024".adicionales_reserva
+    SET precio = nuevo_precio
+    WHERE id_seguro = NEW.id_seguro;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+```
+```sql
+CREATE TRIGGER trg_agregar_adicionales_reserva
+AFTER INSERT OR UPDATE On adicionales_reserva
+FOR EACH ROW
+EXECUTE FUNCTION agregar_precio_adicionales_reserva();
+```

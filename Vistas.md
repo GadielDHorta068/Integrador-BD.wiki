@@ -309,3 +309,131 @@ CREATE OR REPLACE VIEW "ISFPP2024".vw_servicios_alojamientos
 ALTER TABLE "ISFPP2024".vw_servicios_alojamientos
     OWNER TO estudiante;
 ```
+## Seguro por Reserva
+
+**Propósito**: 
+Proporciona un listado de los seguros asociados a las reservas. 
+Incluye información relevante como el identificador de la reserva, el tipo de seguro, su cobertura y el costo del seguro.
+
+**Columnas**:
+- id_reserva: Identificador único de la reserva.
+- tipo_seguro: Tipo de seguro asociado a la reserva (por ejemplo, seguro de viaje, seguro médico).
+- cobertura: Detalle de la cobertura proporcionada por el seguro.
+- precio_seguro: Costo del seguro asociado a la reserva.
+
+```sql
+CREATE VIEW "ISFPP2024".vw_seguro_por_reserva AS
+SELECT r.id_reserva,
+       s.tipo_seguro,
+       s.cobertura,
+       a.precio AS precio_seguro
+FROM "ISFPP2024".adicionales_reserva a
+JOIN "ISFPP2024".reservas r ON r.id_reserva = a.id_reserva
+JOIN "ISFPP2024".seguroviaje s ON s.id_seguro = a.id_seguro
+ORDER BY id_reserva;
+```
+## Seguro por Paquete
+
+**Propósito**: 
+Proporciona un listado detallado de los seguros asociados a los paquetes turísticos. 
+Incluye información relevante como el nombre del paquete, el tipo de seguro, la cobertura y el precio del seguro.
+
+**Columnas**:
+- nombre_paquete: Nombre del paquete turístico.
+- tipo_seguro: Tipo de seguro asociado al paquete (por ejemplo, seguro de viaje, seguro médico).
+- cobertura: Descripción de la cobertura proporcionada por el seguro.
+- precio_seguro: Costo del seguro asociado al paquete.
+
+```sql
+CREATE VIEW "ISFPP2024".vw_seguro_por_paquete AS
+SELECT pa.nombre_paquete,
+       s.tipo_seguro,
+       s.cobertura,
+       a.precio AS precio_seguro
+FROM "ISFPP2024".adicionales_paquete a
+JOIN "ISFPP2024".paquetes pa ON pa.id_paquete = a.id_paquete
+JOIN "ISFPP2024".seguroviaje s ON s.id_seguro = a.id_seguro
+ORDER BY nombre_paquete;
+```
+## Servicios por Reserva
+
+**Propósito**: 
+Muestra los servicios asociados a las reservas realizadas en el sistema. 
+Proporciona información detallada sobre el precio de los servicios, el tipo y otros detalles relevantes.
+
+**Columnas**:
+- id_reserva: Identificador único de la reserva.
+- precio: Precio del ítem asociado a la reserva.
+- tipo_de_servicio: Tipo del servicio asociado al ítem de la reserva (por ejemplo, alojamiento, transporte).
+- detalles: Información adicional o descripción del servicio.
+
+```sql
+CREATE VIEW "ISFPP2024".vw_servicios_por_reserva AS
+SELECT r.id_reserva,
+       i.precio,
+       v.tipo_de_servicio,
+       v.detalles
+FROM "ISFPP2024".item_reserva i
+JOIN "ISFPP2024".reservas r ON r.id_reserva = i.id_reserva
+JOIN "ISFPP2024".vw_servicios v ON v.id_del_servicio = i.id_servicio
+ORDER BY id_reserva;
+```
+## Adicionales de Paquete
+
+**Propósito**: 
+Muestra los adicionales que tienen los paquetes (por ejemplo, el seguro de viajes).
+
+**Columnas**:
+- id_paquete: Identificador único del paquete.
+- estado: Estado en el que se encuentra el paquete (activo o inactivo).
+- inicio_reserva: Fecha prevista en la que inicia el paquete.
+- fin_reserva: Fecha prevista en la que termina el paquete.
+- tipo_seguro: Tipo de seguro asociado al paquete.
+- descripcion_del_seguro: Descripción del seguro asociado al paquete.
+- responsabilidad_legal: Responsabilidad legal sobre el seguro.
+- costo_seguro: Precio del seguro del paquete.
+
+```sql
+CREATE OR REPLACE VIEW "ISFPP2024".vw_adicionales_de_paquete AS
+SELECT pq.id_paquete,
+       pq.estado,
+       pq.fecha_inicio AS inicio_paquete,
+       pq.fecha_fin AS fin_paquete,
+       s.tipo_seguro,
+       s.descripcion AS descripcion_del_seguro,
+       s.responsabilidad_legal,
+       pq.precio AS precio_paquete,
+       s.costo AS precio_seguro
+FROM "ISFPP2024".seguroviaje s
+JOIN "ISFPP2024".adicionales_paquete i ON s.id_seguro = i.id_seguro
+JOIN "ISFPP2024".paquetes pq ON i.id_paquete = pq.id_paquete;
+```
+## Adicionales de Reservas
+
+**Propósito**: 
+Muestra los adicionales que tienen las reservas (por ejemplo, el seguro de viajes).
+
+**Columnas**:
+- id_reserva: Identificador único de la reserva.
+- estado: Estado en el que se encuentra la reserva (activa o inactiva).
+- inicio_reserva: Fecha en la que inicia la reserva.
+- fin_reserva: Fecha en la que termina la reserva.
+- tipo_seguro: Tipo de seguro asociado a la reserva.
+- descripcion_del_seguro: Descripción del seguro asociado a la reserva.
+- responsabilidad_legal: Responsabilidad legal sobre el seguro.
+- costo_seguro: Precio del seguro asociado a la reserva.
+
+```sql
+CREATE OR REPLACE VIEW "ISFPP2024".vw_adicionales_de_reservas AS
+SELECT r.id_reserva,
+       r.estado,
+       r.inicio_viaje AS inicio_reserva,
+       r.fin_viaje AS fin_reserva,
+       s.tipo_seguro,
+       s.descripcion AS descripcion_del_seguro,
+       s.responsabilidad_legal,
+       s.costo AS costo_seguro
+FROM "ISFPP2024".seguroviaje s
+JOIN "ISFPP2024".adicionales_reserva i ON s.id_seguro = i.id_seguro
+JOIN "ISFPP2024".reservas r ON i.id_reserva = r.id_reserva;
+```

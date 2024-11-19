@@ -216,7 +216,7 @@ Agregar el precio del seguro asociado de la tabla `seguroviaje`, cada vez que se
 - obtiene el precio del seguro a través del  `id_seguro` de la tabla `seguroviaje`
 - agrega el precio obtenido a la tabla `adicionales_reserva` para el seguro correspondiente
 
-**función asociada**: agregar_precio_adicionales_reserva() 
+**función asociada**: `agregar_precio_adicionales_reserva()` 
 ```sql
 CREATE OR REPLACE FUNCTION agregar_precio_adicionales_reserva()
 RETURNS TRIGGER AS $$

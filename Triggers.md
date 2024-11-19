@@ -30,50 +30,6 @@ FOR EACH ROW
 EXECUTE FUNCTION agregar_servicio_nombre();
 ```
 
-## tr_actualizar_item_paquete_servicio
-
-**Función Asociada**: actualizar_item_paquete_servicio
-
-**Propósito**: Actualiza los registros en item_paquete con el nuevo id_servicio.
-
-**Evento**: Se ejecuta después de insertar una fila en la tabla servicios.
-
-**Lógica**: Determina el id_servicio anterior basado en el tipo de servicio y actualiza los registros correspondientes en item_paquete mediante la función actualizar_servicio_en_paquetes.
-
-```sql
-CREATE OR REPLACE FUNCTION actualizar_item_paquete_servicio()
-RETURNS TRIGGER AS $$
-DECLARE
-    vieja_id_servicio INTEGER;
-BEGIN
-    -- Determina el antiguo id_servicio para buscar los correspondientes filas item_paquetes a actualizar
-    SELECT id_servicio INTO vieja_id_servicio
-    FROM servicios
-    WHERE
-    	-- Determina el antiguo id_servicio según el tipo de servicio no nulo
-        CASE
-            WHEN NEW.id_excursion IS NOT NULL THEN id_excursion = NEW.id_excursion
-            WHEN NEW.id_alojamiento IS NOT NULL THEN id_alojamiento = NEW.id_alojamiento
-            WHEN NEW.id_vehiculo_alquiler IS NOT NULL THEN id_vehiculo_alquiler = NEW.id_vehiculo_alquiler
-            WHEN NEW.id_transporte IS NOT NULL THEN id_transporte = NEW.id_transporte
-        END
-    ORDER BY id_servicio DESC
-    LIMIT 1;
-
-    -- Actualiza los registros en item_paquete con el nuevo id_servicio
-	PERFORM actualizar_servicio_en_paquetes(vieja_id_servicio, NEW.id_servicio);
-
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-```
-```sql
-CREATE TRIGGER tr_actualizar_item_paquete_servicio
-AFTER INSERT ON servicios
-FOR EACH ROW
-EXECUTE FUNCTION actualizar_item_paquete_servicio();
-```
-
 ##  eliminar_servicios_sin_tipo_servicio
 
 **Propósito**: Elimina un servicio de la base de datos si no tiene ningún tipo de servicio asociado.

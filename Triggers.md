@@ -231,7 +231,7 @@ BEGIN
 
     UPDATE "ISFPP2024".adicionales_reserva
     SET precio = nuevo_precio
-    WHERE id_seguro = NEW.id_seguro;
+    WHERE id_seguro = NEW.id_seguro AND id_reserva = NEW.id_reserva;
 
     RETURN NEW;
 END;

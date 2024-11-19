@@ -95,7 +95,22 @@ FOR EACH ROW
 EXECUTE FUNCTION actualizar_item_reserva_no_pagos();
 ```
 
-## Trigger cuando se modifica una fila, se crea una nueva de servicio
+## agregar_nueva_fila_servicio_trigger
+
+**Propósito**: Gestiona la actualización de servicios en la base de datos, deshabilitando el servicio antiguo y agregando un nuevo servicio basado en el tipo de servicio asociado.
+
+**Función Asociada**: agregar_nueva_fila_servicio
+
+**Lógica**:
+
+- **Deshabilitación del Servicio Antiguo**: 
+- Llama al procedimiento sp_desabilitar_servicio para deshabilitar el servicio existente identificado por OLD.id_servicio.
+- **Creación de un Nuevo Servicio**:
+- Verifica el tipo de servicio asociado al registro antiguo (OLD).
+- Llama al procedimiento sp_agregar_servicio_tipo_alojamiento con el id_servicio y el ID específico del tipo de servicio (alojamiento, excursión, transporte, o vehículo de alquiler) para crear un nuevo servicio.
+
+**Retorno**: Devuelve el registro nuevo (NEW), aunque la acción principal es la deshabilitación del servicio antiguo y la creación de un nuevo servicio.
+
 ```sql
 CREATE OR REPLACE FUNCTION agregar_nueva_fila_servicio()
 RETURNS TRIGGER AS $$

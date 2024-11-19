@@ -26,6 +26,8 @@ BEGIN
 END;$$;
 ```
 
+---
+
 ## Modificar adicionales paquete
 
 **Propósito**: Modifica un adicional de seguro en la tabla adicionales_paquete.
@@ -65,6 +67,9 @@ END;$$;
 
 ```
 
+---
+---
+
 ## Modificar precio seguro de adicionales_paquete
 
 **Propósito**: Modifica el precio de un adicional de seguro en la tabla adicionales_paquete.
@@ -95,6 +100,8 @@ BEGIN
 END;$$;
 ```
 
+---
+
 ## Eliminar adicionales
 
 **Propósito**: Modifica el precio de un adicional de seguro en la tabla adicionales_paquete.
@@ -122,6 +129,8 @@ BEGIN
 
 END;$$;
 ```
+
+---
 
 ## Insertar calificaciones
 
@@ -163,6 +172,8 @@ SELECT proname, proargtypes FROM pg_proc WHERE proname = 'sp_insertar_calificaci
 CALL  sp_insertar_calificacion(12345678, 3, 'Deficiente', 2, 'E');
 ```
 
+---
+
 ## Eliminar calificaciones
 
 **Procedimiento**: sp_eliminar_calificacion
@@ -186,6 +197,8 @@ BEGIN
 END;
 $$;
 ```
+
+---
 
 ## Insertar empleados
 
@@ -213,6 +226,8 @@ INSERT INTO Calificaciones (dni_personal,rol,salario,nombre,apellido)
 end;
 $$;
 ```
+
+---
 
 ## Eliminar empleado y reemplazar sus tareas por otro
 
@@ -255,6 +270,8 @@ EXCEPTION
 end;$$;
 ```
 
+---
+
 ## Modificar rol al personal
 
 **Propósito**: Modifica el rol de un empleado en la tabla personal.
@@ -277,6 +294,8 @@ SET e.rol =nuevo_rol
 WHERE e.dni_personal = dni;
 end;$$;
 ```
+
+---
 
 ## Modificar salario a personal
 
@@ -301,6 +320,8 @@ WHERE e.dni_personal = dni;
 end;
 $$;
 ```
+
+---
 
 ## Modificar el nombre de personal
 
@@ -328,6 +349,8 @@ end;
 $$;
 ```
 
+---
+
 ## Modificar apellido de persona
 
 **Procedimiento**: sp_personal_modificar_apellido
@@ -353,6 +376,8 @@ WHERE e.dni_personal = dni;
 end;
 $$;
 ```
+
+---
 
 ## Insertar un nuevo adicional
 
@@ -382,6 +407,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
+
+---
 
 ## Eliminar un tipo de adicional
 
@@ -432,6 +459,8 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
+---
+
 ## Sobrecarga del método para actualizar id_reserva, precio o ambos
 
 ESCRIBIR DOCCCCCSSSS
@@ -457,6 +486,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
+
+---
 
 ## Insertar un nuevo servicio
 
@@ -493,6 +524,8 @@ BEGIN
 END;
 $$;
 ```
+
+---
 
 ## Insertar un serivicio SOBRECARGA
 
@@ -545,6 +578,8 @@ END;
 $$;
 ```
 
+---
+
 ## Eliminar un servicio
 
 **Propósito**: Elimina un servicio de la tabla Servicios.
@@ -569,6 +604,8 @@ BEGIN
 END;
 $$;
 ```
+
+---
 
 ## Quitar disponibilidad de Servicio
 
@@ -598,6 +635,8 @@ BEGIN
 END;
 $$;
 ```
+
+---
 
 ## Modificar precio de un servicio
 
@@ -679,6 +718,8 @@ END;
 $$;
 ```
 
+---
+
 ## Insertar servicio tipo Vehículo de Alquiler
 
 ```sql
@@ -707,6 +748,8 @@ END;
 $$;
 ```
 
+---
+
 ## Procedimiento para agregar servicio tipo Excurción
 
 ```sql
@@ -734,6 +777,8 @@ BEGIN
 END;
 $$;
 ```
+
+---
 
 ## Insertar tipo de transporte
 

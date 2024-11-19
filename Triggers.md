@@ -171,9 +171,7 @@ FOR EACH ROW
 EXECUTE FUNCTION "ISFPP2024".agregar_precio_paquete_servicio();
 ```
 
-
-
-##agregar_adicionales_paquete_precio##
+##agregar_adicionales_paquete_precio
 **propósito**: 
 Agregar el precio del seguro asociado de la tabla `seguroviaje`, cada vez que se inserta una nueva fila en `adicionales_paquete`
 
@@ -210,9 +208,7 @@ FOR EACH ROW
 EXECUTE FUNCTION agregar_precio_adicionales_paquete();
 ```
 
-
-
-##agregar_adicionales_reserva_precio##
+##agregar_adicionales_reserva_precio
 **propósito**: 
 Agregar el precio del seguro asociado de la tabla `seguroviaje`, cada vez que se inserta una nueva fila en `adicionales_reserva`
 

@@ -59,7 +59,6 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
--- Crear la función para actualizar los servicios no pagados
 ```sql
 CREATE OR REPLACE FUNCTION actualizar_item_reserva_no_pagos()
 RETURNS TRIGGER AS $$

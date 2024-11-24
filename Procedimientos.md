@@ -628,7 +628,7 @@ CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_eliminar_servicio(
 LANGUAGE 'plpgsql'
 AS $BODY$
 BEGIN
-    IF id_servicio IS NULL THEN
+    IF id_s IS NULL THEN
         RAISE EXCEPTION 'La id de servicio dada es nula';
     ELSE
         BEGIN

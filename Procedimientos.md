@@ -617,23 +617,33 @@ $$;
 
 **Parámetros**:
 
-- id_servicio: ID del servicio a eliminar.
+- id_s: ID del servicio a eliminar.
 **Lógica**:
 - Verifica si el id_servicio es nulo y lanza una excepción si lo es.
 - Elimina el servicio con el id_servicio especificado.
 
 ```sql
-CREATE OR REPLACE PROCEDURE sp_Eliminar_Servicio(id_servicio INTEGER)
-LANGUAGE plpgsql
-AS $$
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_eliminar_servicio(
+	id_s integer)
+LANGUAGE 'plpgsql'
+AS $BODY$
 BEGIN
- IF (id_servicio IS NULL) THEN
-  RAISE EXCEPTION 'La id de servicio dada es nula';
- ELSE
-  DELETE FROM servicio e WHERE e.id_servicio = id_servicio;
- END IF;
+    IF id_servicio IS NULL THEN
+        RAISE EXCEPTION 'La id de servicio dada es nula';
+    ELSE
+        BEGIN
+            DELETE FROM "ISFPP2024".servicios s WHERE s.id_servicio = id_s;
+
+            RAISE NOTICE 'El servicio con id % fue eliminado correctamente.', id_s;
+        EXCEPTION
+            WHEN foreign_key_violation THEN
+                RAISE WARNING 'No se puede eliminar el servicio con id % debido a restricciones de clave foránea.', id_servicio;
+            WHEN OTHERS THEN
+                RAISE WARNING 'Ocurrió un error inesperado: %', SQLERRM;
+        END;
+    END IF;
 END;
-$$;
+$BODY$;
 ```
 
 ---

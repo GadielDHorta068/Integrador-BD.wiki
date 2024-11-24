@@ -21,7 +21,7 @@ $BODY$;
 ```
 
 ---
-## Insertar adicionales seguro
+## Insertar adicionales paquete
 
 **Propósito**: Inserta un nuevo adicional de seguro en la tabla adicionales_paquete.
 

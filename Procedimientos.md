@@ -205,19 +205,28 @@ CALL  sp_insertar_calificacion(12345678, 3, 'Deficiente', 2, 'E');
 **Parámetros**:
 
 - id_s: ID del servicio.
-- id_cliente: ID del cliente.
+- id_c: ID del cliente.
 
 **Lógica**: Elimina la calificación correspondiente al cliente y servicio especificados.
 
 ```sql
-CREATE or replace PROCEDURE sp_eliminar_calificacion(id_s INTEGER,id_cliente INTEGER)
-LANGUAGE plpgsql
-AS $$
-declare
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_eliminar_calificacion(
+	id_s integer,
+	id_c integer)
+LANGUAGE 'plpgsql'
+AS $BODY$
 BEGIN
-   delete from Calificaciones c where c.id_servicio=id_s and c.id_cliente=id_cliente;
+    DELETE FROM "ISFPP2024".Calificaciones c
+    WHERE c.id_servicio = id_s AND c.id_cliente = id_c;
+
+    RAISE NOTICE 'Calificación eliminada correctamente.';
+EXCEPTION
+    WHEN foreign_key_violation THEN
+        RAISE WARNING 'No se puede eliminar la calificación debido a una restricción de clave foránea.';
+    WHEN OTHERS THEN
+        RAISE WARNING 'Ocurrió un error inesperado: %', SQLERRM;
 END;
-$$;
+$BODY$;
 ```
 
 ---

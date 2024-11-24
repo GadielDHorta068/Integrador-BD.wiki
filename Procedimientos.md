@@ -558,55 +558,66 @@ $$;
 
 ---
 
-## Insertar un serivicio SOBRECARGA
+## Insertar un servicio
 
-**Propósito**: Agrega un nuevo servicio a la tabla Servicios.
+**Propósito**: Inserta un nuevo servicio en la base de datos, verificando que solo se ingrese un tipo de servicio a la vez.
 
 **Parámetros**:
 
-- id_alojamiento: ID del alojamiento.
-- id_VA: ID del vehículo de alquiler.
-- id_Transporte: ID del transporte.
-- id_Excurcion: ID de la excursión.
-- precio: Precio del servicio.
+- `id_alojamiento`: ID del servicio de alojamiento.
+- `id_va`: ID del servicio de vehículo de alquiler.
+- `id_transporte`: ID del servicio de transporte.
+- `id_excursion`: ID del servicio de excursión.
+- `precio`: Precio del servicio.
 
 **Lógica**:
 
-- Calcula check_solo para asegurar que solo uno de los IDs de servicio es no nulo.
-- Lanza una excepción si más de un ID es no nulo o si todos son nulos.
-- Llama al procedimiento correspondiente para agregar el servicio según el tipo de ID no nulo.
+- Verifica que solo un tipo de servicio esté presente (no nulo). Si hay más de uno, lanza una excepción.
+- Si no se especifica al menos un tipo de servicio, lanza una excepción.
+- Llama a la función correspondiente según el tipo de servicio especificado.
 
 ```sql
-CREATE OR REPLACE PROCEDURE sp_Insertar_Servicio(id_alojamiento INTEGER, id_VA TEXT, id_Transporte INTEGER,
- id_Excurcion INTEGER, precio double precision)
- LANGUAGE plpgsql
-AS $$
-declare
- check_solo INTEGER;
-
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_insertar_servicio(
+    id_alojamiento integer,
+    id_va text,
+    id_transporte integer,
+    id_excursion integer,  
+    precio double precision)
+LANGUAGE 'plpgsql'
+AS $BODY$
+DECLARE
+    check_solo INTEGER;
 BEGIN
- check_solo := (id_VA IS NOT NULL)::int +
-          (id_Transporte IS NOT NULL)::int +
-          (id_Excurcion IS NOT NULL)::int +
-          (id_alojamiento IS NOT NULL)::int;
+    BEGIN
+        -- Verificar si más de un tipo de servicio está presente
+        check_solo := (id_va IS NOT NULL)::int +
+                      (id_transporte IS NOT NULL)::int +
+                      (id_excursion IS NOT NULL)::int +  
+                      (id_alojamiento IS NOT NULL)::int;
 
- IF (check_solo > 1) THEN
-  RAISE EXCEPTION 'Error a la hora de llamar al procedimiento, solo uno de los tipos de servicios puede ser no nulo';
- ELSIF(check_solo < 1) THEN
-  RAISE EXCEPTION 'Error a la hora de llamar al procedimiento, una de las IDs dadas debe ser no nula';
- END IF;
+        IF (check_solo > 1) THEN
+            RAISE EXCEPTION 'Error: solo un tipo de servicio puede ser no nulo';
+        ELSIF (check_solo < 1) THEN
+            RAISE EXCEPTION 'Error: se debe especificar al menos un ID de servicio';
+        END IF;
 
- IF (id_alojamiento IS NOT NULL)THEN
-  CALL Agregar_servicio_tipo_alojamiento(id_alojamiento, precio);
- ELSIF (id_VA IS NOT NULL) THEN
-  CALL Agregar_servicio_tipo_Vehiculo_alquiler(id_VA, precio);
- ELSIF (id_Transporte IS NOT NULL) THEN
-  CALL Agregar_servicio_tipo_Transporte(id_Transporte, precio);
- ELSIF (id_excurcion IS NOT NULL) THEN
-  CALL Agregar_servicio_tipo_Excurcion(id_Excurcion, precio);
- END IF;
+        -- Llamar a la función correspondiente según el tipo de servicio
+        IF (id_alojamiento IS NOT NULL) THEN
+            CALL "ISFPP2024".sp_insertar_servicio_tipo_alojamiento(id_alojamiento, precio);
+        ELSIF (id_va IS NOT NULL) THEN
+            CALL "ISFPP2024".sp_insertar_servicio_tipo_Vehiculo_alquiler(id_va, precio);
+        ELSIF (id_transporte IS NOT NULL) THEN
+            CALL "ISFPP2024".sp_insertar_servicio_tipo_Transporte(id_transporte, precio);
+        ELSIF (id_excursion IS NOT NULL) THEN
+            CALL "ISFPP2024".sp_insertar_servicio_tipo_excursion(id_excursion, precio);  
+        END IF;
+    EXCEPTION
+        WHEN others THEN
+            -- Si ocurre un error, revertir la transacción
+            RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+    END;
 END;
-$$;
+$BODY$;
 ```
 
 ---
@@ -676,6 +687,9 @@ BEGIN
 END;
 $$;
 ```
+
+
+
 
 ---
 
@@ -794,29 +808,58 @@ $$;
 ## Procedimiento para agregar servicio tipo Excurción
 
 ```sql
-CREATE OR REPLACE PROCEDURE sp_Insertar_servicio_tipo_Excurcion(id_Excurcion INTEGER, precio double precision)
-LANGUAGE plpgsql
-AS $$
+
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_insertar_servicio_tipo_excursion(
+    excursion integer,
+    precio double precision)
+LANGUAGE 'plpgsql'
+AS $BODY$
 DECLARE
-    chk_id INTEGER;
+    dni_empleado integer;
+   
 BEGIN
-    -- Validación del ID de excurción
-    IF id_Excurcion IS NULL THEN
-        RAISE EXCEPTION 'Error: la id de excurcion es nula';
-    END IF;
+    BEGIN
+        -- Validación del ID de excursión
+        IF excursion IS NULL THEN
+            RAISE EXCEPTION 'Error: la id de excursión es nula';
+        END IF;
 
-    -- Verificación de existencia del ID en la tabla Excurcion
-    SELECT id INTO chk_id FROM Excurcion WHERE id = id_Excurcion;
+        -- Obtener el guía y el estado de la excursión
+        SELECT e.guia
+        INTO dni_empleado
+        FROM "ISFPP2024".excursiones e
+        WHERE e.id = excursion;
+        
+        -- Verificar si no se encontró el ID de excursión
+        IF NOT FOUND THEN
+            RAISE EXCEPTION 'Error: no existe la excursión con id %', excursion;
+        END IF;
 
-    -- Inserción si el ID es válido
-    IF chk_id IS NOT NULL THEN
-        INSERT INTO Servicios (id_alojamiento, id_VA, id_Transporte, id_Excurcion, precio)
-        VALUES (NULL, NULL, NULL, id_Excurcion, precio);
-    ELSE
-        RAISE EXCEPTION 'El id de excurcion no existe';
-    END IF;
+        -- Insertar los datos en la tabla servicios
+        INSERT INTO "ISFPP2024".servicios(id_excursion, precio, dni_personal, status)
+        VALUES (excursion, precio, dni_empleado);
+
+    EXCEPTION
+        WHEN foreign_key_violation THEN
+            RAISE EXCEPTION 'El id de excursión no existe';
+        WHEN others THEN
+            RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+    END;
 END;
-$$;
+$BODY$;
+        -- Insertar los datos en la tabla servicios
+        INSERT INTO "ISFPP2024".servicios(id_excursion, precio, dni_personal, status)
+        VALUES (excursion, precio, dni_empleado, status_excursion);
+
+    EXCEPTION
+        WHEN foreign_key_violation THEN
+            RAISE EXCEPTION 'El id de excursión no existe';
+        WHEN others THEN
+            RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+    END;
+END;
+$BODY$;
+
 ```
 
 ---

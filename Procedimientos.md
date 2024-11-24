@@ -1,3 +1,26 @@
+## sp_eliminar_adicionales_paquete ESCRIBIR DOCCCC GADIII SI SOY
+
+```sql
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_eliminar_adicionales_paquete(
+	paquete integer,
+	seguro integer)
+LANGUAGE 'plpgsql'
+AS $BODY$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".paquetes WHERE id_paquete = paquete) THEN
+        RAISE EXCEPTION 'El servicio con ID % no está activo o no existe ', paquete;
+    END IF;
+	IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".seguroViaje WHERE id_seguro = seguro) THEN
+        RAISE EXCEPTION 'El paquete con la ID % no existe', id_seguro;
+    END IF;
+	   DELETE from "ISFPP2024".adicionales_paquete 	
+	   WHERE id_seguro = $2 and id_paquete = $1;
+
+END;
+$BODY$;
+´´´
+
+---
 ## Insertar adicionales seguro
 
 **Propósito**: Inserta un nuevo adicional de seguro en la tabla adicionales_paquete.

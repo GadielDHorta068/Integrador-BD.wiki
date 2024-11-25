@@ -248,3 +248,34 @@ AFTER INSERT On "ISFPP2024".adicionales_reserva
 FOR EACH ROW
 EXECUTE FUNCTION "ISFPP2024".agregar_precio_adicionales_reserva();
 ```
+
+---------------------------------------------------------
+
+## Validar si el cliente puede calificar
+
+**Propósito**: Verifica que el cliente haya finalizado al menos un viaje antes de permitirle calificar.
+
+**Lógica**: Si el cliente no tiene viajes finalizados (estado = 1), lanza una excepción indicando que no puede calificar.
+
+```sql
+CREATE OR REPLACE FUNCTION "ISFPP2024".validar_cliente_puede_calificar()
+    RETURNS trigger
+    LANGUAGE 'plpgsql'
+    COST 100
+    VOLATILE NOT LEAKPROOF
+AS $BODY$
+BEGIN
+    -- Verificar que el cliente tiene un viaje finalizado
+    IF NOT EXISTS (
+        SELECT 1
+        FROM "ISFPP2024".reservas r
+        WHERE r.dni_cliente = NEW.id_cliente
+            AND r.estado = 1
+    ) THEN
+        RAISE EXCEPTION 'El cliente no puede calificar porque no tiene viajes finalizados';
+    END IF;
+
+    RETURN NEW;
+END;
+$BODY$;
+```

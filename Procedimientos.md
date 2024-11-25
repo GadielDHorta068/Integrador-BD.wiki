@@ -21,6 +21,40 @@ $BODY$;
 ```
 
 ---
+
+## Insertar adicional de reserva
+
+**Propósito**: Inserta un nuevo registro de seguro en la tabla `adicionales_reserva`.
+
+**Parámetros**:
+
+- id_seguros: ID del seguro a insertar.
+- id_reservas: ID de la reserva a la que se asocia el seguro.
+
+**Lógica**: Verifica la existencia de la reserva y del seguro antes de realizar la inserción.
+
+```sql
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_insertar_adicionales_reserva(
+    id_seguros INTEGER,
+    id_reservas INTEGER)
+LANGUAGE 'plpgsql'
+AS $BODY$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".reservas WHERE id_reserva = id_reservas) THEN
+        RAISE EXCEPTION 'La reserva con ID % no está activo o no existe', id_reservas;
+    END IF;
+
+    IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".seguroviaje WHERE id_seguro = id_seguros) THEN
+        RAISE EXCEPTION 'El seguro con la ID % no existe', id_seguros;
+    END IF;
+
+    INSERT INTO "ISFPP2024".adicionales_reserva(id_seguro, id_reserva)
+    VALUES (id_seguros, id_reservas);
+END;
+$BODY$;
+```
+
+---
 ## Insertar adicionales paquete
 
 **Propósito**: Inserta un nuevo adicional de seguro en la tabla adicionales_paquete.

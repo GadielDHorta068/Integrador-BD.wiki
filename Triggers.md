@@ -182,30 +182,34 @@ Agregar el precio del seguro asociado de la tabla `seguroviaje`, cada vez que se
 **función asociada**: `agregar_precio_adicionales_paquete()`
 
 ```sql
-CREATE OR REPLACE FUNCTION agregar_precio_adicionales_paquete()
-RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION "ISFPP2024".agregar_precio_adicionales_paquete()
+    RETURNS trigger
+    LANGUAGE 'plpgsql'
+    COST 100
+    VOLATILE NOT LEAKPROOF
+AS $BODY$
 DECLARE
  nuevo_precio NUMERIC(40,2);
 BEGIN
     SELECT precio INTO nuevo_precio
-    FROM segurosviaje
+    FROM "ISFPP2024".segurosviaje
     WHERE id_seguro = NEW.id_seguro
     LIMIT 1;
 
-    UPDATE adicionales_paquete
+    UPDATE "ISFPP2024".adicionales_paquete
     SET precio = nuevo_precio
     WHERE id_seguro = NEW.id_seguro AND id_paquete = NEW.id_paquete;
 
     RETURN NEW;
-
 END;
-$$ LANGUAGE plpgsql;
+$BODY$;
 ```
 ```sql
 CREATE TRIGGER trg_agregar_adicionales_paquete
-AFTER INSERT OR UPDATE On adicionales_paquete
-FOR EACH ROW
-EXECUTE FUNCTION agregar_precio_adicionales_paquete();
+    AFTER INSERT  
+    ON "ISFPP2024".adicionales_paquete
+    FOR EACH ROW
+    EXECUTE FUNCTION "ISFPP2024".agregar_precio_adicionales_paquete();
 ```
 
 ## agregar_adicionales_reserva_precio
@@ -239,7 +243,7 @@ $$ LANGUAGE plpgsql;
 ```
 ```sql
 CREATE TRIGGER trg_agregar_adicionales_reserva
-AFTER INSERT OR UPDATE On adicionales_reserva
+AFTER INSERT On "ISFPP2024".adicionales_reserva
 FOR EACH ROW
-EXECUTE FUNCTION agregar_precio_adicionales_reserva();
+EXECUTE FUNCTION "ISFPP2024".agregar_precio_adicionales_reserva();
 ```

@@ -748,3 +748,43 @@ BEGIN
 END;
 $$;
 ```
+
+---
+
+## Modificar precio de un servicio
+
+**Propósito**: Modifica el precio de un servicio en la tabla Servicios.
+
+**Parámetros**:
+
+- id_servicio: ID del servicio cuyo precio se desea modificar.
+- precio: Nuevo precio que se asignará al servicio.
+
+**Lógica**:
+
+- Verifica si el id_servicio es nulo. Si es así, lanza una excepción indicando que el ID no puede ser nulo.
+- Intenta actualizar el precio del servicio en la tabla Servicios usando el id_servicio proporcionado.
+- Si no se encuentra ningún servicio con el id_servicio especificado, lanza una excepción indicando que el servicio no existe.
+
+```sql
+CREATE OR REPLACE PROCEDURE sp_Modificar_Servicio_precio(id_servicio INTEGER, precio double precision)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    -- Verificar si el id_servicio es nulo
+    IF id_servicio IS NULL THEN
+        RAISE EXCEPTION 'El id del servicio no puede ser nulo';
+    END IF;
+
+    -- Intentar actualizar el precio del servicio
+    UPDATE Servicios
+    SET precio = precio
+    WHERE id_servicio = id_servicio;
+
+    -- Comprobar si el servicio fue encontrado y actualizado
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'El servicio con id % no existe', id_servicio;
+    END IF;
+END;
+$$;
+```

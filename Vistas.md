@@ -12,9 +12,9 @@
 **Orden**: Descendente por puntaje_promedio.
 
 ```sql
- CREATE OR REPLACE VIEW vw_top10_servicios AS
+ CREATE OR REPLACE VIEW "ISFPP2024".vw_top10_servicios AS
   SELECT  c.id_servicio as servicio,TRUNC(avg(c.puntaje),1) as puntaje_promedio,tiposervicio
-FROM Calificaciones c
+FROM "ISFPP2024".Calificaciones c
 GROUP BY
    c.id_servicio,c.tiposervicio
 ORDER BY
@@ -35,11 +35,11 @@ LIMIT 10;
 **Orden**: Ascendente por puntaje_promedio.
 
 ```sql
-SELECT * FROM vw_top10_servicios;
+SELECT * FROM "ISFPP2024".vw_top10_servicios;
     CREATE OR REPLACE VIEW vw_top10_peores_servicios AS
     SELECT  c.id_servicio as servicio,TRUNC(avg(c.puntaje),1) as puntaje_promedio,tiposervicio
 
-    FROM Calificaciones c
+    FROM "ISFPP2024".Calificaciones c
 
     GROUP BY    c.id_servicio,c.tiposervicio
 ORDER BY
@@ -60,9 +60,9 @@ LIMIT 10;
 **Orden**: Ascendente por puntaje_promedio.
 
 ```sql
- CREATE OR REPLACE VIEW promedio_servicios AS
+ CREATE OR REPLACE VIEW "ISFPP2024".promedio_servicios AS
   SELECT  c.id_servicio as servicio,TRUNC(avg(c.puntaje),1) as puntaje_promedio,c.tiposervicio
-FROM Calificaciones c
+FROM "ISFPP2024".Calificaciones c
 GROUP BY
     c.id_servicio,c.tiposervicio
 ORDER BY
@@ -85,7 +85,7 @@ Inicio_de_la_reserva: Fecha de inicio de la reserva.
 Fin_de_la_reserva: Fecha de fin de la reserva.
 
 ```sql
-CREATE VIEW vw_historial_personal_reservas AS
+CREATE VIEW "ISFPP2024".vw_historial_personal_reservas AS
 SELECT p.dni_personal AS Dni_del_personal,
   CONCAT(p.nombre, ' ', p.apellido) AS Nombre_Completo,
   p.rol AS Rol_del_personal,
@@ -93,7 +93,7 @@ SELECT p.dni_personal AS Dni_del_personal,
   r.estado AS Estado_de_la_Reserva,
   r.inicio_viaje AS Inicio_de_la_reserva,
   r.fin_viaje AS Fin_de_la_reserva
-FROM personal p JOIN reservas r ON (p.dni_personal = r.dni_personal)
+FROM "ISFPP2024".personal p JOIN "ISFPP2024".reservas r ON (p.dni_personal = r.dni_personal)
 GROUP BY
     p.dni_personal, p.nombre, p.apellido, p.rol, r.id_reserva;
 ```
@@ -115,7 +115,7 @@ GROUP BY
 - precio_del_servicio: Precio del servicio.
 
 ```sql
-CREATE VIEW vw_historial_personal_servicios AS
+CREATE VIEW "ISFPP2024".vw_historial_personal_servicios AS
 SELECT p.dni_personal AS Dni_del_personal,
   CONCAT(p.nombre, ' ', p.apellido) AS Nombre_Completo,
   p.rol AS Rol_del_personal,
@@ -132,7 +132,7 @@ SELECT p.dni_personal AS Dni_del_personal,
   s.status AS Estado_del_servicio,
   s.precio AS precio_del_servicio
 
-FROM personal p JOIN servicios s ON (p.dni_personal = s.dni_personal)
+FROM "ISFPP2024".personal p JOIN "ISFPP2024".servicios s ON (p.dni_personal = s.dni_personal)
 GROUP BY
     p.dni_personal, p.nombre, p.apellido, p.rol, s.id_servicio;
 ```
@@ -206,7 +206,7 @@ ORDER BY
 **Condición**: status es verdadero.
 
 ```sql
-CREATE VIEW vw_servicios_activos AS
+CREATE VIEW "ISFPP2024".vw_servicios_activos AS
 SELECT s.id_servicio AS Id_del_servicio,
   s.nombre AS tipo_de_servicio,
   CASE
@@ -218,7 +218,7 @@ SELECT s.id_servicio AS Id_del_servicio,
   END AS id_del_tipo_de_servicio,
   s.precio AS precio_del_servicio,
   s.dni_personal AS personal_del_servicio
-FROM servicios s
+FROM "ISFPP2024".servicios s
 WHERE s.status = true
 ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
 ```
@@ -238,7 +238,7 @@ ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
 **Condición**: status es falso.
 
 ```sql
-CREATE VIEW vw_servicios_inactivos AS
+CREATE VIEW "ISFPP2024".vw_servicios_inactivos AS
 SELECT s.id_servicio AS Id_del_servicio,
   s.nombre AS tipo_de_servicio,
   CASE
@@ -250,7 +250,7 @@ SELECT s.id_servicio AS Id_del_servicio,
   END AS id_del_tipo_de_servicio,
   s.precio AS precio_del_servicio,
   s.dni_personal AS personal_del_servicio
-FROM servicios s
+FROM "ISFPP2024".servicios s
 WHERE s.status = false
 ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
 ```
@@ -268,7 +268,7 @@ ORDER BY s.id_servicio, s.nombre, id_del_tipo_de_servicio
 - Cantidad_de_Servicios: Número de servicios gestionados.
 
 ```sql
-CREATE VIEW vw_cant_servicios_empleados AS
+CREATE VIEW "ISFPP2024".vw_cant_servicios_empleados AS
 SELECT
     p.dni_personal AS Dni_del_personal,
     CONCAT(p.nombre, ' ', p.apellido) AS Nombre_Completo,
@@ -276,7 +276,7 @@ SELECT
  P.salario AS salario_del_personal,
     COUNT(s.id_servicio) AS Cantidad_de_Servicios
 FROM
-    personal p JOIN servicios s ON p.dni_personal = s.dni_personal
+    "ISFPP2024".personal p JOIN "ISFPP2024".servicios s ON p.dni_personal = s.dni_personal
 GROUP BY
     p.dni_personal, p.nombre, p.apellido, p.rol;
 ```

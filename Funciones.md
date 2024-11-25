@@ -7,7 +7,7 @@
 **Lógica**: Cuenta las filas en la tabla servicios donde id_vehiculo_alquiler no es nulo y el status es verdadero.
 
 ```sql
-CREATE OR REPLACE FUNCTION fc_nro_vehiculo_alquiler_activos()
+CREATE OR REPLACE FUNCTION "ISFPP2024".fc_nro_vehiculo_alquiler_activos()
 RETURNS INTEGER
 LANGUAGE plpgsql
 AS $$
@@ -15,7 +15,7 @@ DECLARE
     contador INTEGER;
 BEGIN
     SELECT COUNT(*) INTO contador
-    FROM servicios
+    FROM "ISFPP2024".servicios
     WHERE id_vehiculo_alquiler != null and  status = TRUE;
 
     RETURN contador;
@@ -85,7 +85,7 @@ $$;
 **Lógica**: Cuenta las filas en la tabla servicios donde id_transporte no es nulo y el status es verdadero.
 
 ```sql
-CREATE OR REPLACE FUNCTION fc_nro_transportes_activos()
+CREATE OR REPLACE FUNCTION "ISFPP2024".fc_nro_transportes_activos()
 RETURNS INTEGER
 LANGUAGE plpgsql
 AS $$
@@ -93,7 +93,7 @@ DECLARE
     contador INTEGER;
 BEGIN
     SELECT COUNT(*) INTO contador
-    FROM servicios
+    FROM "ISFPP2024".servicios
     WHERE id_transporte != null and  status = TRUE;
 
     RETURN contador;
@@ -110,7 +110,7 @@ $$;
 **Lógica**: Cuenta las filas en la tabla servicios donde id_excursion no es nulo y el status es verdadero.
 
 ```sql
-CREATE OR REPLACE FUNCTION fc_nro_excursiones_activos()
+CREATE OR REPLACE FUNCTION "ISFPP2024".fc_nro_excursiones_activos()
 RETURNS INTEGER
 LANGUAGE plpgsql
 AS $$
@@ -118,7 +118,7 @@ DECLARE
     contador INTEGER;
 BEGIN
     SELECT COUNT(*) INTO contador
-    FROM servicios
+    FROM "ISFPP2024".servicios
     WHERE id_excursion != null and  status = TRUE;
 
     RETURN contador;
@@ -135,7 +135,7 @@ $$;
 **Lógica**: Cuenta las filas en la tabla servicios donde id_alojamiento no es nulo y el status es verdadero.
 
 ```sql
-CREATE OR REPLACE FUNCTION fc_nro_alojamientos_activos()
+CREATE OR REPLACE FUNCTION "ISFPP2024".fc_nro_alojamientos_activos()
 RETURNS INTEGER
 LANGUAGE plpgsql
 AS $$
@@ -143,7 +143,7 @@ DECLARE
     alojamientos INTEGER;
 BEGIN
     SELECT COUNT(*) INTO alojamientos
-    FROM servicios
+    FROM "ISFPP2024".servicios
     WHERE id_alojamiento != null and  status = TRUE;
 
     RETURN alojamientos;

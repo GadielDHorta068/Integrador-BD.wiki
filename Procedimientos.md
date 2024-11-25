@@ -135,68 +135,6 @@ END;$$;
 
 ---
 
-## Modificar precio seguro de adicionales_paquete
-
-**Propósito**: Modifica el precio de un adicional de seguro en la tabla adicionales_paquete.
-
-**Parámetros**:
-
-- id_paquete: ID del paquete.
-- id_seguro: ID del seguro.
-- precio: Nuevo precio del adicional.
-
-**Lógica**: Verifica la existencia del paquete y seguro antes de actualizar el precio.
-
-```sql
-CREATE or replace PROCEDURE sp_modificar_adicionales_precio( id_paquete INTEGER,id_seguro INTEGER,precio numeric(40,2))
-LANGUAGE plpgsql
-AS $$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM paquetes WHERE id_paquetes = id_paquete) THEN
-        RAISE EXCEPTION 'El servicio con ID % no está activo o no existe ', id_paquete;
-    END IF;
- IF NOT EXISTS (SELECT 1 FROM seguroViaje WHERE id_seguro = id_seguro) THEN
-        RAISE EXCEPTION 'El paquete con la ID % no existe', id_seguro;
-    END IF;
- UPDATE adicionales_paquete
- SET precio=precio
- WHERE id_seguro=id_seguro and id_paquetes=id_paquete;
-
-END;$$;
-```
-
----
-
-## Eliminar adicionales
-
-**Propósito**: Modifica el precio de un adicional de seguro en la tabla adicionales_paquete.
-
-**Parámetros**:
-
-- id_paquete: ID del paquete.
-- id_seguro: ID del seguro.
-- precio: Nuevo precio del adicional.
-
-**Lógica**: Verifica la existencia del paquete y seguro antes de actualizar el precio.
-
-```sql
-CREATE or replace PROCEDURE sp_eliminar_adicionales_precio( id_paquete INTEGER,id_seguro INTEGER)
-LANGUAGE plpgsql
-AS $$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM paquetes WHERE id_paquetes = id_paquete) THEN
-        RAISE EXCEPTION 'El servicio con ID % no está activo o no existe ', id_paquete;
-    END IF;
- IF NOT EXISTS (SELECT 1 FROM seguroViaje WHERE id_seguro = id_seguro) THEN
-        RAISE EXCEPTION 'El paquete con la ID % no existe', id_seguro;
-    END IF;
-    delete from adicionales_paquete  WHERE id_seguro=id_seguro and id_paquetes=id_paquete;
-
-END;$$;
-```
-
----
-
 ## Insertar calificaciones
 
 **Propósito**: Inserta una nueva calificación en la tabla Calificaciones.
@@ -635,48 +573,7 @@ END;
 $$;
 ```
 
-
-
-
 ---
-
-## Modificar precio de un servicio
-
-**Propósito**: Modifica el precio de un servicio en la tabla Servicios.
-
-**Parámetros**:
-
-- id_servicio: ID del servicio cuyo precio se desea modificar.
-- precio: Nuevo precio que se asignará al servicio.
-
-**Lógica**:
-
-- Verifica si el id_servicio es nulo. Si es así, lanza una excepción indicando que el ID no puede ser nulo.
-- Intenta actualizar el precio del servicio en la tabla Servicios usando el id_servicio proporcionado.
-- Si no se encuentra ningún servicio con el id_servicio especificado, lanza una excepción indicando que el servicio no existe.
-
-```sql
-CREATE OR REPLACE PROCEDURE sp_Modificar_Servicio_precio(id_servicio INTEGER, precio double precision)
-LANGUAGE plpgsql
-AS $$
-BEGIN
-    -- Verificar si el id_servicio es nulo
-    IF id_servicio IS NULL THEN
-        RAISE EXCEPTION 'El id del servicio no puede ser nulo';
-    END IF;
-
-    -- Intentar actualizar el precio del servicio
-    UPDATE Servicios
-    SET precio = precio
-    WHERE id_servicio = id_servicio;
-
-    -- Comprobar si el servicio fue encontrado y actualizado
-    IF NOT FOUND THEN
-        RAISE EXCEPTION 'El servicio con id % no existe', id_servicio;
-    END IF;
-END;
-$$;
-```
 
 ## Insertar servicio tipo Alojamiento
 

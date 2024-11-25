@@ -251,9 +251,24 @@ LANGUAGE plpgsql
 AS $$
 declare
 begin
-INSERT INTO Calificaciones (dni_personal,rol,salario,nombre,apellido)
-    VALUES (dni , INITCAP(rol) ,salario, INITCAP(nombre), INITCAP(apellido));
+	IF rol IS NULL OR rol = '' THEN
+    RAISE EXCEPTION 'El nombre no puede estar vacío';
+	END IF;	
+	IF nombre IS NULL OR nombre = '' THEN
+    RAISE EXCEPTION 'El nombre no puede estar vacío';
+	END IF;
+	IF apellido IS NULL OR apellido = '' THEN
+    RAISE EXCEPTION 'El apellido no puede estar vacío';
+	END IF;
 
+    BEGIN
+    INSERT INTO "ISFPP2024".personal (dni_personal,rol,salario,nombre,apellido)
+    VALUES (dni , INITCAP(rol) ,salario, INITCAP(nombre), INITCAP(apellido));
+EXCEPTION
+    WHEN others THEN
+        -- Maneja cualquier error durante la operación
+        RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+END;
 end;
 $$;
 ```

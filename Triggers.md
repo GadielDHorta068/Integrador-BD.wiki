@@ -182,6 +182,7 @@ Agregar el precio del seguro asociado de la tabla `seguroviaje`, cada vez que se
 **función asociada**: `agregar_precio_adicionales_paquete()`
 
 ```sql
+
 CREATE OR REPLACE FUNCTION "ISFPP2024".agregar_precio_adicionales_paquete()
     RETURNS trigger
     LANGUAGE 'plpgsql'
@@ -191,8 +192,8 @@ AS $BODY$
 DECLARE
  nuevo_precio NUMERIC(40,2);
 BEGIN
-    SELECT precio INTO nuevo_precio
-    FROM "ISFPP2024".segurosviaje
+    SELECT  costo  INTO nuevo_precio
+    FROM "ISFPP2024".seguroviaje
     WHERE id_seguro = NEW.id_seguro
     LIMIT 1;
 

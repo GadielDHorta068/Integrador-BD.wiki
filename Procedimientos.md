@@ -1,4 +1,13 @@
-## sp_eliminar_adicionales_paquete ESCRIBIR DOCCCC GADIII SI SOY
+## Eliminar adicionales paquete
+
+**Propósito**: Inserta un nuevo registro de seguro en la tabla `adicionales_paquete`.
+
+**Parámetros**:
+
+- paquete: ID del paquete a identificar.
+- seguro: ID de seguro a identificar.
+
+**Lógica**: Verifica la existencia del adicional y elimina el adicional compatible con los parametros pasados.
 
 ```sql
 CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_eliminar_adicionales_paquete(

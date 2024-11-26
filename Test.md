@@ -370,12 +370,20 @@ CALL "ISFPP2024".sp_eliminar_adicionales_reserva(62,3)
 ```
 
 ## Tabla adicionales paquete
+
 Lo primero es agregar filas de prueba 
 ```sql
-CALL "ISFPP2024".sp_insertar_adicionales_seguro(3,1);
-CALL "ISFPP2024".sp_insertar_adicionales_seguro(7,2);
-CALL "ISFPP2024".sp_insertar_adicionales_seguro(8,3);
+CALL "ISFPP2024".sp_insertar_adicionales_paquete(3,1);
+CALL "ISFPP2024".sp_insertar_adicionales_paquete(7,2);
+CALL "ISFPP2024".sp_insertar_adicionales_paquete(8,3);
 ```
+Filas insertadas esperadas:
+
+| id_seguro | id_paquete | precio |
+| ---------- | ----------- | ------- |
+| 1 | 3 | 50.00 |
+| 2 | 7 | 150.00 |
+| 3 | 8 | 75.00 | 
 
 **prueba 1**:Actualizar seguro con datos válidos
 ```sql

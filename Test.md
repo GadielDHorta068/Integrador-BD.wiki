@@ -559,11 +559,13 @@ CALL "ISFPP2024".sp_insertar_calificacion(23456789,1,'regular',3);
 CALL "ISFPP2024".sp_eliminar_calificacion(1,23456789)
 ```
 
-### insert calificacio cliente no realizo el viaje
+### insert calificacion cliente no realizo el viaje
 
 ```sql
 CALL "ISFPP2024".sp_insertar_calificacion(23456789,9,'bueno',7);
 ```
+
+---
 
 ## Tabla item reserva
 

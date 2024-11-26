@@ -1,3 +1,47 @@
+##agregar item reserva
+*propostio*:agregar un registro en la tabla 'item_reserva'
+
+**Parámetros**:
+- reserva: ID reserva a identificar
+- servicio: ID de servicio a identificar.
+
+**Lógica**: agrega una nueva fila a la tabla.
+```sql
+
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_insertar_item_reserva(
+	p_id_reserva integer,
+	p_id_servicio integer)
+LANGUAGE 'plpgsql'
+AS $BODY$
+BEGIN
+     BEGIN
+        -- Intentar insertar el registro en la tabla item_reserva
+		 IF NOT EXISTS (
+            SELECT 1
+            FROM "ISFPP2024".servicios
+            WHERE id_servicio = p_id_servicio AND status = TRUE
+        ) THEN
+            RAISE EXCEPTION 'Error: el servicio especificado no existe o está desactivado.';
+        END IF;
+        INSERT INTO  "ISFPP2024".item_reserva(id_servicio,id_reserva)
+        VALUES (p_id_servicio,p_id_reserva);
+
+        -- Confirmar la transacción si no hubo errores
+    EXCEPTION
+        WHEN foreign_key_violation THEN
+            ROLLBACK;
+            RAISE EXCEPTION 'Error: La reserva especificado no existe (violación de clave foránea).';
+
+        WHEN others THEN
+            ROLLBACK;
+            RAISE EXCEPTION 'Error: %', SQLERRM;
+    END;
+
+END;
+$BODY$;
+```
+---
+
 ##Eliminar servicio de reserva
 
 **Propósito**: elimina un  registro en la tabla `item_reserva`.
@@ -23,6 +67,38 @@ BEGIN
 END;
 $BODY$;
 ```
+---
+## Eliminar adicionales seguro
+
+**Propósito**: elimina un registro de seguro en la tabla `adicionales_reserva`.
+
+**Parámetros**:
+
+- reserva: ID del reserva a identificar.
+- seguro: ID de seguro a identificar.
+
+**Lógica**: Verifica la existencia del adicional y elimina el adicional compatible con los parametros pasados.
+```sql
+
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_eliminar_adicionales_reserva(
+	id_reserva integer,
+	id_seguro integer)
+LANGUAGE 'plpgsql'
+AS $BODY$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM reservas WHERE id_reserva = $1) THEN
+        RAISE EXCEPTION 'El servicio con ID % no está activo o no existe ', id_paquete;
+    END IF;
+	IF NOT EXISTS (SELECT 1 FROM seguroViaje WHERE id_seguro = $2) THEN
+        RAISE EXCEPTION 'El paquete con la ID % no existe', id_seguro;
+    END IF;
+	   DELETE from adicionales_reserva	
+	   WHERE id_seguro = $2 and id_reserva = $1;
+
+END;
+$BODY$;
+```
+
 ---
 ## Eliminar adicionales paquete
 
@@ -262,29 +338,33 @@ $$;
 **Lógica**: Verifica si el servicio está activo antes de insertar la calificación.
 
 ```sql
-CREATE OR REPLACE PROCEDURE sp_insertar_calificacion(
-    id_cliente INTEGER,
-    id_servicios INTEGER,
-    detalle varchar(50),
-    puntaje INTEGER,
-    tipo char(1)
-)
-LANGUAGE plpgsql
-AS $$
+
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_insertar_calificacion(
+	id_cliente integer,
+	id_servicios integer,
+	detalle character varying,
+	puntaje integer)
+LANGUAGE 'plpgsql'
+AS $BODY$
 BEGIN
-    -- Verificar si el servicio está activo
-    IF NOT EXISTS (SELECT 1 FROM Servicios WHERE id_servicio = id_servicios AND status = FALSE) THEN
-        RAISE EXCEPTION 'El servicio con ID % no está activo o no existe.', id_servicio;
+   IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".Servicios  WHERE id_servicio = id_servicios AND status = TRUE) THEN
+        RAISE EXCEPTION 'El servicio con ID % no está activo o no existe.', id_servicios;
     END IF;
 
     -- Insertar en la tabla Calificaciones
-    INSERT INTO Calificaciones (ID_cliente, ID_servicio, detalle, puntaje, TipoServicio)
-    VALUES (id_cliente, id_servicios, detalle, puntaje, UPPER(tipo));
-END;
-$$;
-SELECT proname, proargtypes FROM pg_proc WHERE proname = 'sp_insertar_calificacion';
+    INSERT INTO "ISFPP2024".Calificaciones (ID_cliente, ID_servicio, detalle, puntaje)
+    VALUES (id_cliente, id_servicios, detalle, puntaje);
 
-CALL  sp_insertar_calificacion(12345678, 3, 'Deficiente', 2, 'E');
+	EXCEPTION
+		   WHEN foreign_key_violation THEN
+            RAISE EXCEPTION 'Ese cliente no existe';
+
+        WHEN others THEN
+            -- Si ocurre un error, revertir la transacción
+            RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+END;
+
+$BODY$;
 ```
 
 ---
@@ -522,44 +602,6 @@ BEGIN
 END;
 $$;
 ```
----
-
-## Insertar un nuevo servicio
-
-**Propósito**: Agrega un nuevo servicio a la tabla Servicios.
-
-**Parámetros**:
-
-- id_tipo_Servicio: ID del tipo de servicio.
-- tipo_servicio: Tipo de servicio.
-- precio: Precio del servicio.
-
-**Lógica**: Llama a procedimientos específicos para agregar el servicio según su tipo.
-
-```sql
-CREATE OR REPLACE PROCEDURE sp_Insertar_Servicio(id_tipo_Servicio INTEGER,tipo_servicio TEXT, precio double precision)
-LANGUAGE plpgsql
-AS $$
-BEGIN
- IF (tipo_servicio IS NULL) THEN
-  RAISE EXCEPTION 'Error a la hora de llamar al procedimiento, se debe especificar el tipo de servicio';
- ELSIF(id_tipo_servicio IS NULL) THEN
-  RAISE EXCEPTION 'Error a la hora de llamar al procedimiento, la id dada es nula';
- END IF;
-
- IF (tipo_servicio = 'Alojamiento')THEN
-  CALL Agregar_servicio_tipo_alojamiento(id_tipo_servicio, precio);
- ELSIF (tipo_servicio = 'Vehiculo alquiler') THEN
-  CALL Agregar_servicio_tipo_Vehiculo_alquiler(id_tipo_servicio, precio);
- ELSIF (tipo_servicio = 'Trasporte') THEN
-  CALL Agregar_servicio_tipo_Transporte(id_tipo_servicio, precio);
- ELSIF (tipo_servicio = 'Excurcion') THEN
-  CALL Agregar_servicio_tipo_Excurcion(id_tipo_servicio, precio);
- END IF;
-END;
-$$;
-```
-
 ---
 
 ## Insertar un servicio
@@ -812,18 +854,6 @@ BEGIN
         -- Insertar los datos en la tabla servicios
         INSERT INTO "ISFPP2024".servicios(id_excursion, precio, dni_personal, status)
         VALUES (excursion, precio, dni_empleado);
-
-    EXCEPTION
-        WHEN foreign_key_violation THEN
-            RAISE EXCEPTION 'El id de excursión no existe';
-        WHEN others THEN
-            RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
-    END;
-END;
-$BODY$;
-        -- Insertar los datos en la tabla servicios
-        INSERT INTO "ISFPP2024".servicios(id_excursion, precio, dni_personal, status)
-        VALUES (excursion, precio, dni_empleado, status_excursion);
 
     EXCEPTION
         WHEN foreign_key_violation THEN

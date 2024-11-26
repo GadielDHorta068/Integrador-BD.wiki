@@ -1,0 +1,375 @@
+## Tabla Personal
+
+se insertan dos filas de prueba en `personal` a traves del procedimiento 
+
+```sql
+CALL "ISFPP2024".sp_insertar_empleado(67967796, 'Admin', 50000, 'Juan', 'Pérez');
+CALL "ISFPP2024".sp_insertar_empleado(45326910, 'User', 30000, 'María', 'Gómez');
+```
+
+### Modificaciones del rol
+
+**Prueba 1**: Actualización exitosa del rol
+```sql
+CALL sp_personal_modificar_rol(67967796, 'Manager');
+SELECT * FROM personal WHERE dni_personal = 67967796; -- Validar que el rol sea 'Manager'
+```
+
+**Prueba 2**: Error por DNI inexistente
+```sql
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_personal_modificar_rol(99999999, 'User');
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+```
+
+**Prueba 3**: Rol con valor nulo (verificar manejo de errores)
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_personal_modificar_rol(67967796, NULL);
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+/*mod salario*/
+-- Prueba 1: Actualización exitosa del salario
+CALL sp_personal_modificar_salario(45326910, 40000);
+SELECT * FROM personal WHERE dni_personal = 45326910; -- Validar que el salario sea 40000
+
+-- Prueba 2: Error por DNI inexistente
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_personal_modificar_salario(99999999, 45000);
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+-- Prueba 3: Salario negativo (verificar manejo de errores)
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_personal_modificar_salario(45326910, -5000);
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+/*mod nombre*/
+-- Prueba 1: Actualización exitosa del nombre
+CALL sp_personal_modificar_nombre(67967796, 'Carlos');
+SELECT * FROM personal WHERE dni_personal = 67967796; -- Validar que el nombre sea 'Carlos'
+
+-- Prueba 2: Error por DNI inexistente
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_personal_modificar_nombre(99999999, 'Pedro');
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+-- Prueba 3: Nombre nulo o vacío
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_personal_modificar_nombre(67967796, NULL);
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+
+-- Prueba 4: Nombre largo (más de 20 caracteres)
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_personal_modificar_nombre(67967796, 'NombreExcesivamenteLargo');
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+/*mod apellido*/
+-- Prueba 1: Actualización exitosa del apellido
+CALL sp_personal_modificar_apellido(45326910, 'López');
+SELECT * FROM personal WHERE dni_personal = 45326910; -- Validar que el apellido sea 'López'
+
+-- Prueba 2: Error por DNI inexistente
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_personal_modificar_apellido(99999999, 'Fernández');
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+-- Prueba 3: Apellido nulo o vacío
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_personal_modificar_apellido(45326910, NULL);
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+-- Prueba 4: Apellido largo (más de 20 caracteres)
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_personal_modificar_apellido(45326910, 'ApellidoExcesivamenteLargo');
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+
+/*Eliminar personales creados*/
+sp_eliminar_empleado(67967796,23456789);
+sp_eliminar_empleado(45326910,23456789);
+
+
+/*----------------------------*/
+/*servicios*/
+
+/*des servicio*/
+-- Prueba 1: Deshabilitar un servicio existente
+CALL sp_Desabilitar_Servicio(2);
+SELECT * FROM "ISFPP2024".servicios WHERE id_servicio = 2; -- Validar que el estado sea FALSE
+
+-- Prueba 2: Intentar deshabilitar un servicio inexistente
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_Desabilitar_Servicio(999); -- Servicio inexistente
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+-- Prueba 3: Intentar deshabilitar con un ID nulo
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_Desabilitar_Servicio(NULL); -- ID nulo
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+
+/*mod precio*/
+-- Prueba 1: Modificar el precio de un servicio existente
+CALL sp_Modificar_Servicio_precio(1, 250.0);
+SELECT * FROM "ISFPP2024".servicios WHERE id_servicio = 1; -- Validar que el precio sea 250.0
+
+-- Prueba 2: Intentar modificar el precio de un servicio inexistente
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_Modificar_Servicio_precio(999, 500.0); -- Servicio inexistente
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+-- Prueba 3: Intentar modificar el precio con un ID nulo
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_Modificar_Servicio_precio(NULL, 150.0); -- ID nulo
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+-- Prueba 4: Intentar modificar el precio con un valor nulo
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_Modificar_Servicio_precio(3, NULL); -- Precio nulo
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+-- Prueba 5: Intentar modificar el precio con un valor negativo
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_Modificar_Servicio_precio(3, -50.0); -- Precio negativo
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+
+-- Borrar Servicio existente
+CALL "ISFPP2024".sp_eliminar_servicio(
+	40
+)
+
+--Borrar Servicio inexistente
+CALL "ISFPP2024".sp_eliminar_servicio(
+	300
+)
+
+
+/*adicionales paquete*/
+INSERT INTO adicionales_reserva (id_reserva, id_seguro) VALUES (60, 1), (61, 2), (62, 3);
+-- prueba 1: Actualizar seguro con datos válidos
+CALL sp_modificar_adicionales_reserva_seguro(60, 1, 2);
+SELECT * FROM adicionales_reserva WHERE id_reserva = 60; -- Validar que id_seguro sea 2
+
+-- prueba 2: Intentar actualizar un seguro inexistente en adicionales_reserva
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_modificar_adicionales_reserva_seguro(99999, 1, 2); -- Reserva inexistente
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+
+-- prueba 3: Intentar actualizar usando un seguro antiguo que no existe
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_modificar_adicionales_reserva_seguro(61, 9999, 2); -- id_seguro_old no existe
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+
+-- prueba 4:Intentar actualizar a un seguro nuevo que no existe
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_modificar_adicionales_reserva_seguro(62, 3, 9999); -- id_seguro_new no existe
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+-- Borrar adicionales paquetes usados
+CALL "ISFPP2024".sp_eliminar_adicionales_reserva(
+	60,
+	1
+)
+
+/*adicionales reserva*/
+INSERT INTO adicionales_paquete (id_paquete, id_seguro) VALUES (3, 1), (7, 2), (8, 3);
+-- prueba 1:Actualizar seguro con datos válidos
+CALL sp_modificar_adicionales_paquete_seguro(3, 1, 3);
+SELECT * FROM adicionales_paquete WHERE id_paquete = 3; -- Validar que id_seguro sea 3
+
+
+-- prueba 2: Intentar actualizar un seguro inexistente en adicionales_paquete
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_modificar_adicionales_paquete_seguro(99999, 1, 3); -- Paquete inexistente
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+
+-- prueba 3: Intentar actualizar usando un seguro antiguo que no existe
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_modificar_adicionales_paquete_seguro(7, 99, 3); -- id_seguro_old no existe
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+
+-- prueba 4: Intentar actualizar a un seguro nuevo que no existe
+DO $$
+BEGIN
+    BEGIN
+        CALL sp_modificar_adicionales_paquete_seguro(8, 3, 99); -- id_seguro_new no existe
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'Error esperado: %', SQLERRM;
+    END;
+END;
+$$;
+
+-- Borrar el adicional del paquete
+CALL "ISFPP2024".sp_eliminar_adicionales_paquete(
+	8,
+	3
+)
+
+
+/*  Calificaciones */
+
+--insert calificacio valida
+CALL "ISFPP2024".sp_insertar_calificacion(
+	23456789,
+	1,
+	'regular',
+	3);
+
+-- eliminar la calificacion
+CALL "ISFPP2024".sp_eliminar_calificacion(
+	1,
+	23456789
+)

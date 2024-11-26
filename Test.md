@@ -115,7 +115,8 @@ END;
 $$;
 ```
 
--- Prueba 4: Nombre largo (más de 20 caracteres)
+**Prueba 4**: Nombre largo (más de 20 caracteres)
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -126,13 +127,15 @@ BEGIN
     END;
 END;
 $$;
-
-/*mod apellido*/
--- Prueba 1: Actualización exitosa del apellido
+```
+### Modificacion de apellido
+**Prueba 1**: Actualización exitosa del apellido
+```sql
 CALL sp_personal_modificar_apellido(45326910, 'López');
 SELECT * FROM personal WHERE dni_personal = 45326910; -- Validar que el apellido sea 'López'
-
--- Prueba 2: Error por DNI inexistente
+```
+**Prueba 2**: Error por DNI inexistente
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -143,8 +146,10 @@ BEGIN
     END;
 END;
 $$;
+```
 
--- Prueba 3: Apellido nulo o vacío
+**Prueba 3**: Apellido nulo o vacío
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -155,8 +160,9 @@ BEGIN
     END;
 END;
 $$;
-
--- Prueba 4: Apellido largo (más de 20 caracteres)
+```
+**Prueba 4**: Apellido largo (más de 20 caracteres)
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -167,22 +173,26 @@ BEGIN
     END;
 END;
 $$;
+```sql
 
-
-/*Eliminar personales creados*/
+### Eliminar los personal creados, reemplazando sus tareas por otro empleado
+```sql
 sp_eliminar_empleado(67967796,23456789);
 sp_eliminar_empleado(45326910,23456789);
+```
 
+---
 
-/*----------------------------*/
-/*servicios*/
+## Tabla Servicios
 
-/*des servicio*/
--- Prueba 1: Deshabilitar un servicio existente
+### Desactivar servicios
+**Prueba 1**: Deshabilitar un servicio existente
+```sql
 CALL sp_Desabilitar_Servicio(2);
 SELECT * FROM "ISFPP2024".servicios WHERE id_servicio = 2; -- Validar que el estado sea FALSE
-
--- Prueba 2: Intentar deshabilitar un servicio inexistente
+```
+**Prueba 2**: Intentar deshabilitar un servicio inexistente
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -193,8 +203,10 @@ BEGIN
     END;
 END;
 $$;
+```
 
--- Prueba 3: Intentar deshabilitar con un ID nulo
+**Prueba 3**: Intentar deshabilitar con un ID nulo
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -205,14 +217,18 @@ BEGIN
     END;
 END;
 $$;
+```
 
+### Modificacion de precio
 
-/*mod precio*/
--- Prueba 1: Modificar el precio de un servicio existente
+**Prueba 1**: Modificar el precio de un servicio existente
+```sql
 CALL sp_Modificar_Servicio_precio(1, 250.0);
 SELECT * FROM "ISFPP2024".servicios WHERE id_servicio = 1; -- Validar que el precio sea 250.0
+```
 
--- Prueba 2: Intentar modificar el precio de un servicio inexistente
+**Prueba 2**: Intentar modificar el precio de un servicio inexistente
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -223,8 +239,10 @@ BEGIN
     END;
 END;
 $$;
+```
 
--- Prueba 3: Intentar modificar el precio con un ID nulo
+**Prueba 3**: Intentar modificar el precio con un ID nulo
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -235,8 +253,10 @@ BEGIN
     END;
 END;
 $$;
+```
 
--- Prueba 4: Intentar modificar el precio con un valor nulo
+**Prueba 4**: Intentar modificar el precio con un valor nulo
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -247,8 +267,9 @@ BEGIN
     END;
 END;
 $$;
-
--- Prueba 5: Intentar modificar el precio con un valor negativo
+```
+**Prueba 5**: Intentar modificar el precio con un valor negativo
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -259,21 +280,32 @@ BEGIN
     END;
 END;
 $$;
+```
 
-
--- Borrar Servicio existente
+### Borrar Servicio existente
+```sql
 CALL "ISFPP2024".sp_eliminar_servicio(
 	40
 )
+```
 
---Borrar Servicio inexistente
+### Borrar Servicio inexistente
+```sql
 CALL "ISFPP2024".sp_eliminar_servicio(
 	300
 )
+```
+---
 
+## Tabla Adicionales Reserva
 
-/*adicionales paquete*/
-INSERT INTO adicionales_reserva (id_reserva, id_seguro) VALUES (60, 1), (61, 2), (62, 3);
+Se comienza insertando filas de prueba 
+
+```sql
+CALL sp_insertar_adicionales_reserva(1,60);
+CALL sp_insertar_adicionales_reserva(2,61);
+CALL sp_insertar_adicionales_reserva(3,62);
+```
 -- prueba 1: Actualizar seguro con datos válidos
 CALL sp_modificar_adicionales_reserva_seguro(60, 1, 2);
 SELECT * FROM adicionales_reserva WHERE id_reserva = 60; -- Validar que id_seguro sea 2

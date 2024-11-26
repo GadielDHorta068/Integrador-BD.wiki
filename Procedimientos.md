@@ -1,5 +1,6 @@
-##agregar item reserva
-*propostio*:agregar un registro en la tabla 'item_reserva'
+## agregar item reserva
+
+*propostio*:agregar un registro en la tabla 'item_reserva'*
 
 **Parámetros**:
 - reserva: ID reserva a identificar

@@ -799,29 +799,44 @@ $BODY$;
 ## Insertar servicio tipo Vehículo de Alquiler
 
 ```sql
-CREATE OR REPLACE PROCEDURE sp_Agregar_servicio_tipo_Vehiculo_alquiler(id_VA TEXT, precio double precision)
-LANGUAGE plpgsql
-AS $$
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_insertar_servicio_tipo_vehiculo_alquiler(
+	id_va text,
+	precio double precision)
+LANGUAGE 'plpgsql'
+AS $BODY$
 DECLARE
     chk_id text;
 BEGIN
-    -- Validación del ID de vehículo
-    IF id_VA IS NULL THEN
-        RAISE EXCEPTION 'Error: la id de vehículo es nula';
-    END IF;
+    -- Inicio de la transacción dentro del procedimiento
+    BEGIN
+        -- Validación del ID de vehículo
+        IF id_va IS NULL THEN
+            RAISE EXCEPTION 'Error: la id de vehículo es nula';
+        END IF;
 
-    -- Verificación de existencia del ID en la tabla Vehiculo_de_alquiler
-    SELECT id_Vehiculo INTO chk_id FROM Vehiculo_de_alquiler WHERE id_Vehiculo = id_VA;
+        -- Verificación de existencia del ID en la tabla Vehiculo_de_alquiler
+        --SELECT id_vehiculo INTO chk_id 
+        --FROM Vehiculos_de_alquiler 
+        --WHERE id_vehiculo = id_VA
+        --FOR UPDATE NOWAIT;  -- Bloqueamos la fila para evitar que otros usuarios modifiquen el mismo vehículo
 
-    -- Inserción si el ID es válido
-    IF chk_id IS NOT NULL THEN
-        INSERT INTO Servicios (id_alojamiento, id_VA, id_Transporte, id_Excurcion, precio, status)
-        VALUES (NULL, id_VA, NULL, NULL, precio, true);
-    ELSE
-        RAISE EXCEPTION 'El id de vehículo no existe';
-    END IF;
+        -- Si el ID existe, realizamos la inserción en la tabla Servicios
+    	INSERT INTO "ISFPP2024".Servicios (id_vehiculo_alquiler, precio, status)
+        VALUES (id_va, precio, true);
+
+        -- Confirmamos la transacción si todo ha ido bien
+        --COMMIT;
+
+    EXCEPTION
+       WHEN foreign_key_violation THEN
+         RAISE EXCEPTION 'Error: El id de vehículo de alquiler no existe';
+
+       WHEN others THEN
+         RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+
+    END;
 END;
-$$;
+$BODY$;
 ```
 
 ---

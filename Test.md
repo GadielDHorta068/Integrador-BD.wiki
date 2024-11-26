@@ -7,6 +7,9 @@ CALL "ISFPP2024".sp_insertar_empleado(67967796, 'Admin', 50000, 'Juan', 'Pérez'
 CALL "ISFPP2024".sp_insertar_empleado(45326910, 'User', 30000, 'María', 'Gómez');
 ```
 
+Resultado esperado:
+
+
 ### Modificaciones del rol
 
 **Prueba 1**: Actualización exitosa del rol
@@ -302,6 +305,15 @@ Se comienza insertando filas de prueba
 CALL "ISFPP2024".sp_insertar_adicionales_reserva(1,60);
 CALL "ISFPP2024".sp_insertar_adicionales_reserva(2,61);
 CALL "ISFPP2024".sp_insertar_adicionales_reserva(3,62);
+
+Filas insertadas esperadas:
+
+| id_seguro | id_reserva | precio |
+| ---------- | ----------- | ------- |
+| 1 | 60 | 50.00 |
+| 2 | 61 | 150.00 |
+| 3 | 62 | 75.00 | 
+
 ```
 **prueba 1**: Actualizar seguro con datos válidos
 ```sql

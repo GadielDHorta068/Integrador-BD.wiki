@@ -30,6 +30,8 @@ $$;
 ```
 
 **Prueba 3**: Rol con valor nulo (verificar manejo de errores)
+
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -40,13 +42,18 @@ BEGIN
     END;
 END;
 $$;
+```
 
-/*mod salario*/
--- Prueba 1: Actualización exitosa del salario
+### Modificaciones de salario
+
+**Prueba 1**: Actualización exitosa del salario
+```sql
 CALL sp_personal_modificar_salario(45326910, 40000);
 SELECT * FROM personal WHERE dni_personal = 45326910; -- Validar que el salario sea 40000
+```
 
--- Prueba 2: Error por DNI inexistente
+**Prueba 2**: Error por DNI inexistente
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -57,8 +64,10 @@ BEGIN
     END;
 END;
 $$;
+```
 
--- Prueba 3: Salario negativo (verificar manejo de errores)
+**Prueba 3**: Salario negativo (verificar manejo de errores)
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -69,13 +78,17 @@ BEGIN
     END;
 END;
 $$;
+```
 
-/*mod nombre*/
--- Prueba 1: Actualización exitosa del nombre
+### Modificaciones de nombre
+**Prueba 1**: Actualización exitosa del nombre
+```sql
 CALL sp_personal_modificar_nombre(67967796, 'Carlos');
 SELECT * FROM personal WHERE dni_personal = 67967796; -- Validar que el nombre sea 'Carlos'
+```
 
--- Prueba 2: Error por DNI inexistente
+**Prueba 2**: Error por DNI inexistente
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -86,8 +99,10 @@ BEGIN
     END;
 END;
 $$;
+```
 
--- Prueba 3: Nombre nulo o vacío
+**Prueba 3**: Nombre nulo o vacío
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -98,7 +113,7 @@ BEGIN
     END;
 END;
 $$;
-
+```
 
 -- Prueba 4: Nombre largo (más de 20 caracteres)
 DO $$

@@ -1,6 +1,31 @@
+##Eliminar servicio de reserva
+
+**Propósito**: elimina un  registro en la tabla `item_reserva`.
+
+**Parámetros**:
+- reserva: ID reserva a identificar
+- servicio: ID de servicio a identificar.
+**Lógica**: Verifica la existencia del item y elimina el item compatible con los parametros pasados.
+```sql
+
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_eliminar_item_reserva(
+	p_id_reserva integer,
+	p_id_servicio integer)
+LANGUAGE 'plpgsql'
+AS $BODY$
+BEGIN
+    DELETE FROM "ISFPP2024".item_reserva
+    WHERE id_reserva = p_id_reserva AND id_servicio = p_id_servicio;
+	 RAISE NOTICE 'se elimino con exito';
+	 
+	
+END;
+$BODY$;
+```
+---
 ## Eliminar adicionales paquete
 
-**Propósito**: Inserta un nuevo registro de seguro en la tabla `adicionales_paquete`.
+**Propósito**: elimina un registro de seguro en la tabla `adicionales_paquete`.
 
 **Parámetros**:
 

@@ -145,32 +145,42 @@ La tabla Servicios gestiona la información de los servicios ofrecidos, relacion
 [Contenido de la tabla](https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-servicios)
 
 ```sql
-CREATE TABLE IF NOT EXISTS Servicios(
-    ID_Servicio INTEGER CONSTRAINT ID_pk PRIMARY KEY,
-
-    -- Claves foráneas
-    ID_Vehiculo_alquiler INTEGER CONSTRAINT fk_Vehiculos_de_alquiler FOREIGN KEY
-        (ID_Vehiculo_alquiler) REFERENCES Vehiculos_de_alquiler(ID_Vehiculo),
-    ID_Transporte INTEGER CONSTRAINT fk_Transporte FOREIGN KEY
-        (ID_Transporte) REFERENCES Vehiculos_de_alquiler(ID_Transporte),
-    ID_excursion INTEGER CONSTRAINT fk_excursion FOREIGN KEY
-        (ID_excursion) REFERENCES Excursiones(ID_Excursion),
-    ID_alojamiento INTEGER CONSTRAINT fk_Alojamiento FOREIGN KEY
-        (ID_alojamiento) REFERENCES Alojamiento(ID_alojamiento),
-
-    -- Columna nombre
-    nombre TEXT NOT NULL,
-
-    -- Columna precio
-    precio double precision NOT NULL CONSTRAINT chk_precio CHECK (precio > 0),
-
-    -- Restricción para asegurar que solo un ID sea no nulo
-    CONSTRAINT chk_un_solo_id CHECK (
-        (ID_Vehiculo_alquiler IS NOT NULL)::int +
-        (ID_Transporte IS NOT NULL)::int +
-        (ID_excursion IS NOT NULL)::int +
-        (ID_alojamiento IS NOT NULL)::int = 1
-    )
+CREATE TABLE IF NOT EXISTS "ISFPP2024".servicios
+(
+    id_servicio integer NOT NULL DEFAULT nextval('"ISFPP2024".servicios_id_seq'::regclass),
+    id_vehiculo_alquiler character varying(40) COLLATE pg_catalog."default" DEFAULT NULL::character varying,
+    id_transporte integer,
+    id_excursion integer,
+    id_alojamiento integer,
+    precio double precision NOT NULL,
+    dni_personal integer,
+    status boolean DEFAULT true,
+    nombre text COLLATE pg_catalog."default",
+    CONSTRAINT servicios_pkey PRIMARY KEY (id_servicio),
+    CONSTRAINT idx_unique_servicio_fk UNIQUE (id_vehiculo_alquiler, id_transporte, id_excursion, id_alojamiento),
+    CONSTRAINT unique_id_alojamiento UNIQUE (id_alojamiento),
+    CONSTRAINT unique_id_excursion UNIQUE (id_excursion),
+    CONSTRAINT unique_id_transporte UNIQUE (id_transporte),
+    CONSTRAINT unique_id_vehiculo_alquiler UNIQUE (id_vehiculo_alquiler),
+    CONSTRAINT fk_alojamiento FOREIGN KEY (id_alojamiento)
+        REFERENCES "ISFPP2024".alojamientos (id_alojamiento) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT fk_excursion FOREIGN KEY (id_excursion)
+        REFERENCES "ISFPP2024".excursiones (id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT fk_transporte FOREIGN KEY (id_transporte)
+        REFERENCES "ISFPP2024".transporte (id_transporte) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT fk_vehiculos_de_alquiler FOREIGN KEY (id_vehiculo_alquiler)
+        REFERENCES "ISFPP2024".vehiculos_de_alquiler (id_vehiculo) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT chk_dni_length CHECK (length(dni_personal::text) = 8),
+    CONSTRAINT chk_precio_servicio CHECK (precio > 0::double precision),
+    CONSTRAINT chk_un_solo_id CHECK (((id_vehiculo_alquiler IS NOT NULL)::integer + (id_transporte IS NOT NULL)::integer + (id_excursion IS NOT NULL)::integer + (id_alojamiento IS NOT NULL)::integer) = 1)
 );
 ```
 

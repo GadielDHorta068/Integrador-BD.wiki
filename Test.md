@@ -559,8 +559,17 @@ CALL "ISFPP2024".sp_insertar_calificacion(
 	7);
 ```
 ## Tabla item reserva
-##insert de item reserva
+##insert de item_reserva
+```sql
 CALL "ISFPP2024".sp_insertar_item_reserva(
 	10,
 	10
 )
+```
+## eliminacion item_reserva
+```sql
+CALL "ISFPP2024".sp_eliminar_item_reserva(
+10,
+	10
+)
+```

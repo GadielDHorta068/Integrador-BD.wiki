@@ -205,6 +205,43 @@ $$;
 ---
 
 ## Tabla Servicios
+### Insertar servicios
+**insert de servicios transporte**
+CALL "ISFPP2024".sp_insertar_servicio
+```sql
+	null,
+	null,
+	20,
+	null,
+	12000
+```
+**insert de servicios vehiculo alquiler**
+```sql
+CALL "ISFPP2024".sp_insertar_servicio
+	null,
+ 'AA-101-AA',
+	null,
+	null,
+	15000
+```
+**insert de servicios alojamiento**
+```sql
+CALL "ISFPP2024".sp_insertar_servicio
+	10,
+    null,
+	null,
+	null,
+	35000
+```
+**insert de servicio excursion**
+```sql
+CALL "ISFPP2024".sp_insertar_servicio
+	null,
+    null,
+	null,
+	10,
+	5000
+```
 
 ### Desactivar servicios
 

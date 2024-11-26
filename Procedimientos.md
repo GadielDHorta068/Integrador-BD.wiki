@@ -1,4 +1,4 @@
-## agregar item reserva
+## insertar item reserva
 
 *propostio*:agregar un registro en la tabla 'item_reserva'*
 

@@ -305,7 +305,7 @@ Se comienza insertando filas de prueba
 CALL "ISFPP2024".sp_insertar_adicionales_reserva(1,60);
 CALL "ISFPP2024".sp_insertar_adicionales_reserva(2,61);
 CALL "ISFPP2024".sp_insertar_adicionales_reserva(3,62);
-
+```
 Filas insertadas esperadas:
 
 | id_seguro | id_reserva | precio |
@@ -314,7 +314,6 @@ Filas insertadas esperadas:
 | 2 | 61 | 150.00 |
 | 3 | 62 | 75.00 | 
 
-```
 **prueba 1**: Actualizar seguro con datos válidos
 ```sql
 CALL "ISFPP2024".sp_modificar_adicionales_reserva_seguro(60, 1, 2);

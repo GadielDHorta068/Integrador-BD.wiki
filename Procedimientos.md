@@ -120,12 +120,12 @@ LANGUAGE 'plpgsql'
 AS $BODY$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".paquetes WHERE id_paquete = paquete) THEN
-        RAISE EXCEPTION 'El servicio con ID % no está activo o no existe ', paquete;
+        RAISE EXCEPTION 'El paquete con ID % no está activo o no existe ', paquete;
     END IF;
 	IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".seguroViaje WHERE id_seguro = seguro) THEN
-        RAISE EXCEPTION 'El paquete con la ID % no existe', id_seguro;
+        RAISE EXCEPTION 'El seguro con la ID % no existe', id_seguro;
     END IF;
-	   DELETE from "ISFPP2024".adicionales_paquete 	
+	   DELETE FROM "ISFPP2024".adicionales_paquete 	
 	   WHERE id_seguro = $2 and id_paquete = $1;
 
 END;

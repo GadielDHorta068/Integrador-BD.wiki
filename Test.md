@@ -207,8 +207,9 @@ $$;
 ## Tabla Servicios
 ### Insertar servicios
 **insert de servicios transporte**
-CALL "ISFPP2024".sp_insertar_servicio
 ```sql
+CALL "ISFPP2024".sp_insertar_servicio
+
 	null,
 	null,
 	20,
@@ -241,7 +242,17 @@ CALL "ISFPP2024".sp_insertar_servicio
 	null,
 	10,
 	5000
-```
+**ejemplo sobrecarga error**
+```sql
+CALL "ISFPP2024".sp_insertar_servicio(
+	1,
+    'AA-101-AA',
+	3,
+	10,
+	5000
+)```
+
+
 
 ### Desactivar servicios
 

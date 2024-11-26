@@ -306,11 +306,14 @@ CALL sp_insertar_adicionales_reserva(1,60);
 CALL sp_insertar_adicionales_reserva(2,61);
 CALL sp_insertar_adicionales_reserva(3,62);
 ```
--- prueba 1: Actualizar seguro con datos válidos
+**prueba 1**: Actualizar seguro con datos válidos
+```sql
 CALL sp_modificar_adicionales_reserva_seguro(60, 1, 2);
 SELECT * FROM adicionales_reserva WHERE id_reserva = 60; -- Validar que id_seguro sea 2
+```
 
--- prueba 2: Intentar actualizar un seguro inexistente en adicionales_reserva
+**prueba 2**: Intentar actualizar un seguro inexistente en adicionales_reserva
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -321,9 +324,10 @@ BEGIN
     END;
 END;
 $$;
+```
 
-
--- prueba 3: Intentar actualizar usando un seguro antiguo que no existe
+**prueba 3**: Intentar actualizar usando un seguro antiguo que no existe
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -334,9 +338,10 @@ BEGIN
     END;
 END;
 $$;
+```
 
-
--- prueba 4:Intentar actualizar a un seguro nuevo que no existe
+**prueba 4**: Intentar actualizar a un seguro nuevo que no existe
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -347,21 +352,31 @@ BEGIN
     END;
 END;
 $$;
+```
 
--- Borrar adicionales paquetes usados
-CALL "ISFPP2024".sp_eliminar_adicionales_reserva(
-	60,
-	1
-)
+### Borrar adicionales paquetes usados
+```sql
+CALL "ISFPP2024".sp_eliminar_adicionales_reserva(60,1)
+CALL "ISFPP2024".sp_eliminar_adicionales_reserva(61,2)
+CALL "ISFPP2024".sp_eliminar_adicionales_reserva(62,3)
+```
 
-/*adicionales reserva*/
-INSERT INTO adicionales_paquete (id_paquete, id_seguro) VALUES (3, 1), (7, 2), (8, 3);
--- prueba 1:Actualizar seguro con datos válidos
+## Tabla adicionales paquete
+Lo primero es agregar filas de prueba 
+```sql
+CALL sp_insertar_adicionales_seguro(3,1);
+CALL sp_insertar_adicionales_seguro(7,2);
+CALL sp_insertar_adicionales_seguro(8,3);
+```
+
+**prueba 1**:Actualizar seguro con datos válidos
+```sql
 CALL sp_modificar_adicionales_paquete_seguro(3, 1, 3);
 SELECT * FROM adicionales_paquete WHERE id_paquete = 3; -- Validar que id_seguro sea 3
+```
 
-
--- prueba 2: Intentar actualizar un seguro inexistente en adicionales_paquete
+**prueba 2**: Intentar actualizar un seguro inexistente en adicionales_paquete
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -372,9 +387,10 @@ BEGIN
     END;
 END;
 $$;
+```
 
-
--- prueba 3: Intentar actualizar usando un seguro antiguo que no existe
+**prueba 3**: Intentar actualizar usando un seguro antiguo que no existe
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -385,9 +401,10 @@ BEGIN
     END;
 END;
 $$;
+```
 
-
--- prueba 4: Intentar actualizar a un seguro nuevo que no existe
+**prueba 4**: Intentar actualizar a un seguro nuevo que no existe
+```sql
 DO $$
 BEGIN
     BEGIN
@@ -398,25 +415,25 @@ BEGIN
     END;
 END;
 $$;
+```
 
--- Borrar el adicional del paquete
-CALL "ISFPP2024".sp_eliminar_adicionales_paquete(
-	8,
-	3
-)
+### Borrar el adicional del paquete
 
+```sql
+CALL "ISFPP2024".sp_eliminar_adicionales_paquete(8,3)
+```
 
-/*  Calificaciones */
+## Tabla Calificaciones 
 
---insert calificacio valida
+### Insert calificacio valida
+```sql
 CALL "ISFPP2024".sp_insertar_calificacion(
 	23456789,
 	1,
 	'regular',
 	3);
 
--- eliminar la calificacion
-CALL "ISFPP2024".sp_eliminar_calificacion(
-	1,
-	23456789
-)
+### Eliminar la calificacion
+```sql
+CALL "ISFPP2024".sp_eliminar_calificacion(1,23456789)
+```

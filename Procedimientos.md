@@ -397,15 +397,31 @@ end;$$;
 **Lógica**: Actualiza el rol del empleado especificado.
 
 ```sql
-CREATE or replace PROCEDURE sp_personal_modificar_rol(dni INTEGER,nuevo_rol varchar(10))
+CREATE OR REPLACE PROCEDURE sp_personal_modificar_rol(
+    dni INTEGER,
+    nuevo_rol VARCHAR(10)
+)
 LANGUAGE plpgsql
 AS $$
-declare
 BEGIN
-update  personal e
-SET e.rol =nuevo_rol
-WHERE e.dni_personal = dni;
-end;$$;
+    -- Validar existencia del personal
+    IF NOT EXISTS (SELECT 1 FROM personal WHERE dni_personal = dni) THEN
+        RAISE EXCEPTION 'No existe un personal con el DNI %', dni;
+    END IF;
+	
+    -- Actualizar el rol del personal
+    UPDATE personal
+    SET rol = nuevo_rol
+    WHERE dni_personal = dni;
+	
+    -- Mensaje de confirmación
+    RAISE NOTICE 'Rol actualizado correctamente para el personal, de DNI: %', dni;
+
+	EXCEPTION
+	WHEN OTHERS THEN
+		RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+END;
+$$;
 ```
 
 ---
@@ -425,13 +441,24 @@ Lógica: Actualiza el salario del empleado especificado.
 CREATE or replace PROCEDURE sp_personal_modificar_salario(dni INTEGER,nuevo_salario double precision)
 LANGUAGE plpgsql
 AS $$
-declare
 BEGIN
-update  personal e
-SET e.salario =nuevo_salario
-WHERE e.dni_personal = dni;
-end;
-$$;
+	 -- Validar existencia del personal
+	IF NOT EXISTS (SELECT 1 FROM personal WHERE dni_personal = dni) THEN
+        	RAISE EXCEPTION 'No existe un personal con el DNI %', dni;
+    	END IF;
+
+	UPDATE  personal 
+	SET salario = nuevo_salario
+	WHERE dni_personal = dni;
+
+	 -- Mensaje de confirmación
+    	RAISE NOTICE 'salario actualizado correctamente para el personal, de DNI: %', dni;
+
+	EXCEPTION
+	    WHEN OTHERS THEN
+		RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+END;
+$$; 
 ```
 
 ---
@@ -453,12 +480,24 @@ $$;
 CREATE or replace PROCEDURE sp_personal_modificar_nombre(dni INTEGER,nuevo_nombre varchar(20))
 LANGUAGE plpgsql
 AS $$
-declare
 BEGIN
-update  personal e
-SET e.nombre =nuevo_nombre
-WHERE e.dni_personal = dni;
-end;
+	-- Validar existencia del personal
+    	IF NOT EXISTS (SELECT 1 FROM personal WHERE dni_personal = dni) THEN
+	        RAISE EXCEPTION 'No existe un personal con el DNI %', dni;
+    	END IF;
+	
+	UPDATE  personal
+	SET nombre = nuevo_nombre
+	WHERE dni_personal = dni;
+
+	 -- Mensaje de confirmación
+	RAISE NOTICE 'nombre actualizado correctamente para el personal, de DNI: %', dni;
+
+	EXCEPTION
+	    WHEN OTHERS THEN
+		RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+END;
+$$;
 $$;
 ```
 
@@ -481,12 +520,23 @@ $$;
 CREATE or replace PROCEDURE sp_personal_modificar_apellido(dni INTEGER,nuevo_apellido varchar(20))
 LANGUAGE plpgsql
 AS $$
-declare
 BEGIN
-update  personal e
-SET e.apellido =nuevo_apellido
-WHERE e.dni_personal = dni;
-end;
+	-- Validar existencia del personal
+    	IF NOT EXISTS (SELECT 1 FROM personal WHERE dni_personal = dni) THEN
+        	RAISE EXCEPTION 'No existe un personal con el DNI %', dni;
+    	END IF;
+	
+	UPDATE personal
+	SET apellido = nuevo_apellido
+	WHERE dni_personal = dni;
+
+	-- Mensaje de confirmación
+ 	RAISE NOTICE 'nombre actualizado correctamente para el personal, de DNI: %', dni;
+
+	EXCEPTION
+	    WHEN OTHERS THEN
+		RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+END;
 $$;
 ```
 ---
@@ -647,14 +697,25 @@ CREATE OR REPLACE PROCEDURE sp_Desabilitar_Servicio(id_servicio INTEGER)
 LANGUAGE plpgsql
 AS $$
 BEGIN
-    IF id_servicio IS NULL THEN
+    -- Validar que la ID no sea nula
+    IF $1 IS NULL THEN
         RAISE EXCEPTION 'La id de servicio dada es nula';
-    ELSE
-        -- Cambia el estado del servicio a falso
-        UPDATE servicio
-        SET status = FALSE
-        WHERE id_servicio = id_servicio;
     END IF;
+
+    -- Validar que exista el servicio
+    IF NOT EXISTS (SELECT 1 FROM servicios WHERE servicios.id_servicio = $1) THEN
+        RAISE EXCEPTION 'No se encontró el servicio con la id: %', $1;
+    END IF;
+
+    -- Cambiar el estado del servicio a falso
+    UPDATE servicios
+    SET status = FALSE
+    WHERE servicios.id_servicio = $1;  -- Aquí estamos siendo explícitos con la tabla 'servicios'
+
+EXCEPTION
+    WHEN OTHERS THEN
+        -- Manejo del error (sin ROLLBACK)
+        RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
 END;
 $$;
 ```
@@ -857,20 +918,24 @@ CREATE OR REPLACE PROCEDURE sp_Modificar_Servicio_precio(id_servicio INTEGER, pr
 LANGUAGE plpgsql
 AS $$
 BEGIN
-    -- Verificar si el id_servicio es nulo
-    IF id_servicio IS NULL THEN
-        RAISE EXCEPTION 'El id del servicio no puede ser nulo';
-    END IF;
+    	-- Verificar si el id_servicio es nulo
+    	IF id_servicio IS NULL THEN
+        	RAISE EXCEPTION 'El id del servicio no puede ser nulo';
+    	END IF;  
 
-    -- Intentar actualizar el precio del servicio
-    UPDATE Servicios
-    SET precio = precio
-    WHERE id_servicio = id_servicio;
+	IF NOT EXISTS (SELECT 1 FROM servicios WHERE id_servicio = $1) THEN
+    		RAISE EXCEPTION 'No se encontró el servicio con la id: %', $1;
+	END IF;
 
-    -- Comprobar si el servicio fue encontrado y actualizado
-    IF NOT FOUND THEN
-        RAISE EXCEPTION 'El servicio con id % no existe', id_servicio;
-    END IF;
+    	-- Intentar actualizar el precio del servicio
+    	UPDATE Servicios
+    	SET precio = precio
+    	WHERE id_servicio = $1;
+
+	EXCEPTION
+		WHEN OTHERS THEN
+        	-- Revertir los cambios en caso de error
+        	RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;	
 END;
 $$;
 ```

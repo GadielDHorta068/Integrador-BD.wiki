@@ -765,29 +765,33 @@ $$;
 Inserta el servicio si el ID es válido
 
 ```sql
-CREATE OR REPLACE PROCEDURE sp_Insertar_servicio_tipo_alojamiento(id_alojamiento INTEGER, precio double precision)
-LANGUAGE plpgsql
-AS $$
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_insertar_servicio_tipo_alojamiento(
+	new_id_alojamiento integer,
+	precio double precision)
+LANGUAGE 'plpgsql'
+AS $BODY$
 DECLARE
-    chk_id INTEGER;
+    chk_id integer;
 BEGIN
-    -- Validación del ID de alojamiento
-    IF id_alojamiento IS NULL THEN
-        RAISE EXCEPTION 'Error: la id de alojamiento es nula';
-    END IF;
-
-    -- Verificación de existencia del ID en la tabla alojamientos
-    SELECT id INTO chk_id FROM alojamientos WHERE id = id_alojamiento;
-
-    -- Inserción si el ID es válido
-    IF chk_id IS NOT NULL THEN
-        INSERT INTO Servicios (id_alojamiento, id_VA, id_Transporte, id_Excurcion, precio)
-        VALUES (id_alojamiento, NULL, NULL, NULL, precio);
-    ELSE
-        RAISE EXCEPTION 'El id de alojamiento no existe';
-    END IF;
+   BEGIN
+        -- Validación del ID de alojamiento
+        IF new_id_alojamiento IS NULL THEN
+            RAISE EXCEPTION 'Error: la id de alojamiento es nula';
+        END IF;
+        
+	    -- Inserción si el ID es válido
+            INSERT INTO "ISFPP2024".servicios (id_alojamiento, precio)
+            VALUES (new_id_alojamiento, precio);
+        
+    EXCEPTION
+		WHEN foreign_key_violation THEN
+            RAISE EXCEPTION 'Error: El id de alojamiento no existe';
+        -- Reversión en caso de error
+        WHEN others THEN
+            RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+    END;
 END;
-$$;
+$BODY$;
 ```
 
 ---

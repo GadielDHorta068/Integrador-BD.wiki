@@ -342,49 +342,6 @@ $$;
 
 ---
 
-## Eliminar empleado y reemplazar sus tareas por otro
-
-**Propósito**: Elimina un empleado y reasigna sus tareas a otro empleado.
-
-**Parámetros**:
-
-- dni: DNI del empleado a eliminar.
-- nuevoEmpleado: DNI del empleado que asumirá las tareas.
-
-**Lógica**: Actualiza las referencias al empleado en otras tablas y elimina el registro del empleado.
-
-```sql
-CREATE or replace PROCEDURE sp_eliminar_empleado(dni INTEGER,nuevoEmpleado INTEGER)
-LANGUAGE plpgsql
-AS $$
-BEGIN
-    IF NOT EXISTS (SELECT FROM Servicios WHERE dni_personal =dni or dni_personal=nuevoEmpleado) THEN
-        RAISE EXCEPTION 'Alguno de los dni no existe %,%',dni,nuevoEmpleado;
-    END IF;
-
-UPDATE servicios
-SET dni_personal = nuevoEmpleado
-WHERE dni_personal = dni;
-
-UPDATE reservas
-SET dni_personal = nuevoEmpleado
-WHERE dni_personal = dni;
-
-UPDATE excursiones
-SET guia = nuevoEmpleado
-WHERE guia = dni;
-delete from personal where dni_personal=dni;
-commit;
-EXCEPTION
-    WHEN foreign_key_violation THEN
-        RAISE NOTICE 'Violación de clave foránea. No se puede actualizar el dni_personal a %', nuevoEmpleado;
-    WHEN others THEN
-        RAISE NOTICE 'Ocurrió un error inesperado: %', SQLERRM;
-end;$$;
-```
-
----
-
 ## Modificar rol al personal
 
 **Propósito**: Modifica el rol de un empleado en la tabla personal.

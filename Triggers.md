@@ -29,39 +29,7 @@ BEFORE INSERT OR UPDATE ON servicios
 FOR EACH ROW
 EXECUTE FUNCTION agregar_servicio_nombre();
 ```
-
-##  eliminar_servicios_sin_tipo_servicio
-
-**Propósito**: Elimina un servicio de la base de datos si no tiene ningún tipo de servicio asociado.
-
-**Función Asociada**: eliminar_servicios_sin_tipo_servicio
-
-**Lógica**:
-
-- Condición: Verifica si un servicio no tiene ningún tipo de servicio asociado, es decir, si todos los campos id_alojamiento, id_excursion, id_transporte, y id_vehiculo_alquiler son nulos.
-- Acción: Si la condición se cumple, llama al procedimiento almacenado sp_eliminar_servicios pasando el id_servicio del registro antiguo (OLD.id_servicio) para eliminar el servicio.
-- Retorno: Devuelve el registro nuevo (NEW), aunque en este caso, la acción principal es la eliminación del servicio.
-
-```sql
-CREATE OR REPLACE FUNCTION eliminar_servicios_sin_tipo_servicio()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF (OLD.id_alojamiento IS NULL
-        AND OLD.id_excursion IS NULL
-        AND OLD.id_transporte IS NULL
-        AND OLD.id_vehiculo_alquiler IS NULL) THEN
-        PERFORM sp_eliminar_servicios(OLD.id_servicio);
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-```
-```sql
-CREATE TRIGGER tr_eliminar_servicios_sin_tipo_servicio
-BEFORE UPDATE ON servicios
-FOR EACH ROW
-EXECUTE FUNCTION eliminar_servicios_sin_tipo_servicio();
-```
+---
 ## agregar_precio_reserva_servicio
 
 **Propósito**: 

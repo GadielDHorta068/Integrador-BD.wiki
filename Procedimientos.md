@@ -80,21 +80,21 @@ $BODY$;
 **Lógica**: Verifica la existencia del adicional y elimina el adicional compatible con los parametros pasados.
 ```sql
 
-CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_eliminar_adicionales_reserva(
-	id_reserva integer,
-	id_seguro integer)
+CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_insertar_adicionales_paquete(
+	id_paquetes integer,
+	id_seguros integer)
 LANGUAGE 'plpgsql'
 AS $BODY$
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM reservas WHERE id_reserva = $1) THEN
-        RAISE EXCEPTION 'El servicio con ID % no está activo o no existe ', id_paquete;
+    IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".paquetes WHERE id_paquete = id_paquetes) THEN
+        RAISE EXCEPTION 'El paquete con la ID % no existe', id_paquetes;
     END IF;
-	IF NOT EXISTS (SELECT 1 FROM seguroViaje WHERE id_seguro = $2) THEN
-        RAISE EXCEPTION 'El paquete con la ID % no existe', id_seguro;
+	IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".seguroViaje  WHERE id_seguro = id_seguros) THEN
+        RAISE EXCEPTION 'El seguro con la ID % no existe', id_seguros;
     END IF;
-	   DELETE from adicionales_reserva	
-	   WHERE id_seguro = $2 and id_reserva = $1;
 
+    INSERT INTO "ISFPP2024".adicionales_paquete( id_seguro,id_paquete)
+    VALUES (id_seguros, id_paqueteS);
 END;
 $BODY$;
 ```

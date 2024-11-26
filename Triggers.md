@@ -236,14 +236,24 @@ BEGIN
     -- Verificar que el cliente tiene un viaje finalizado
     IF NOT EXISTS (
         SELECT 1
-        FROM "ISFPP2024".reservas r
-        WHERE r.dni_cliente = NEW.id_cliente
-            AND r.estado = 1
+        FROM "ISFPP2024".item_reserva ir
+        JOIN "ISFPP2024".reservas r ON r.id_reserva = ir.id_reserva
+        WHERE ir.id_servicio = NEW.id_servicio
+          AND r.dni_cliente = NEW.id_cliente
+          AND r.estado = 1
+          AND r.fin_viaje < NOW()
     ) THEN
-        RAISE EXCEPTION 'El cliente no puede calificar porque no tiene viajes finalizados';
+        RAISE EXCEPTION 'Calificación inválida. Verifique que su reserva ya terminó o que el servicio sea correcto.';
     END IF;
 
     RETURN NEW;
 END;
 $BODY$;
+```
+```sql
+    CREATE TRIGGER trigger_validar_cliente_califica
+    BEFORE INSERT  
+    ON "ISFPP2024".calificaciones
+    FOR EACH ROW
+    EXECUTE FUNCTION "ISFPP2024".validar_cliente_puede_calificar();
 ```

@@ -200,66 +200,72 @@ END;
 $$;
 ```
 
-
-
 ---
 
 ## Tabla Servicios
+
 ### Insertar servicios
+
 **insert de servicios transporte**
+
 ```sql
 CALL "ISFPP2024".sp_insertar_servicio(
-	null,
-	null,
-	20,
-	null,
-	12000
+ null,
+ null,
+ 20,
+ null,
+ 12000
 )
 ```
+
 **insert de servicios vehiculo alquiler**
+
 ```sql
 CALL "ISFPP2024".sp_insertar_servicio(
-	null,
+ null,
  'AA-101-AA',
-	null,
-	null,
-	15000
+ null,
+ null,
+ 15000
 )
 ```
+
 **insert de servicios alojamiento**
+
 ```sql
 CALL "ISFPP2024".sp_insertar_servicio(
-	10,
+ 10,
     null,
-	null,
-	null,
-	35000
+ null,
+ null,
+ 35000
 )
 
 ```
+
 **insert de servicio excursion**
+
 ```sql
 CALL "ISFPP2024".sp_insertar_servicio(
-	null,
+ null,
     null,
-	null,
-	10,
-	5000
+ null,
+ 10,
+ 5000
 ) 
 ```
 
 **ejemplo sobrecarga error**
+
 ```sql
 CALL "ISFPP2024".sp_insertar_servicio(
-	1,
+ 1,
     'AA-101-AA',
-	3,
-	10,
-	5000
+ 3,
+ 10,
+ 5000
 )
 ```
-
-
 
 ### Desactivar servicios
 
@@ -545,31 +551,30 @@ CALL "ISFPP2024".sp_eliminar_adicionales_paquete(8,3)
 
 ```sql
 CALL "ISFPP2024".sp_insertar_calificacion(23456789,1,'regular',3);
+```
 
 ### Eliminar la calificacion
+
 ```sql
 CALL "ISFPP2024".sp_eliminar_calificacion(1,23456789)
 ```
+
 ### insert calificacio cliente no realizo el viaje
+
 ```sql
-CALL "ISFPP2024".sp_insertar_calificacion(
-	23456789,
-	9,
-	'bueno',
-	7);
+CALL "ISFPP2024".sp_insertar_calificacion(23456789,9,'bueno',7);
 ```
+
 ## Tabla item reserva
-##insert de item_reserva
+
+### Metodo insert de item_reserva
+
 ```sql
-CALL "ISFPP2024".sp_insertar_item_reserva(
-	10,
-	10
-)
+CALL "ISFPP2024".sp_insertar_item_reserva(10,10)
 ```
-## eliminacion item_reserva
+
+### Eliminar fila de item_reserva
+
 ```sql
-CALL "ISFPP2024".sp_eliminar_item_reserva(
-10,
-	10
-)
+CALL "ISFPP2024".sp_eliminar_item_reserva(10,10)
 ```

@@ -9,6 +9,10 @@ CALL "ISFPP2024".sp_insertar_empleado(45326910, 'User', 30000, 'María', 'Gómez
 
 Resultado esperado:
 
+| dni_personal | rol | salario | apellido | nombre |
+| ---------- | ----------- | ------- | ------- | -------|
+| 67967796 | Admin | 50000 | Perez | Juan |
+| 45326910 | User | 30000 | Maria | Gomez |
 
 ### Modificaciones del rol
 

@@ -5,7 +5,8 @@
 **Parámetros**:
 - reserva: ID reserva a identificar
 - servicio: ID de servicio a identificar.
-**Lógica**: Verifica la existencia del item y elimina el item compatible con los parametros pasados.
+
+**Lógica**: elimina el item compatible con los parametros pasados.
 ```sql
 
 CREATE OR REPLACE PROCEDURE "ISFPP2024".sp_eliminar_item_reserva(

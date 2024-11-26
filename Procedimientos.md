@@ -94,6 +94,70 @@ END;$$;
 
 ---
 
+## Modificar adicionales reserva
+
+**Propósito**: Modifica un adicional de seguro en la tabla adicionales_reserva.
+
+**Parámetros**:
+
+- id_reserva : ID del paquete al que pertenece el adicional.
+- id_seguro_old: ID del seguro actual que se desea modificar.
+- id_seguro_new: Nuevo ID del seguro que reemplazará al actual.
+
+**Lógica**:
+
+- Verifica si el id_reserva existe en la tabla paquetes. Si no existe, lanza una excepción indicando que el servicio no está activo o no existe.
+
+- Verifica si ambos id_seguro_old y id_seguro_new existen en la tabla `seguroViaje`. Si alguno no existe, lanza una excepción indicando que alguna ID de seguro es inválida.
+
+- reemplaza el seguro antiguo por el nuevo proporcionado, dentro del adicional correspondiente.
+
+```sql
+CREATE OR REPLACE PROCEDURE sp_modificar_adicionales_reserva_seguro(id_reserva INTEGER, id_seguro_old INTEGER, id_seguro_new INTEGER)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+	nuevo_precio numeric (40,2);
+BEGIN
+    -- Validar que la reserva existe
+    IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".adicionales_reserva r WHERE r.id_reserva = $1) THEN
+        RAISE EXCEPTION 'El paquete con ID % no está activo o no existe', id_reserva;
+    END IF;
+
+    -- Validar que los seguros existen
+    IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".seguroViaje s WHERE s.id_seguro = id_seguro_old) THEN
+        RAISE EXCEPTION 'El seguro antiguo con ID % no existe', id_seguro_old;
+    END IF;
+
+    IF NOT EXISTS (SELECT 1 FROM "ISFPP2024".seguroViaje s WHERE s.id_seguro = id_seguro_new) THEN
+        RAISE EXCEPTION 'El seguro nuevo con ID % no existe', id_seguro_new;
+    END IF;
+
+	SELECT costo INTO nuevo_precio
+	FROM "ISFPP2024".seguroviaje
+	WHERE id_seguro = id_seguro_new;
+
+    -- Actualizar el seguro en la tabla de adicionales
+    UPDATE "ISFPP2024".adicionales_reserva ar
+    SET ar.id_seguro = id_seguro_new, ar.precio = nuevo_precio
+    WHERE ar.id_seguro = id_seguro_old AND ar.id_paquete = $1;
+
+    -- Mensaje de confirmación
+    RAISE NOTICE 'El seguro % fue reemplazado por el seguro % en la reserva %', id_seguro_old, id_seguro_new, id_reserva;
+
+EXCEPTION
+    WHEN foreign_key_violation THEN
+        RAISE EXCEPTION 'Error: Se produjo una violación de clave foránea.';
+    WHEN OTHERS THEN
+        RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+END;
+$$;
+
+```
+
+
+---
+
 ## Modificar adicionales paquete
 
 **Propósito**: Modifica un adicional de seguro en la tabla adicionales_paquete.
@@ -106,30 +170,52 @@ END;$$;
 
 **Lógica**:
 
-- Verifica si el id_paquete existe en la tabla paquetes. Si no existe, lanza una excepción indicando que el servicio no está activo o no existe.
+- Verifica si el id_paqueteexiste en la tabla paquetes. Si no existe, lanza una excepción indicando que el servicio no está activo o no existe.
 
 - Verifica si ambos id_seguro_old y id_seguro_new existen en la tabla seguroViaje. Si alguno no existe, lanza una excepción indicando que alguna ID de seguro es inválida.
 
-- Inserta un nuevo registro en la tabla adicionales_paquete con el id_paquete, id_reserva, y precio proporcionados.
+- reemplaza el seguro antiguo por el nuevo proporcionado, dentro del adicional correspondiente.
 
 ```sql
-CREATE or replace PROCEDURE sp_modificar_adicionales_seguro( id_paquete INTEGER,id_seguro_old INTEGER,id_seguro_new INTEGER)
+CREATE OR REPLACE PROCEDURE sp_modificar_adicionales_paquete_seguro(id_paquete INTEGER, id_seguro_old INTEGER, id_seguro_new INTEGER)
 LANGUAGE plpgsql
 AS $$
+DECLARE
+	nuevo_precio numeric (40,2);
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM paquetes WHERE id_paquetes = id_paquete) THEN
-        RAISE EXCEPTION 'El servicio con ID % no está activo o no existe ', id_paquete;
-    END IF;
- IF NOT EXISTS (SELECT 2 FROM seguroViaje WHERE id_seguro = id_seguro_old or id_seguro_new) THEN
-        RAISE EXCEPTION 'Error alguna id de seguro invalida % % ', id_seguro_old,id_seguro_new;
+    -- Validar que el paquete existe
+    IF NOT EXISTS (SELECT 1 FROM adicionales_paquete p WHERE p.id_paquete = $1) THEN
+        RAISE EXCEPTION 'El paquete con ID % no está activo o no existe', id_paquete;
     END IF;
 
+    -- Validar que los seguros existen
+    IF NOT EXISTS (SELECT 1 FROM seguroViaje s WHERE s.id_seguro = id_seguro_old) THEN
+        RAISE EXCEPTION 'El seguro antiguo con ID % no existe', id_seguro_old;
+    END IF;
 
- UPDATE adicionales_paquete
- SET id_seguro = id_seguro_new
- WHERE id_seguro=id_seguro_old and id_paquetes=id_paquete;
+    IF NOT EXISTS (SELECT 1 FROM seguroViaje s WHERE s.id_seguro = id_seguro_new) THEN
+        RAISE EXCEPTION 'El seguro nuevo con ID % no existe', id_seguro_new;
+    END IF;
+	
+	SELECT costo INTO nuevo_precio
+	FROM "ISFPP2024".seguroviaje
+	WHERE id_seguro = id_seguro_new;
+    
+	-- Actualizar el seguro en la tabla de adicionales
+    UPDATE adicionales_paquete ap
+    SET ap.id_seguro = id_seguro_new, ap.precio = nuevo_precio
+    WHERE ap.id_seguro = id_seguro_old AND ap.id_paquete = $1;
 
-END;$$;
+    -- Mensaje de confirmación
+    RAISE NOTICE 'El seguro % fue reemplazado por el seguro % en el paquete %', id_seguro_old, id_seguro_new, id_paquete;
+
+EXCEPTION
+    WHEN foreign_key_violation THEN
+        RAISE EXCEPTION 'Error: Se produjo una violación de clave foránea.';
+    WHEN OTHERS THEN
+        RAISE EXCEPTION 'Ocurrió un error durante la operación: %', SQLERRM;
+END;
+$$;
 
 ```
 

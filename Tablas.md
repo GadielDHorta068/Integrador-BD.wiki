@@ -57,36 +57,7 @@ CREATE TABLE"ISFPP2024".adicionales_reserva
 
 ## Tabla Calificaciones
 
-## Tabla Personal
-
-Se debe mantener registro de la información sobre los empleados de la empresa, incluyendo nombres, roles y datos de contacto. Algunos estarán asignados a reservas y registra su tipo de participación (agente de reserva, guía turístico, chofer, etc.).
-
-- **DNI_Personal**: Clave primaria de tipo `integer`.
-- **rol**: Columna de tipo `varchar(10)` que no permite valores nulos y debe comenzar con una letra mayúscula.
-- **salario**: Columna de tipo `double precision` que no permite valores nulos y debe ser mayor a 0.
-- **nombre**: Columna de tipo `varchar(20)` que no permite valores nulos y debe comenzar con una letra mayúscula.
-- **apellido**: Columna de tipo `varchar(20)` que no permite valores nulos y debe comenzar con una letra mayúscula.
-
-[Contenido de la tabla Personal](https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-personal)
-
-```sql
-CREATE TABLE IF NOT EXISTS Personal(
-    DNI_Personal integer NOT NULL
-        CONSTRAINT pk_dni_Personal primary key (DNI_Personal),
-    rol varchar(10) NOT NULL
-        CONSTRAINT chk_rol_format CHECK (rol ~* '^[A-Z].*'),
-    salario double precision NOT NULL
-        CONSTRAINT chk_salario_Personal CHECK (salario > 0),
-    nombre varchar(20) NOT NULL
-        CONSTRAINT chk_nombre_format CHECK (nombre ~* '^[A-Z].*'),
-    apellido varchar(20) NOT NULL
-        CONSTRAINT chk_apellido_format CHECK (apellido ~* '^[A-Z].*')
-);
-```
-
----
-
-La tabla Calificaciones permite a los clientes calificar los servicios ofrecidos por la empresa, registrando un puntaje (del 1 al 10) y una breve reseña (máximo 50 caracteres) sobre el servicio recibido.
+*La tabla Calificaciones permite a los clientes calificar los servicios ofrecidos por la empresa, registrando un puntaje (del 1 al 10) y una breve reseña (máximo 50 caracteres) sobre el servicio recibido.
 
 **ID_cliente**: Clave foránea que referencia a la tabla `Clientes` en la columna `Idnombre`. También tiene una restricción de clave foránea adicional que referencia a `clientes(dni)`.
 
@@ -126,6 +97,35 @@ REFERENCES servicios(id_servicio);
 ```
 
 ---
+## Tabla Personal
+
+Se debe mantener registro de la información sobre los empleados de la empresa, incluyendo nombres, roles y datos de contacto. Algunos estarán asignados a reservas y registra su tipo de participación (agente de reserva, guía turístico, chofer, etc.).
+
+- **DNI_Personal**: Clave primaria de tipo `integer`.
+- **rol**: Columna de tipo `varchar(10)` que no permite valores nulos y debe comenzar con una letra mayúscula.
+- **salario**: Columna de tipo `double precision` que no permite valores nulos y debe ser mayor a 0.
+- **nombre**: Columna de tipo `varchar(20)` que no permite valores nulos y debe comenzar con una letra mayúscula.
+- **apellido**: Columna de tipo `varchar(20)` que no permite valores nulos y debe comenzar con una letra mayúscula.
+
+[Contenido de la tabla Personal](https://github.com/GadielDHorta068/Integrador-BD/wiki/Contenido-de-tablas#contenido-de-la-tabla-personal)
+
+```sql
+CREATE TABLE IF NOT EXISTS Personal(
+    DNI_Personal integer NOT NULL
+        CONSTRAINT pk_dni_Personal primary key (DNI_Personal),
+    rol varchar(10) NOT NULL
+        CONSTRAINT chk_rol_format CHECK (rol ~* '^[A-Z].*'),
+    salario double precision NOT NULL
+        CONSTRAINT chk_salario_Personal CHECK (salario > 0),
+    nombre varchar(20) NOT NULL
+        CONSTRAINT chk_nombre_format CHECK (nombre ~* '^[A-Z].*'),
+    apellido varchar(20) NOT NULL
+        CONSTRAINT chk_apellido_format CHECK (apellido ~* '^[A-Z].*')
+);
+```
+
+---
+
 
 ## Tabla Servicios
 

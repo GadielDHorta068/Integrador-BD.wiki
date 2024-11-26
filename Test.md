@@ -200,12 +200,7 @@ END;
 $$;
 ```
 
-### Eliminar los personal creados, reemplazando sus tareas por otro empleado
 
-```sql
-CALL "ISFPP2024".sp_eliminar_empleado(67967796,23456789);
-CALL "ISFPP2024".sp_eliminar_empleado(45326910,23456789);
-```
 
 ---
 
